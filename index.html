@@ -421,4 +421,186 @@ function renderMocks() {
 function openStart(id) {
   currentMock = db.mocks.find(m => m.id === id);
   if (!currentMock || currentMock.questions.length === 0) return alert("Is mock mein abhi questions add nahi hue hain.");
-  docum
+  document.getElementById("startTestTitle").textContent = currentMock.title;
+  document.getElementById("startTestMeta").textContent = `${currentMock.questions.length} Questions • ${currentMock.duration} Minutes • Marking: +4 / -1`;
+  showView("start");
+}
+
+function beginCBT() {
+  curStudent = document.getElementById("studentName").value.trim() || "Student";
+  curClass = document.getElementById("studentClass").value;
+  currentQ = 0; answers = {}; timeLeft = currentMock.duration * 60;
+  document.getElementById("cbtTitle").textContent = currentMock.title;
+  document.getElementById("cbtStudent").textContent = `${curStudent} (${curClass})`;
+  showView("cbt");
+  renderQuestion();
+  clearInterval(timerInt);
+  timerInt = setInterval(() => {
+    timeLeft--;
+    const m = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+    const s = String(timeLeft % 60).padStart(2, "0");
+    document.getElementById("cbtTimer").textContent = `${m}:${s}`;
+    if (timeLeft <= 0) submitCBT();
+  }, 1000);
+}
+
+function renderQuestion() {
+  const q = currentMock.questions[currentQ];
+  document.getElementById("qCounter").textContent = `Question ${currentQ + 1} of ${currentMock.questions.length}`;
+  document.getElementById("qText").textContent = q.q;
+  document.getElementById("qOptions").innerHTML = q.opts.map((o, i) => `
+    <div class="option ${answers[currentQ] === i ? 'selected' : ''}" onclick="selectOpt(${i})">
+      <strong>${String.fromCharCode(65+i)}.</strong> <span>${o}</span>
+    </div>
+  `).join("");
+  document.getElementById("qPalette").innerHTML = currentMock.questions.map((_, i) => `
+    <button class="pal-btn ${answers[i] !== undefined ? 'answered' : ''} ${i === currentQ ? 'current' : ''}" onclick="jumpQ(${i})">${i+1}</button>
+  `).join("");
+}
+
+function selectOpt(i) { answers[currentQ] = i; renderQuestion(); }
+function nextQ() { if (currentQ < currentMock.questions.length - 1) { currentQ++; renderQuestion(); } }
+function prevQ() { if (currentQ > 0) { currentQ--; renderQuestion(); } }
+function jumpQ(i) { currentQ = i; renderQuestion(); }
+
+function submitCBT() {
+  clearInterval(timerInt);
+  let score = 0, correct = 0, wrong = 0;
+  currentMock.questions.forEach((q, i) => {
+    if (answers[i] === undefined) return;
+    if (answers[i] === q.ans) { score += 4; correct++; }
+    else { score -= 1; wrong++; }
+  });
+  const max = currentMock.questions.length * 4;
+  document.getElementById("resScore").textContent = `${score} / ${max}`;
+  document.getElementById("resSummary").textContent = `${curStudent} • Correct: ${correct} | Wrong: ${wrong} | Unattempted: ${currentMock.questions.length - correct - wrong}`;
+  db.scores.unshift({ name: curStudent, cls: curClass, mock: currentMock.title, score: `${score}/${max}`, date: new Date().toLocaleDateString() });
+  saveDB();
+
+  document.getElementById("resSolutions").innerHTML = currentMock.questions.map((q, i) => `
+    <div class="card" style="margin-bottom:12px;">
+      <p><strong>Q${i+1}:</strong> ${q.q}</p>
+      <p style="font-size:13px;color:var(--green);margin-top:4px;"><strong>Correct Answer:</strong> ${String.fromCharCode(65+q.ans)}. ${q.opts[q.ans]}</p>
+      <p style="font-size:13px;color:var(--muted);margin-top:2px;"><strong>Solution:</strong> ${q.sol || '—'}</p>
+    </div>
+  `).join("");
+  showView("result");
+}
+
+function copyUpi() {
+  navigator.clipboard.writeText(db.upi);
+  alert("UPI ID copied: " + db.upi);
+}
+
+function submitPayment() {
+  const name = document.getElementById("payName").value.trim();
+  const phone = document.getElementById("payPhone").value.trim();
+  const utr = document.getElementById("payUtr").value.trim();
+  if (!name || !utr) return alert("Please enter your Name and UTR number.");
+  db.payments.unshift({ name, phone, utr, status: "Pending", date: new Date().toLocaleDateString() });
+  saveDB();
+  document.getElementById("payMsg").textContent = "Request submitted! Admin will verify and unlock your batch soon.";
+  document.getElementById("payName").value = "";
+  document.getElementById("payPhone").value = "";
+  document.getElementById("payUtr").value = "";
+}
+
+function loginAdmin() {
+  if (document.getElementById("adminPinInput").value === db.pin) {
+    document.getElementById("adminLoginBox").style.display = "none";
+    document.getElementById("adminPanel").style.display = "block";
+    loadAdminData();
+  } else alert("Wrong PIN!");
+}
+
+function logoutAdmin() {
+  document.getElementById("adminLoginBox").style.display = "block";
+  document.getElementById("adminPanel").style.display = "none";
+  document.getElementById("adminPinInput").value = "";
+}
+
+function showAdminTab(id, btn) {
+  ["mocks","settings","scores","payments"].forEach(t => document.getElementById("atab-"+t).style.display = "none");
+  document.getElementById("atab-"+id).style.display = "block";
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+}
+
+function loadAdminData() {
+  document.getElementById("setUpi").value = db.upi;
+  document.getElementById("setPrice").value = db.price;
+  document.getElementById("setWa").value = db.wa;
+  document.getElementById("setPin").value = db.pin;
+
+  document.getElementById("qMockSelect").innerHTML = db.mocks.map(m => `<option value="${m.id}">${m.title}</option>`).join("");
+  document.getElementById("adminMockList").innerHTML = db.mocks.map(m => `
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #eee;">
+      <span><strong>${m.title}</strong> (${m.questions.length} Qs)</span>
+      <button class="btn btn-danger" style="padding:4px 10px;font-size:12px;" onclick="deleteMock('${m.id}')">Delete</button>
+    </div>
+  `).join("");
+
+  document.getElementById("adminScoresTable").innerHTML = db.scores.length ? `
+    <table><tr><th>Name</th><th>Class</th><th>Mock</th><th>Score</th></tr>
+    ${db.scores.map(s => `<tr><td>${s.name}</td><td>${s.cls}</td><td>${s.mock}</td><td><strong>${s.score}</strong></td></tr>`).join("")}
+    </table>` : "<p style='color:var(--muted);margin-top:8px;'>No attempts yet.</p>";
+
+  document.getElementById("adminPaymentsTable").innerHTML = db.payments.length ? `
+    <table><tr><th>Name</th><th>Phone</th><th>UTR</th><th>Status</th><th>Action</th></tr>
+    ${db.payments.map((p, i) => `<tr><td>${p.name}</td><td>${p.phone}</td><td>${p.utr}</td><td>${p.status}</td>
+    <td><button class="btn btn-green" style="padding:3px 8px;font-size:11px;" onclick="approvePay(${i})">Approve</button></td></tr>`).join("")}
+    </table>` : "<p style='color:var(--muted);margin-top:8px;'>No payment requests yet.</p>";
+}
+
+function addMock() {
+  const title = document.getElementById("newMockTitle").value.trim();
+  if (!title) return alert("Enter mock title");
+  db.mocks.push({ id: "m" + Date.now(), title, type: document.getElementById("newMockType").value, duration: +document.getElementById("newMockTime").value || 15, questions: [] });
+  document.getElementById("newMockTitle").value = "";
+  saveDB(); loadAdminData();
+}
+
+function deleteMock(id) {
+  if (!confirm("Delete this mock?")) return;
+  db.mocks = db.mocks.filter(m => m.id !== id);
+  saveDB(); loadAdminData();
+}
+
+function addQuestion() {
+  const mId = document.getElementById("qMockSelect").value;
+  const mock = db.mocks.find(m => m.id === mId);
+  const q = document.getElementById("qNewText").value.trim();
+  if (!mock || !q) return alert("Enter question text");
+  mock.questions.push({
+    q,
+    opts: [document.getElementById("qOptA").value, document.getElementById("qOptB").value, document.getElementById("qOptC").value, document.getElementById("qOptD").value],
+    ans: +document.getElementById("qCorrect").value,
+    sol: document.getElementById("qSol").value
+  });
+  ["qNewText","qOptA","qOptB","qOptC","qOptD","qSol"].forEach(id => document.getElementById(id).value = "");
+  saveDB(); loadAdminData(); alert("Question added!");
+}
+
+function uploadImage(e, type) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => { db[type] = reader.result; saveDB(); alert(type.toUpperCase() + " uploaded!"); };
+  reader.readAsDataURL(file);
+}
+
+function saveSettings() {
+  db.upi = document.getElementById("setUpi").value.trim();
+  db.price = +document.getElementById("setPrice").value || 100;
+  db.wa = document.getElementById("setWa").value.trim();
+  db.pin = document.getElementById("setPin").value.trim() || "gunu2310";
+  saveDB(); alert("Settings saved!");
+}
+
+function clearScores() { if (confirm("Clear all scores?")) { db.scores = []; saveDB(); loadAdminData(); } }
+function approvePay(i) { db.payments[i].status = "Approved ✅"; saveDB(); loadAdminData(); }
+
+applySettings();
+</script>
+</body>
+</html>
