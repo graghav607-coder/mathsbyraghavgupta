@@ -3,604 +3,896 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maths by Raghav Gupta — Learn • Practice • Excel</title>
+  <title>Maths by Raghav Gupta — Mock Test Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --navy: #0b1c48;
-      --navy-light: #132c6b;
-      --gold: #f5b700;
-      --gold-dark: #d49b00;
-      --bg: #f4f6fb;
+      --primary: #1e3a8a;
+      --primary-light: #2563eb;
+      --primary-dark: #172554;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --success: #10b981;
+      --danger: #ef4444;
+      --bg: #f0f4ff;
       --card: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --green: #16a34a;
-      --red: #dc2626;
-      --purple: #7c3aed;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 10px 30px -10px rgba(30, 58, 138, 0.14);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.5; }
-    header {
-      background: var(--navy); color: #fff; padding: 14px 20px;
-      display: flex; justify-content: space-between; align-items: center;
-      position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 45%, #f0f4ff 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+    /* Navbar */
+    .navbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px; gap: 12px;
     }
     .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-    .brand img, .brand .logo-fallback {
-      width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--gold);
-      object-fit: cover; background: #fff; display: flex; align-items: center;
-      justify-content: center; font-weight: 800; color: var(--navy); font-size: 14px;
+    .brand img {
+      width: 40px; height: 40px; border-radius: 10px; object-fit: cover;
+      border: 2px solid var(--primary-light); background: #fff;
     }
-    .brand h1 { font-size: 17px; color: var(--gold); line-height: 1.1; }
-    .brand span { font-size: 11px; color: #dbeafe; }
-    nav { display: flex; gap: 8px; }
-    nav button {
-      background: transparent; border: 1px solid rgba(255,255,255,0.25); color: #fff;
-      padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600;
-    }
-    nav button.active, nav button:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); }
-    .container { max-width: 1000px; margin: 0 auto; padding: 20px 16px 60px; }
-    .view { display: none; }
-    .view.active { display: block; }
-    .hero {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
-      color: #fff; padding: 36px 24px; border-radius: 20px; text-align: center;
-      box-shadow: 0 12px 30px rgba(11,28,72,0.25); margin-bottom: 24px;
-    }
-    .hero .badge {
-      display: inline-block; background: var(--gold); color: var(--navy);
-      padding: 5px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; margin-bottom: 14px;
-    }
-    .hero h2 { font-size: 30px; margin-bottom: 10px; }
-    .hero p { color: #dbeafe; max-width: 600px; margin: 0 auto 22px; font-size: 15px; }
-    .btn-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .brand-title { font-weight: 800; font-size: 1.05rem; color: var(--primary-dark); line-height: 1.1; }
+    .brand-sub { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+
+    /* Buttons */
     .btn {
-      padding: 12px 22px; border-radius: 10px; border: none; font-size: 15px;
-      font-weight: 700; cursor: pointer; transition: 0.2s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 18px; border-radius: 12px; border: none;
+      font-weight: 700; font-size: 0.9rem; cursor: pointer;
+      transition: all 0.2s ease;
     }
-    .btn-gold { background: var(--gold); color: var(--navy); }
-    .btn-gold:hover { background: var(--gold-dark); }
-    .btn-outline { background: transparent; border: 2px solid #fff; color: #fff; }
-    .btn-navy { background: var(--navy); color: #fff; }
-    .btn-danger { background: var(--red); color: #fff; }
-    .btn-green { background: var(--green); color: #fff; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 20px; }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-light), var(--primary));
+      color: #fff; box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.45);
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-gold {
+      background: linear-gradient(135deg, #fbbf24, var(--accent-dark));
+      color: #111827; box-shadow: 0 6px 16px -4px rgba(245, 158, 11, 0.45);
+    }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline {
+      background: #fff; color: var(--primary);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--primary-light); background: #eff6ff; }
+    .btn-sm { padding: 7px 12px; font-size: 0.8rem; border-radius: 9px; }
+
+    /* Hero */
+    .hero {
+      margin: 22px 0 28px;
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--primary-light) 100%);
+      color: #fff; border-radius: 24px; padding: 36px 28px;
+      position: relative; overflow: hidden; box-shadow: 0 20px 40px -15px rgba(23, 37, 84, 0.45);
+    }
+    .hero::after {
+      content: ""; position: absolute; right: -60px; top: -60px;
+      width: 240px; height: 240px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.28), transparent 70%);
+    }
+    .hero-badge {
+      display: inline-block; background: rgba(255,255,255,0.16);
+      padding: 5px 14px; border-radius: 999px; font-size: 0.78rem;
+      font-weight: 700; margin-bottom: 14px; backdrop-filter: blur(4px);
+    }
+    .hero h1 { font-size: clamp(1.65rem, 4vw, 2.5rem); font-weight: 800; line-height: 1.18; max-width: 680px; }
+    .hero p { color: #dbeafe; margin-top: 10px; max-width: 580px; font-size: 0.98rem; }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .stat-pill {
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.2);
+      padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+    }
+
+    /* Section & Class Tabs */
+    .section-title { font-size: 1.35rem; font-weight: 800; color: var(--primary-dark); margin: 24px 0 12px; }
+    .class-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .class-tab {
+      padding: 10px 18px; border-radius: 999px; border: 1.5px solid var(--border);
+      background: #fff; color: var(--muted); font-weight: 700; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .class-tab.active {
+      background: var(--primary); color: #fff; border-color: var(--primary);
+      box-shadow: 0 6px 14px -4px rgba(30, 58, 138, 0.4);
+    }
+
+    /* Grids & Cards */
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
     .card {
-      background: var(--card); border-radius: 14px; padding: 20px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.06); border: 1px solid #e5e7eb;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+      transition: transform 0.2s, box-shadow 0.2s; position: relative;
     }
-    .card h3 { color: var(--navy); margin-bottom: 8px; font-size: 18px; }
-    .pill {
-      display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 10px;
-      border-radius: 999px; background: #e0e7ff; color: var(--navy); margin-bottom: 8px;
+    .card:hover { transform: translateY(-2px); }
+    .plan-card.best {
+      border: 2px solid var(--accent);
+      box-shadow: 0 14px 32px -10px rgba(245, 158, 11, 0.3);
     }
-    .pill.free { background: #dcfce7; color: #166534; }
-    .pill.paid { background: #fef3c7; color: #92400e; }
-    input, select, textarea {
-      width: 100%; padding: 10px 12px; border: 1px solid #d1d5db;
-      border-radius: 8px; margin-top: 4px; margin-bottom: 12px; font-size: 14px;
+    .best-ribbon {
+      position: absolute; top: -11px; right: 16px;
+      background: linear-gradient(135deg, #fbbf24, var(--accent-dark));
+      color: #111827; font-size: 0.7rem; font-weight: 800;
+      padding: 3px 10px; border-radius: 999px; letter-spacing: 0.4px;
     }
-    label { font-size: 13px; font-weight: 600; color: var(--navy); }
-    .cbt-header {
+    .badge {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700;
+    }
+    .badge-free { background: #d1fae5; color: #065f46; }
+    .badge-paid { background: #dbeafe; color: #1e40af; }
+    .badge-used { background: #fee2e2; color: #991b1b; }
+    .badge-unused { background: #dcfce7; color: #166534; }
+    .plan-price { font-size: 2rem; font-weight: 800; color: var(--primary-dark); margin: 8px 0 4px; }
+    .plan-meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+
+    /* Mock Card */
+    .mock-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+    .mock-info h4 { font-size: 0.98rem; color: var(--primary-dark); }
+    .mock-info p { font-size: 0.8rem; color: var(--muted); }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center;
+      z-index: 100; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: 20px; width: 100%; max-width: 520px;
+      max-height: 92vh; overflow-y: auto; padding: 24px;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35);
+    }
+    .modal.wide { max-width: 900px; }
+    .modal-header {
       display: flex; justify-content: space-between; align-items: center;
-      background: var(--navy); color: #fff; padding: 12px 16px; border-radius: 12px; margin-bottom: 16px;
+      margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
     }
-    .timer { background: var(--gold); color: var(--navy); padding: 4px 12px; border-radius: 8px; font-weight: 800; }
-    .option {
-      display: flex; align-items: center; gap: 10px; padding: 12px; border: 2px solid #e5e7eb;
-      border-radius: 10px; margin-bottom: 10px; cursor: pointer; background: #fff;
+    .close-btn {
+      background: #f1f5f9; border: none; width: 32px; height: 32px;
+      border-radius: 50%; font-size: 1.1rem; cursor: pointer; font-weight: 700;
     }
-    .option.selected { border-color: var(--navy); background: #eff6ff; font-weight: 600; }
-    .palette { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+    /* Forms */
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 4px; }
+    .input {
+      width: 100%; padding: 10px 12px; border: 1.5px solid var(--border);
+      border-radius: 10px; font-size: 0.92rem; outline: none; background: #fff;
+    }
+    .input:focus { border-color: var(--primary-light); }
+
+    /* Admin Tabs & Tables */
+    .admin-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .admin-tab {
+      padding: 7px 12px; border-radius: 9px; border: 1px solid var(--border);
+      background: #f8fafc; font-weight: 700; font-size: 0.8rem; cursor: pointer;
+    }
+    .admin-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+    th { background: #f8fafc; color: var(--primary-dark); font-weight: 700; }
+    .table-wrap { overflow-x: auto; }
+
+    /* CBT Test Runner */
+    .cbt-layout { display: grid; grid-template-columns: 1fr 220px; gap: 16px; }
+    @media (max-width: 720px) { .cbt-layout { grid-template-columns: 1fr; } }
+    .option-btn {
+      width: 100%; text-align: left; padding: 12px 14px; margin-bottom: 8px;
+      border-radius: 11px; border: 1.5px solid var(--border); background: #fff;
+      cursor: pointer; font-weight: 500; transition: all 0.15s;
+    }
+    .option-btn.selected { border-color: var(--primary-light); background: #eff6ff; color: var(--primary-dark); font-weight: 700; }
+    .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
     .pal-btn {
-      width: 36px; height: 36px; border-radius: 8px; border: none; font-weight: 700;
-      cursor: pointer; background: #e5e7eb; color: #111;
+      height: 36px; border-radius: 8px; border: 1px solid var(--border);
+      background: #f8fafc; font-weight: 700; cursor: pointer;
     }
-    .pal-btn.answered { background: var(--green); color: #fff; }
-    .pal-btn.current { outline: 3px solid var(--gold); }
-    .qr-box {
-      text-align: center; padding: 20px; border: 2px dashed var(--navy);
-      border-radius: 14px; background: #f8fafc; margin: 16px 0;
+    .pal-btn.answered { background: var(--success); color: #fff; border-color: var(--success); }
+    .pal-btn.current { outline: 2px solid var(--primary); }
+
+    .qr-box { text-align: center; background: #f8fafc; border: 1.5px dashed var(--border); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+    .qr-box img { max-width: 200px; border-radius: 12px; margin: 8px auto; display: block; border: 1px solid var(--border); }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: var(--primary-dark); color: #fff; padding: 10px 20px;
+      border-radius: 999px; font-weight: 600; font-size: 0.88rem;
+      z-index: 200; display: none; box-shadow: 0 10px 25px rgba(0,0,0,0.25);
     }
-    .qr-box img { max-width: 220px; border-radius: 10px; border: 1px solid #ddd; }
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-    .tab-btn {
-      padding: 8px 14px; border-radius: 8px; border: 1px solid #d1d5db;
-      background: #fff; cursor: pointer; font-weight: 600; font-size: 13px;
-    }
-    .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
-    th, td { padding: 10px; border-bottom: 1px solid #e5e7eb; text-align: left; }
-    th { background: #f3f4f6; color: var(--navy); }
-    .footer { text-align: center; padding: 20px; color: var(--muted); font-size: 13px; margin-top: 30px; }
-    @media (max-width: 600px) {
-      header { flex-direction: column; gap: 10px; }
-      .hero h2 { font-size: 24px; }
-    }
+    .toast.show { display: block; }
+    .hidden { display: none !important; }
+    footer { text-align: center; padding: 28px 16px; color: var(--muted); font-size: 0.82rem; }
   </style>
 </head>
 <body>
-
-<header>
-  <div class="brand" onclick="showView('home')">
-    <div id="headerLogo" class="logo-fallback">RG</div>
-    <div>
-      <h1>Maths by Raghav Gupta</h1>
-      <span>Learn • Practice • Excel</span>
-    </div>
-  </div>
-  <nav>
-    <button id="nav-home" class="active" onclick="showView('home')">Home</button>
-    <button id="nav-tests" onclick="showView('tests')">Mocks</button>
-    <button id="nav-unlock" onclick="showView('unlock')">₹<span class="dynPrice">100</span> Pack</button>
-    <button id="nav-admin" onclick="showView('admin')">Admin</button>
-  </nav>
-</header>
-
-<div class="container">
-  <!-- HOME VIEW -->
-  <div id="view-home" class="view active">
-    <div class="hero">
-      <div class="badge" id="heroBadge">🔥 Launch Offer: Full Test Series @ ₹100 Only</div>
-      <h2>Class 9–12 CBSE & JEE Main CBT Mock Tests</h2>
-      <p>Real NTA-style interface (+4 / -1 marking), strict timer, instant score analysis, and detailed step-by-step solutions curated by Raghav Gupta.</p>
-      <div class="btn-row">
-        <button class="btn btn-gold" onclick="showView('tests')">Try Free Mock Test</button>
-        <button class="btn btn-outline" onclick="showView('unlock')">Unlock All Tests @ ₹<span class="dynPrice">100</span></button>
-      </div>
-    </div>
-
-    <div class="grid">
-      <div class="card">
-        <span class="pill free">FREE TRIAL</span>
-        <h3>Real Exam Difficulty</h3>
-        <p>Experience moderate-to-hard Maths MCQs before buying the complete series.</p>
-      </div>
-      <div class="card">
-        <span class="pill paid">NTA PATTERN</span>
-        <h3>+4 / -1 Marking & Timer</h3>
-        <p>Build speed and accuracy with color-coded question palettes and instant evaluation.</p>
-      </div>
-      <div class="card">
-        <span class="pill">INSTANT UNLOCK</span>
-        <h3>Pay via UPI & Start</h3>
-        <p>Simple QR payment with instant teacher verification and lifetime access to your batch.</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- TESTS LIST VIEW -->
-  <div id="view-tests" class="view">
-    <h2 style="color:var(--navy);margin-bottom:6px;">Available CBT Mock Tests</h2>
-    <p style="color:var(--muted);margin-bottom:14px;">Select a test to enter your name and begin.</p>
-    <div id="mockListGrid" class="grid"></div>
-  </div>
-
-  <!-- START TEST MODAL/VIEW -->
-  <div id="view-start" class="view">
-    <div class="card" style="max-width:480px;margin:20px auto;">
-      <h3 id="startTestTitle">Start Mock Test</h3>
-      <p id="startTestMeta" style="color:var(--muted);font-size:13px;margin-bottom:14px;"></p>
-      <label>Student Name</label>
-      <input type="text" id="studentName" placeholder="e.g. Devansh Garg" />
-      <label>Class / Exam</label>
-      <select id="studentClass">
-        <option>Class 11</option>
-        <option>Class 12</option>
-        <option>JEE Main</option>
-        <option>Class 10</option>
-        <option>Class 9</option>
-      </select>
-      <div class="btn-row">
-        <button class="btn btn-gold" onclick="beginCBT()">Start Test Now</button>
-        <button class="btn btn-navy" onclick="showView('tests')">Back</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- CBT EXAM VIEW -->
-  <div id="view-cbt" class="view">
-    <div class="cbt-header">
-      <div>
-        <div id="cbtTitle" style="font-weight:700;"></div>
-        <div id="cbtStudent" style="font-size:12px;color:#dbeafe;"></div>
-      </div>
-      <div class="timer" id="cbtTimer">15:00</div>
-    </div>
-    <div class="card">
-      <div style="font-weight:700;color:var(--navy);margin-bottom:10px;" id="qCounter">Question 1</div>
-      <div id="qText" style="font-size:16px;font-weight:600;margin-bottom:16px;"></div>
-      <div id="qOptions"></div>
-      <div style="display:flex;justify-content:space-between;margin-top:16px;flex-wrap:wrap;gap:8px;">
-        <button class="btn btn-navy" onclick="prevQ()">← Previous</button>
-        <button class="btn btn-gold" onclick="nextQ()">Next →</button>
-        <button class="btn btn-green" onclick="submitCBT()">Submit Test</button>
-      </div>
-      <div class="palette" id="qPalette"></div>
-    </div>
-  </div>
-
-  <!-- RESULT VIEW -->
-  <div id="view-result" class="view">
-    <div class="card" style="text-align:center;margin-bottom:20px;">
-      <h2 style="color:var(--navy);">Test Submitted!</h2>
-      <div style="font-size:42px;font-weight:800;color:var(--green);margin:10px 0;" id="resScore">0 / 20</div>
-      <p id="resSummary" style="color:var(--muted);"></p>
-      <div class="btn-row" style="margin-top:16px;">
-        <button class="btn btn-gold" onclick="showView('unlock')">Unlock Full Pack @ ₹<span class="dynPrice">100</span></button>
-        <button class="btn btn-navy" onclick="showView('tests')">All Mocks</button>
-      </div>
-    </div>
-    <div id="resSolutions"></div>
-  </div>
-
-  <!-- UNLOCK / PAYMENT VIEW -->
-  <div id="view-unlock" class="view">
-    <div class="card" style="max-width:520px;margin:0 auto;">
-      <span class="pill paid">LIMITED LAUNCH OFFER</span>
-      <h3>Unlock Full Test Series — ₹<span class="dynPrice">100</span> Only</h3>
-      <p style="color:var(--muted);font-size:14px;">Scan the QR code below using PhonePe, GPay, or Paytm, then submit your 12-digit UTR number.</p>
-      <div class="qr-box">
-        <div id="qrPreviewArea"><p style="color:var(--muted);font-size:13px;">(Admin can upload official UPI QR in Admin Panel)</p></div>
-        <p style="margin-top:10px;font-weight:700;color:var(--navy);">UPI ID: <span id="displayUpi">mathsbyraghav@upi</span></p>
-        <button class="btn btn-navy" style="padding:6px 14px;font-size:12px;margin-top:6px;" onclick="copyUpi()">Copy UPI ID</button>
-      </div>
-      <label>Your Name</label>
-      <input type="text" id="payName" placeholder="Full Name" />
-      <label>WhatsApp Number</label>
-      <input type="text" id="payPhone" placeholder="10-digit WhatsApp Number" />
-      <label>12-Digit UTR / Transaction ID</label>
-      <input type="text" id="payUtr" placeholder="e.g. 435612987654" />
-      <button class="btn btn-gold" style="width:100%;" onclick="submitPayment()">Submit Payment Request</button>
-      <p id="payMsg" style="margin-top:10px;font-weight:600;color:var(--green);"></p>
-    </div>
-  </div>
-
-  <!-- ADMIN VIEW -->
-  <div id="view-admin" class="view">
-    <div id="adminLoginBox" class="card" style="max-width:380px;margin:30px auto;text-align:center;">
-      <h3>Teacher Admin Panel</h3>
-      <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Enter PIN to manage mocks, QR, logo & scores.</p>
-      <input type="password" id="adminPinInput" placeholder="Enter PIN" style="text-align:center;" />
-      <button class="btn btn-navy" style="width:100%;" onclick="loginAdmin()">Unlock Admin</button>
-    </div>
-
-    <div id="adminPanel" style="display:none;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-        <h2 style="color:var(--navy);">Admin Dashboard</h2>
-        <button class="btn btn-danger" style="padding:6px 12px;font-size:12px;" onclick="logoutAdmin()">Lock</button>
-      </div>
-      <div class="tabs">
-        <button class="tab-btn active" onclick="showAdminTab('mocks', this)">Manage Mocks</button>
-        <button class="tab-btn" onclick="showAdminTab('settings', this)">Brand, Payment & QR</button>
-        <button class="tab-btn" onclick="showAdminTab('scores', this)">Student Scores</button>
-        <button class="tab-btn" onclick="showAdminTab('payments', this)">Payments</button>
-      </div>
-
-      <!-- TAB: MOCKS -->
-      <div id="atab-mocks" class="card">
-        <h3>Create New Mock Test</h3>
-        <input type="text" id="newMockTitle" placeholder="Mock Title (e.g. Limits & Derivatives Hard Test)" />
-        <select id="newMockType">
-          <option value="free">Free Trial</option>
-          <option value="paid">Paid Pack</option>
-        </select>
-        <input type="number" id="newMockTime" placeholder="Duration in minutes (e.g. 15)" value="15" />
-        <button class="btn btn-gold" onclick="addMock()">+ Create Mock</button>
-        <hr style="margin:20px 0;border:none;border-top:1px solid #e5e7eb;" />
-        <h3>Add Question to Mock</h3>
-        <select id="qMockSelect"></select>
-        <textarea id="qNewText" rows="2" placeholder="Question text..."></textarea>
-        <input type="text" id="qOptA" placeholder="Option A" />
-        <input type="text" id="qOptB" placeholder="Option B" />
-        <input type="text" id="qOptC" placeholder="Option C" />
-        <input type="text" id="qOptD" placeholder="Option D" />
-        <select id="qCorrect">
-          <option value="0">Correct: A</option>
-          <option value="1">Correct: B</option>
-          <option value="2">Correct: C</option>
-          <option value="3">Correct: D</option>
-        </select>
-        <input type="text" id="qSol" placeholder="Short solution explanation..." />
-        <button class="btn btn-navy" onclick="addQuestion()">+ Add Question</button>
-        <hr style="margin:20px 0;border:none;border-top:1px solid #e5e7eb;" />
-        <h3>Existing Mocks</h3>
-        <div id="adminMockList"></div>
-      </div>
-
-      <!-- TAB: SETTINGS -->
-      <div id="atab-settings" class="card" style="display:none;">
-        <h3>Brand, Payment & QR Settings</h3>
-        <label>Upload Official Brand Logo (PNG/JPG)</label>
-        <input type="file" accept="image/*" onchange="uploadImage(event, 'logo')" />
-        <label>Upload UPI QR Code Image</label>
-        <input type="file" accept="image/*" onchange="uploadImage(event, 'qr')" />
-        <label>UPI ID</label>
-        <input type="text" id="setUpi" />
-        <label>Launch Offer Price (₹)</label>
-        <input type="number" id="setPrice" />
-        <label>WhatsApp Number</label>
-        <input type="text" id="setWa" />
-        <label>Change Admin PIN</label>
-        <input type="text" id="setPin" />
-        <button class="btn btn-gold" onclick="saveSettings()">Save Settings</button>
-      </div>
-
-      <!-- TAB: SCORES -->
-      <div id="atab-scores" class="card" style="display:none;">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <h3>Student Mock Scores</h3>
-          <button class="btn btn-danger" style="padding:5px 10px;font-size:12px;" onclick="clearScores()">Clear All</button>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="brand" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <img id="navLogo" src="https://placehold.co/80x80/1e3a8a/ffffff?text=MRG" alt="Logo" />
+        <div>
+          <div class="brand-title" id="navTitle">Maths by Raghav Gupta</div>
+          <div class="brand-sub">NTA-Style CBT Mock Test Series</div>
         </div>
-        <div id="adminScoresTable"></div>
       </div>
+      <div class="nav-actions">
+        <a id="navInstaBtn" href="https://instagram.com" target="_blank" class="btn btn-outline btn-sm">📸 Instagram</a>
+        <button class="btn btn-primary btn-sm" onclick="openAdminLogin()">Admin</button>
+      </div>
+    </div>
+  </header>
 
-      <!-- TAB: PAYMENTS -->
-      <div id="atab-payments" class="card" style="display:none;">
-        <h3>Payment / UTR Requests</h3>
-        <div id="adminPaymentsTable"></div>
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-badge">🔥 V2 Live Platform • Real-Time Sync</div>
+      <h1>Master Mathematics with Real NTA-Style CBT Mocks</h1>
+      <p>Structured chapter-wise practice & full-length mock tests for Class 9, 10, 11, 12 & JEE with instant +4 / -1 scoring and detailed solutions.</p>
+      <div class="hero-stats">
+        <span class="stat-pill">📚 5 Classes</span>
+        <span class="stat-pill">⚡ Instant Results</span>
+        <span class="stat-pill">🔒 One-Time Secure Unlock</span>
+      </div>
+    </section>
+
+    <!-- Class Selector -->
+    <h2 class="section-title">Select Your Class / Exam</h2>
+    <div class="class-tabs" id="classTabs"></div>
+
+    <!-- Plans Grid -->
+    <h2 class="section-title" id="plansHeading">Available Plans</h2>
+    <div class="grid-4" id="plansGrid"></div>
+
+    <!-- Mocks List -->
+    <h2 class="section-title" id="mocksHeading">Mock Tests</h2>
+    <div id="mocksContainer"></div>
+  </main>
+
+  <footer>
+    © <span id="footerYear"></span> <strong id="footerBrand">Maths by Raghav Gupta</strong> • All rights reserved.
+  </footer>
+
+  <!-- Unlock / Payment Modal -->
+  <div class="modal-backdrop" id="unlockModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="unlockModalTitle">Unlock Plan</h3>
+        <button class="close-btn" onclick="closeModal('unlockModal')">×</button>
+      </div>
+      <div class="qr-box">
+        <div style="font-weight:700;color:var(--primary-dark);">Step 1: Pay via GPay / UPI</div>
+        <div style="font-size:1.3rem;font-weight:800;color:var(--primary);" id="unlockPriceText">₹0</div>
+        <img id="modalQrImg" src="https://placehold.co/220x220/eef2ff/1e3a8a?text=GPay+QR" alt="GPay QR" />
+        <div style="font-size:0.84rem;color:var(--muted);margin-top:6px;">
+          Step 2: Send payment screenshot on Instagram<br/>
+          <strong style="color:var(--primary);" id="modalInstaHandle">@mathsbyraghavgupta</strong>
+        </div>
+      </div>
+      <div class="field">
+        <label>Your Full Name</label>
+        <input id="studentNameInput" class="input" placeholder="e.g. Rahul Sharma" />
+      </div>
+      <div class="field">
+        <label>Enter One-Time Unlock Code (from Admin)</label>
+        <input id="unlockCodeInput" class="input" placeholder="e.g. RG-9K4X" style="text-transform:uppercase;font-weight:700;letter-spacing:1px;" />
+      </div>
+      <button class="btn btn-primary" style="width:100%;" onclick="verifyAndUnlock()">Verify & Unlock Plan</button>
+    </div>
+  </div>
+
+  <!-- CBT Test Runner Modal -->
+  <div class="modal-backdrop" id="testModal">
+    <div class="modal wide">
+      <div class="modal-header">
+        <div>
+          <h3 id="testTitle">Mock Test</h3>
+          <div style="font-size:0.8rem;color:var(--muted);" id="testMeta">Timer</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="badge badge-paid" id="timerBadge">00:00</span>
+          <button class="btn btn-danger btn-sm" onclick="submitTest()">Submit</button>
+        </div>
+      </div>
+      <div class="cbt-layout">
+        <div>
+          <div style="font-weight:700;color:var(--primary-dark);margin-bottom:8px;" id="qCounter">Question 1 of 1</div>
+          <div style="font-size:1rem;font-weight:600;margin-bottom:14px;" id="qText"></div>
+          <div id="qOptions"></div>
+          <div style="display:flex;justify-content:space-between;margin-top:16px;">
+            <button class="btn btn-outline btn-sm" onclick="prevQ()">← Previous</button>
+            <button class="btn btn-outline btn-sm" onclick="clearQ()">Clear</button>
+            <button class="btn btn-primary btn-sm" onclick="nextQ()">Next →</button>
+          </div>
+        </div>
+        <div style="background:#f8fafc;border:1px solid var(--border);border-radius:14px;padding:12px;">
+          <div style="font-size:0.82rem;font-weight:700;margin-bottom:8px;">Question Palette</div>
+          <div class="palette-grid" id="qPalette"></div>
+        </div>
       </div>
     </div>
   </div>
-</div>
 
-<div class="footer">
-  © 2026 Maths by Raghav Gupta • Learn • Practice • Excel
-</div>
+  <!-- Result Modal -->
+  <div class="modal-backdrop" id="resultModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Test Result Summary</h3>
+        <button class="close-btn" onclick="closeModal('resultModal')">×</button>
+      </div>
+      <div style="text-align:center;padding:12px 0;">
+        <div style="font-size:2.4rem;font-weight:800;color:var(--primary);" id="resScore">0 / 0</div>
+        <div style="color:var(--muted);font-weight:600;" id="resBreakdown"></div>
+      </div>
+      <div id="resSolutions" style="margin-top:12px;max-height:280px;overflow-y:auto;"></div>
+      <button class="btn btn-primary" style="width:100%;margin-top:14px;" onclick="closeModal('resultModal')">Done</button>
+    </div>
+  </div>
 
-<script>
-const DEFAULT_DATA = {
-  pin: "gunu2310",
-  upi: "mathsbyraghav@upi",
-  price: 100,
-  wa: "",
-  logo: "",
-  qr: "",
-  mocks: [
-    {
-      id: "m1",
-      title: "Free Trial: Limits & Derivatives Hard Mock",
-      type: "free",
-      duration: 15,
-      questions: [
-        { q: "lim (x→0) (sin 5x) / (x) is equal to:", opts: ["1", "5", "0", "1/5"], ans: 1, sol: "Using standard limit lim(θ→0) sin(θ)/θ = 1, multiply and divide by 5 to get 5." },
-        { q: "If f(x) = x³ - 3x + 2, then f'(2) equals:", opts: ["9", "6", "12", "3"], ans: 0, sol: "f'(x) = 3x² - 3. At x = 2: 3(4) - 3 = 9." },
-        { q: "The slope of the line 3x + 4y - 7 = 0 is:", opts: ["3/4", "-3/4", "4/3", "-4/3"], ans: 1, sol: "Slope m = -A/B = -3/4." },
-        { q: "If 2, x, 18 are in GP (x > 0), then x is:", opts: ["10", "6", "8", "12"], ans: 1, sol: "x² = 2 × 18 = 36 ⇒ x = 6." },
-        { q: "Derivative of sin(2x) with respect to x is:", opts: ["cos(2x)", "2cos(2x)", "-2cos(2x)", "sin(2x)"], ans: 1, sol: "By chain rule, d/dx[sin(2x)] = 2cos(2x)." }
-      ]
+  <!-- Admin Login Modal -->
+  <div class="modal-backdrop" id="adminLoginModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Admin Login</h3>
+        <button class="close-btn" onclick="closeModal('adminLoginModal')">×</button>
+      </div>
+      <div class="field">
+        <label>Enter Admin Password</label>
+        <input id="adminPassInput" type="password" class="input" placeholder="Password" />
+      </div>
+      <button class="btn btn-primary" style="width:100%;" onclick="checkAdminPass()">Login</button>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Modal -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal wide">
+      <div class="modal-header">
+        <h3>Admin Panel — Global Live Control</h3>
+        <button class="close-btn" onclick="closeModal('adminModal')">×</button>
+      </div>
+      <div class="admin-tabs">
+        <button class="admin-tab active" onclick="switchAdminTab('codes', this)">🔑 Codes Manager</button>
+        <button class="admin-tab" onclick="switchAdminTab('branding', this)">🎨 Branding & QR</button>
+        <button class="admin-tab" onclick="switchAdminTab('pricing', this)">💰 Pricing & Plans</button>
+        <button class="admin-tab" onclick="switchAdminTab('mocks', this)">📝 Mocks Manager</button>
+        <button class="admin-tab" onclick="switchAdminTab('results', this)">📊 Student Results</button>
+      </div>
+
+      <!-- Tab: Codes -->
+      <div id="tab-codes" class="admin-pane">
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div class="field">
+            <label>Select Class</label>
+            <select id="genCodeClass" class="input"></select>
+          </div>
+          <div class="field">
+            <label>Select Plan</label>
+            <select id="genCodePlan" class="input">
+              <option value="starter">₹1 Starter Plan</option>
+              <option value="pro">₹100 Pro Plan</option>
+              <option value="complete">₹300 Complete Plan</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-gold" onclick="generateAdminCode()">+ 1-Click Generate Unique Code</button>
+        <div id="latestCodeBox" style="margin:12px 0;font-weight:800;color:var(--primary);"></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Code</th><th>Class / Plan</th><th>Status</th><th>Used By</th><th>Action</th></tr></thead>
+            <tbody id="codesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab: Branding -->
+      <div id="tab-branding" class="admin-pane hidden">
+        <div class="field"><label>Website Title</label><input id="setSiteTitle" class="input" /></div>
+        <div class="field"><label>Logo Image URL</label><input id="setLogoUrl" class="input" /></div>
+        <div class="field"><label>GPay / UPI QR Image URL</label><input id="setQrUrl" class="input" /></div>
+        <div class="field"><label>Instagram Handle (e.g. @mathsbyraghavgupta)</label><input id="setInsta" class="input" /></div>
+        <button class="btn btn-primary" onclick="saveBranding()">Save & Sync Live</button>
+      </div>
+
+      <!-- Tab: Pricing -->
+      <div id="tab-pricing" class="admin-pane hidden">
+        <div id="pricingEditor"></div>
+        <button class="btn btn-primary" style="margin-top:10px;" onclick="savePricing()">Save All Prices Live</button>
+      </div>
+
+      <!-- Tab: Mocks -->
+      <div id="tab-mocks" class="admin-pane hidden">
+        <div class="grid-2">
+          <div class="field"><label>Class</label><select id="mockClass" class="input"></select></div>
+          <div class="field">
+            <label>Plan Tier</label>
+            <select id="mockPlan" class="input">
+              <option value="demo">Demo (Free)</option>
+              <option value="starter">Starter</option>
+              <option value="pro">Pro</option>
+              <option value="complete">Complete</option>
+            </select>
+          </div>
+          <div class="field"><label>Mock Title</label><input id="mockTitle" class="input" placeholder="e.g. Quadratic Equations Test 1" /></div>
+          <div class="field"><label>Duration (Minutes)</label><input id="mockDuration" type="number" class="input" value="15" /></div>
+        </div>
+        <div class="field">
+          <label>Questions JSON (Format: [{"q":"2+2?","opts":["3","4","5","6"],"ans":1}])</label>
+          <textarea id="mockQuestionsJson" class="input" rows="4">[{"q":"What is the derivative of x²?","opts":["x","2x","x²","2"],"ans":1},{"q":"Value of sin(90°)?","opts":["0","0.5","1","-1"],"ans":2}]</textarea>
+        </div>
+        <button class="btn btn-primary" onclick="addMock()">+ Publish Mock Live</button>
+        <div class="table-wrap" style="margin-top:14px;">
+          <table>
+            <thead><tr><th>Title</th><th>Class</th><th>Plan</th><th>Qs</th><th>Action</th></tr></thead>
+            <tbody id="mocksTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab: Results -->
+      <div id="tab-results" class="admin-pane hidden">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Student</th><th>Mock</th><th>Score</th><th>Date</th></tr></thead>
+            <tbody id="resultsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore, doc, getDoc, setDoc, onSnapshot,
+      collection, addDoc, updateDoc, deleteDoc, query, where, getDocs, orderBy
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDcJSE3wxp5WP5VeTrEROM_cF_e2y-A3d8",
+      authDomain: "maths-by-raghav-gupta.firebaseapp.com",
+      projectId: "maths-by-raghav-gupta",
+      storageBucket: "maths-by-raghav-gupta.firebasestorage.app",
+      messagingSenderId: "273203464543",
+      appId: "1:273203464543:web:f8c4a35451d4fb702b4eea"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const CLASSES = ["Class 9", "Class 10", "Class 11", "Class 12", "JEE"];
+    const PLANS = [
+      { id: "demo", name: "Demo / Free", badge: "FREE", desc: "Try 1 sample mock free" },
+      { id: "starter", name: "Starter Plan", badge: "STARTER", desc: "Essential practice tests" },
+      { id: "pro", name: "Pro Plan", badge: "POPULAR", desc: "Chapter-wise + Full mocks" },
+      { id: "complete", name: "Complete Pack", badge: "BEST VALUE", desc: "All tests & full access", best: true }
+    ];
+
+    let state = {
+      activeClass: "Class 10",
+      settings: {
+        siteTitle: "Maths by Raghav Gupta",
+        logoUrl: "https://placehold.co/80x80/1e3a8a/ffffff?text=MRG",
+        qrUrl: "https://placehold.co/220x220/eef2ff/1e3a8a?text=GPay+QR",
+        instaHandle: "@mathsbyraghavgupta",
+        prices: {
+          "Class 9": { demo: 0, starter: 1, pro: 100, complete: 300 },
+          "Class 10": { demo: 0, starter: 1, pro: 100, complete: 300 },
+          "Class 11": { demo: 0, starter: 1, pro: 100, complete: 300 },
+          "Class 12": { demo: 0, starter: 1, pro: 100, complete: 300 },
+          "JEE": { demo: 0, starter: 1, pro: 100, complete: 300 }
+        }
+      },
+      mocks: [],
+      codes: [],
+      results: [],
+      unlocked: JSON.parse(localStorage.getItem("mrg_unlocked") || "{}"),
+      pendingUnlock: null,
+      activeTest: null,
+      qIndex: 0,
+      answers: {},
+      timerInt: null,
+      timeLeft: 0
+    };
+
+    const $ = (id) => document.getElementById(id);
+    window.toast = (msg) => {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2600);
+    };
+    window.closeModal = (id) => $(id).classList.remove("open");
+    const openModal = (id) => $(id).classList.add("open");
+
+    // Live Firebase Sync: Settings
+    onSnapshot(doc(db, "config", "settings"), (snap) => {
+      if (snap.exists()) {
+        state.settings = { ...state.settings, ...snap.data() };
+      }
+      applyBranding();
+      renderPlans();
+    });
+
+    // Live Firebase Sync: Mocks
+    onSnapshot(collection(db, "mocks"), (snap) => {
+      state.mocks = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderMocks();
+      renderAdminMocks();
+    });
+
+    // Live Firebase Sync: Codes
+    onSnapshot(collection(db, "codes"), (snap) => {
+      state.codes = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderAdminCodes();
+    });
+
+    // Live Firebase Sync: Results
+    onSnapshot(collection(db, "results"), (snap) => {
+      state.results = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderAdminResults();
+    });
+
+    function applyBranding() {
+      const s = state.settings;
+      $("navLogo").src = s.logoUrl || "https://placehold.co/80x80/1e3a8a/ffffff?text=MRG";
+      $("navTitle").textContent = s.siteTitle || "Maths by Raghav Gupta";
+      $("footerBrand").textContent = s.siteTitle || "Maths by Raghav Gupta";
+      $("footerYear").textContent = new Date().getFullYear();
+      $("modalQrImg").src = s.qrUrl || "https://placehold.co/220x220/eef2ff/1e3a8a?text=GPay+QR";
+      const handle = (s.instaHandle || "@mathsbyraghavgupta").replace(/^@/, "");
+      $("modalInstaHandle").textContent = "@" + handle;
+      $("navInstaBtn").href = "https://instagram.com/" + handle;
     }
-  ],
-  scores: [],
-  payments: []
-};
 
-let db = JSON.parse(localStorage.getItem("mbrg_db")) || DEFAULT_DATA;
-function saveDB() { localStorage.setItem("mbrg_db", JSON.stringify(db)); applySettings(); }
+    function renderClassTabs() {
+      $("classTabs").innerHTML = CLASSES.map(c => `
+        <button class="class-tab ${state.activeClass === c ? 'active' : ''}" onclick="selectClass('${c}')">${c}</button>
+      `).join("");
+      $("genCodeClass").innerHTML = CLASSES.map(c => `<option value="${c}">${c}</option>`).join("");
+      $("mockClass").innerHTML = CLASSES.map(c => `<option value="${c}">${c}</option>`).join("");
+    }
 
-let currentMock = null, currentQ = 0, answers = {}, timerInt = null, timeLeft = 0, curStudent = "", curClass = "";
+    window.selectClass = (c) => {
+      state.activeClass = c;
+      renderClassTabs();
+      renderPlans();
+      renderMocks();
+    };
 
-function applySettings() {
-  document.querySelectorAll(".dynPrice").forEach(el => el.textContent = db.price);
-  document.getElementById("heroBadge").textContent = `🔥 Launch Offer: Full Test Series @ ₹${db.price} Only`;
-  document.getElementById("displayUpi").textContent = db.upi;
-  const hLogo = document.getElementById("headerLogo");
-  if (db.logo) {
-    hLogo.outerHTML = `<img id="headerLogo" src="${db.logo}" alt="Logo" />`;
-  }
-  const qrArea = document.getElementById("qrPreviewArea");
-  if (db.qr) {
-    qrArea.innerHTML = `<img src="${db.qr}" alt="UPI QR" />`;
-  }
-  renderMocks();
-}
+    function isPlanUnlocked(cls, planId) {
+      if (planId === "demo") return true;
+      return !!state.unlocked[`${cls}_${planId}`];
+    }
 
-function showView(id) {
-  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-  document.getElementById("view-" + id).classList.add("active");
-  document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
-  const nb = document.getElementById("nav-" + id);
-  if (nb) nb.classList.add("active");
-  if (id === "tests") renderMocks();
-}
+    function renderPlans() {
+      const cls = state.activeClass;
+      $("plansHeading").textContent = `${cls} — Plans & Pricing`;
+      const pMap = (state.settings.prices && state.settings.prices[cls]) || { demo: 0, starter: 1, pro: 100, complete: 300 };
 
-function renderMocks() {
-  const grid = document.getElementById("mockListGrid");
-  grid.innerHTML = db.mocks.map(m => `
-    <div class="card">
-      <span class="pill ${m.type === 'free' ? 'free' : 'paid'}">${m.type === 'free' ? 'FREE TRIAL' : 'PAID PACK'}</span>
-      <h3>${m.title}</h3>
-      <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">${m.questions.length} Questions • ${m.duration} Mins • +4/-1</p>
-      <button class="btn ${m.type === 'free' ? 'btn-gold' : 'btn-navy'}" onclick="openStart('${m.id}')">
-        ${m.type === 'free' ? 'Start Free Mock' : 'Unlock / Start'}
-      </button>
-    </div>
-  `).join("");
-}
+      $("plansGrid").innerHTML = PLANS.map(p => {
+        const price = pMap[p.id] ?? 0;
+        const unlocked = isPlanUnlocked(cls, p.id);
+        return `
+          <div class="card plan-card ${p.best ? 'best' : ''}">
+            ${p.best ? '<div class="best-ribbon">★ BEST VALUE</div>' : ''}
+            <span class="badge ${p.id === 'demo' ? 'badge-free' : 'badge-paid'}">${p.badge}</span>
+            <h3 style="margin-top:8px;color:var(--primary-dark);">${p.name}</h3>
+            <div class="plan-price">${price == 0 ? 'Free' : '₹' + price}</div>
+            <div class="plan-meta">${p.desc}</div>
+            ${unlocked
+              ? `<button class="btn btn-success btn-sm" style="width:100%;" onclick="document.getElementById('mocksHeading').scrollIntoView({behavior:'smooth'})">✓ Unlocked</button>`
+              : `<button class="btn ${p.best ? 'btn-gold' : 'btn-primary'} btn-sm" style="width:100%;" onclick="openUnlockModal('${cls}','${p.id}','${p.name}',${price})">Unlock Now</button>`
+            }
+          </div>
+        `;
+      }).join("");
+    }
 
-function openStart(id) {
-  currentMock = db.mocks.find(m => m.id === id);
-  if (!currentMock || currentMock.questions.length === 0) return alert("Is mock mein abhi questions add nahi hue hain.");
-  document.getElementById("startTestTitle").textContent = currentMock.title;
-  document.getElementById("startTestMeta").textContent = `${currentMock.questions.length} Questions • ${currentMock.duration} Minutes • Marking: +4 / -1`;
-  showView("start");
-}
+    function renderMocks() {
+      const cls = state.activeClass;
+      $("mocksHeading").textContent = `${cls} — Mock Tests`;
+      const list = state.mocks.filter(m => m.class === cls);
+      if (!list.length) {
+        $("mocksContainer").innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">No mock tests published for ${cls} yet. Admin will add soon!</div>`;
+        return;
+      }
+      $("mocksContainer").innerHTML = list.map(m => {
+        const unlocked = isPlanUnlocked(cls, m.plan);
+        return `
+          <div class="mock-item">
+            <div class="mock-info">
+              <h4>${m.title}</h4>
+              <p>${m.plan.toUpperCase()} Plan • ${m.duration || 15} mins • ${(m.questions || []).length} Questions</p>
+            </div>
+            ${unlocked
+              ? `<button class="btn btn-primary btn-sm" onclick="startMock('${m.id}')">Start Test →</button>`
+              : `<button class="btn btn-outline btn-sm" onclick="openUnlockModal('${cls}','${m.plan}','${m.plan.toUpperCase()} Plan',${(state.settings.prices?.[cls]?.[m.plan]) ?? 100})">🔒 Locked</button>`
+            }
+          </div>
+        `;
+      }).join("");
+    }
 
-function beginCBT() {
-  curStudent = document.getElementById("studentName").value.trim() || "Student";
-  curClass = document.getElementById("studentClass").value;
-  currentQ = 0; answers = {}; timeLeft = currentMock.duration * 60;
-  document.getElementById("cbtTitle").textContent = currentMock.title;
-  document.getElementById("cbtStudent").textContent = `${curStudent} (${curClass})`;
-  showView("cbt");
-  renderQuestion();
-  clearInterval(timerInt);
-  timerInt = setInterval(() => {
-    timeLeft--;
-    const m = String(Math.floor(timeLeft / 60)).padStart(2, "0");
-    const s = String(timeLeft % 60).padStart(2, "0");
-    document.getElementById("cbtTimer").textContent = `${m}:${s}`;
-    if (timeLeft <= 0) submitCBT();
-  }, 1000);
-}
+    window.openUnlockModal = (cls, planId, planName, price) => {
+      state.pendingUnlock = { cls, planId, planName };
+      $("unlockModalTitle").textContent = `Unlock ${cls} — ${planName}`;
+      $("unlockPriceText").textContent = `₹${price}`;
+      $("unlockCodeInput").value = "";
+      openModal("unlockModal");
+    };
 
-function renderQuestion() {
-  const q = currentMock.questions[currentQ];
-  document.getElementById("qCounter").textContent = `Question ${currentQ + 1} of ${currentMock.questions.length}`;
-  document.getElementById("qText").textContent = q.q;
-  document.getElementById("qOptions").innerHTML = q.opts.map((o, i) => `
-    <div class="option ${answers[currentQ] === i ? 'selected' : ''}" onclick="selectOpt(${i})">
-      <strong>${String.fromCharCode(65+i)}.</strong> <span>${o}</span>
-    </div>
-  `).join("");
-  document.getElementById("qPalette").innerHTML = currentMock.questions.map((_, i) => `
-    <button class="pal-btn ${answers[i] !== undefined ? 'answered' : ''} ${i === currentQ ? 'current' : ''}" onclick="jumpQ(${i})">${i+1}</button>
-  `).join("");
-}
+    window.verifyAndUnlock = async () => {
+      const name = $("studentNameInput").value.trim();
+      const code = $("unlockCodeInput").value.trim().toUpperCase();
+      if (!name) return toast("Please enter your name");
+      if (!code) return toast("Please enter unlock code");
+      if (!state.pendingUnlock) return;
 
-function selectOpt(i) { answers[currentQ] = i; renderQuestion(); }
-function nextQ() { if (currentQ < currentMock.questions.length - 1) { currentQ++; renderQuestion(); } }
-function prevQ() { if (currentQ > 0) { currentQ--; renderQuestion(); } }
-function jumpQ(i) { currentQ = i; renderQuestion(); }
+      const { cls, planId } = state.pendingUnlock;
+      const match = state.codes.find(c => c.code === code);
+      if (!match) return toast("❌ Invalid unlock code!");
+      if (match.used) return toast("⚠️ Code already used!");
+      if (match.class !== cls || match.plan !== planId) {
+        return toast(`⚠️ Code is for ${match.class} (${match.plan.toUpperCase()})`);
+      }
 
-function submitCBT() {
-  clearInterval(timerInt);
-  let score = 0, correct = 0, wrong = 0;
-  currentMock.questions.forEach((q, i) => {
-    if (answers[i] === undefined) return;
-    if (answers[i] === q.ans) { score += 4; correct++; }
-    else { score -= 1; wrong++; }
-  });
-  const max = currentMock.questions.length * 4;
-  document.getElementById("resScore").textContent = `${score} / ${max}`;
-  document.getElementById("resSummary").textContent = `${curStudent} • Correct: ${correct} | Wrong: ${wrong} | Unattempted: ${currentMock.questions.length - correct - wrong}`;
-  db.scores.unshift({ name: curStudent, cls: curClass, mock: currentMock.title, score: `${score}/${max}`, date: new Date().toLocaleDateString() });
-  saveDB();
+      try {
+        await updateDoc(doc(db, "codes", match.id), {
+          used: true,
+          usedBy: name,
+          usedAt: new Date().toISOString()
+        });
+        state.unlocked[`${cls}_${planId}`] = true;
+        localStorage.setItem("mrg_unlocked", JSON.stringify(state.unlocked));
+        localStorage.setItem("mrg_student", name);
+        closeModal("unlockModal");
+        renderPlans();
+        renderMocks();
+        toast("🎉 Plan Unlocked Successfully!");
+      } catch (e) {
+        toast("Error verifying code: " + e.message);
+      }
+    };
 
-  document.getElementById("resSolutions").innerHTML = currentMock.questions.map((q, i) => `
-    <div class="card" style="margin-bottom:12px;">
-      <p><strong>Q${i+1}:</strong> ${q.q}</p>
-      <p style="font-size:13px;color:var(--green);margin-top:4px;"><strong>Correct Answer:</strong> ${String.fromCharCode(65+q.ans)}. ${q.opts[q.ans]}</p>
-      <p style="font-size:13px;color:var(--muted);margin-top:2px;"><strong>Solution:</strong> ${q.sol || '—'}</p>
-    </div>
-  `).join("");
-  showView("result");
-}
+    // CBT Test Runner
+    window.startMock = (id) => {
+      const m = state.mocks.find(x => x.id === id);
+      if (!m || !m.questions?.length) return toast("No questions in this mock.");
+      state.activeTest = m;
+      state.qIndex = 0;
+      state.answers = {};
+      state.timeLeft = (m.duration || 15) * 60;
+      $("testTitle").textContent = m.title;
+      $("testMeta").textContent = `${m.class} • +4 / -1 Marking`;
+      renderQuestion();
+      openModal("testModal");
+      clearInterval(state.timerInt);
+      state.timerInt = setInterval(() => {
+        state.timeLeft--;
+        const mm = String(Math.floor(state.timeLeft / 60)).padStart(2, "0");
+        const ss = String(state.timeLeft % 60).padStart(2, "0");
+        $("timerBadge").textContent = `${mm}:${ss}`;
+        if (state.timeLeft <= 0) submitTest();
+      }, 1000);
+    };
 
-function copyUpi() {
-  navigator.clipboard.writeText(db.upi);
-  alert("UPI ID copied: " + db.upi);
-}
+    function renderQuestion() {
+      const qs = state.activeTest.questions;
+      const q = qs[state.qIndex];
+      $("qCounter").textContent = `Question ${state.qIndex + 1} of ${qs.length}`;
+      $("qText").textContent = q.q;
+      $("qOptions").innerHTML = (q.opts || []).map((opt, idx) => `
+        <button class="option-btn ${state.answers[state.qIndex] === idx ? 'selected' : ''}" onclick="pickOpt(${idx})">
+          <strong>${String.fromCharCode(65 + idx)}.</strong> ${opt}
+        </button>
+      `).join("");
+      $("qPalette").innerHTML = qs.map((_, i) => `
+        <button class="pal-btn ${state.answers[i] !== undefined ? 'answered' : ''} ${i === state.qIndex ? 'current' : ''}" onclick="jumpQ(${i})">${i + 1}</button>
+      `).join("");
+    }
+    window.pickOpt = (idx) => { state.answers[state.qIndex] = idx; renderQuestion(); };
+    window.clearQ = () => { delete state.answers[state.qIndex]; renderQuestion(); };
+    window.prevQ = () => { if (state.qIndex > 0) { state.qIndex--; renderQuestion(); } };
+    window.nextQ = () => { if (state.qIndex < state.activeTest.questions.length - 1) { state.qIndex++; renderQuestion(); } };
+    window.jumpQ = (i) => { state.qIndex = i; renderQuestion(); };
 
-function submitPayment() {
-  const name = document.getElementById("payName").value.trim();
-  const phone = document.getElementById("payPhone").value.trim();
-  const utr = document.getElementById("payUtr").value.trim();
-  if (!name || !utr) return alert("Please enter your Name and UTR number.");
-  db.payments.unshift({ name, phone, utr, status: "Pending", date: new Date().toLocaleDateString() });
-  saveDB();
-  document.getElementById("payMsg").textContent = "Request submitted! Admin will verify and unlock your batch soon.";
-  document.getElementById("payName").value = "";
-  document.getElementById("payPhone").value = "";
-  document.getElementById("payUtr").value = "";
-}
+    window.submitTest = async () => {
+      clearInterval(state.timerInt);
+      const qs = state.activeTest.questions;
+      let correct = 0, wrong = 0, unattempted = 0;
+      qs.forEach((q, i) => {
+        if (state.answers[i] === undefined) unattempted++;
+        else if (state.answers[i] === q.ans) correct++;
+        else wrong++;
+      });
+      const score = correct * 4 - wrong;
+      const maxScore = qs.length * 4;
+      $("resScore").textContent = `${score} / ${maxScore}`;
+      $("resBreakdown").textContent = `✅ ${correct} Correct • ❌ ${wrong} Wrong • ⚪ ${unattempted} Skipped`;
+      $("resSolutions").innerHTML = qs.map((q, i) => `
+        <div style="padding:8px 0;border-bottom:1px solid var(--border);font-size:0.84rem;">
+          <strong>Q${i + 1}:</strong> ${q.q}<br/>
+          <span style="color:var(--success);font-weight:700;">Ans: ${q.opts[q.ans]}</span>
+        </div>
+      `).join("");
+      closeModal("testModal");
+      openModal("resultModal");
 
-function loginAdmin() {
-  if (document.getElementById("adminPinInput").value === db.pin) {
-    document.getElementById("adminLoginBox").style.display = "none";
-    document.getElementById("adminPanel").style.display = "block";
-    loadAdminData();
-  } else alert("Wrong PIN!");
-}
+      try {
+        await addDoc(collection(db, "results"), {
+          student: localStorage.getItem("mrg_student") || "Guest Student",
+          mockTitle: state.activeTest.title,
+          score: `${score} / ${maxScore}`,
+          date: new Date().toLocaleDateString()
+        });
+      } catch {}
+    };
 
-function logoutAdmin() {
-  document.getElementById("adminLoginBox").style.display = "block";
-  document.getElementById("adminPanel").style.display = "none";
-  document.getElementById("adminPinInput").value = "";
-}
+    // Admin Panel
+    window.openAdminLogin = () => { $("adminPassInput").value = ""; openModal("adminLoginModal"); };
+    window.checkAdminPass = () => {
+      if ($("adminPassInput").value === "gunu2310") {
+        closeModal("adminLoginModal");
+        loadAdminInputs();
+        openModal("adminModal");
+      } else {
+        toast("❌ Wrong Admin Password");
+      }
+    };
+    window.switchAdminTab = (tab, btn) => {
+      document.querySelectorAll(".admin-pane").forEach(el => el.classList.add("hidden"));
+      document.querySelectorAll(".admin-tab").forEach(el => el.classList.remove("active"));
+      $("tab-" + tab).classList.remove("hidden");
+      btn.classList.add("active");
+    };
 
-function showAdminTab(id, btn) {
-  ["mocks","settings","scores","payments"].forEach(t => document.getElementById("atab-"+t).style.display = "none");
-  document.getElementById("atab-"+id).style.display = "block";
-  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-  btn.classList.add("active");
-}
+    function loadAdminInputs() {
+      const s = state.settings;
+      $("setSiteTitle").value = s.siteTitle || "";
+      $("setLogoUrl").value = s.logoUrl || "";
+      $("setQrUrl").value = s.qrUrl || "";
+      $("setInsta").value = s.instaHandle || "";
+      $("pricingEditor").innerHTML = CLASSES.map(c => {
+        const p = s.prices?.[c] || { demo: 0, starter: 1, pro: 100, complete: 300 };
+        return `
+          <div style="margin-bottom:10px;padding:10px;background:#f8fafc;border-radius:10px;">
+            <strong style="color:var(--primary-dark);">${c}</strong>
+            <div class="grid-4" style="margin-top:6px;">
+              <div><label style="font-size:0.75rem;">Starter ₹</label><input class="input" type="number" id="pr_${c}_starter" value="${p.starter}" /></div>
+              <div><label style="font-size:0.75rem;">Pro ₹</label><input class="input" type="number" id="pr_${c}_pro" value="${p.pro}" /></div>
+              <div><label style="font-size:0.75rem;">Complete ₹</label><input class="input" type="number" id="pr_${c}_complete" value="${p.complete}" /></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
 
-function loadAdminData() {
-  document.getElementById("setUpi").value = db.upi;
-  document.getElementById("setPrice").value = db.price;
-  document.getElementById("setWa").value = db.wa;
-  document.getElementById("setPin").value = db.pin;
+    window.generateAdminCode = async () => {
+      const cls = $("genCodeClass").value;
+      const plan = $("genCodePlan").value;
+      const rand = Math.random().toString(36).substring(2, 6).toUpperCase();
+      const code = `RG-${rand}`;
+      try {
+        await addDoc(collection(db, "codes"), {
+          code, class: cls, plan, used: false, usedBy: "-", createdAt: new Date().toISOString()
+        });
+        $("latestCodeBox").innerHTML = `New Code Generated: <span style="background:#dbeafe;padding:4px 10px;border-radius:8px;">${code}</span> <button class="btn btn-outline btn-sm" onclick="navigator.clipboard.writeText('${code}');toast('Copied!')">Copy</button>`;
+        toast("Code generated & saved live!");
+      } catch (e) {
+        toast("Error: " + e.message);
+      }
+    };
 
-  document.getElementById("qMockSelect").innerHTML = db.mocks.map(m => `<option value="${m.id}">${m.title}</option>`).join("");
-  document.getElementById("adminMockList").innerHTML = db.mocks.map(m => `
-    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #eee;">
-      <span><strong>${m.title}</strong> (${m.questions.length} Qs)</span>
-      <button class="btn btn-danger" style="padding:4px 10px;font-size:12px;" onclick="deleteMock('${m.id}')">Delete</button>
-    </div>
-  `).join("");
+    function renderAdminCodes() {
+      $("codesTableBody").innerHTML = state.codes.map(c => `
+        <tr>
+          <td><strong>${c.code}</strong></td>
+          <td>${c.class} / ${c.plan}</td>
+          <td><span class="badge ${c.used ? 'badge-used' : 'badge-unused'}">${c.used ? 'USED' : 'UNUSED'}</span></td>
+          <td>${c.usedBy || '-'}</td>
+          <td><button class="btn btn-danger btn-sm" onclick="delDoc('codes','${c.id}')">Del</button></td>
+        </tr>
+      `).join("");
+    }
 
-  document.getElementById("adminScoresTable").innerHTML = db.scores.length ? `
-    <table><tr><th>Name</th><th>Class</th><th>Mock</th><th>Score</th></tr>
-    ${db.scores.map(s => `<tr><td>${s.name}</td><td>${s.cls}</td><td>${s.mock}</td><td><strong>${s.score}</strong></td></tr>`).join("")}
-    </table>` : "<p style='color:var(--muted);margin-top:8px;'>No attempts yet.</p>";
+    window.saveBranding = async () => {
+      const payload = {
+        siteTitle: $("setSiteTitle").value.trim(),
+        logoUrl: $("setLogoUrl").value.trim(),
+        qrUrl: $("setQrUrl").value.trim(),
+        instaHandle: $("setInsta").value.trim()
+      };
+      await setDoc(doc(db, "config", "settings"), payload, { merge: true });
+      toast("Branding synced live!");
+    };
 
-  document.getElementById("adminPaymentsTable").innerHTML = db.payments.length ? `
-    <table><tr><th>Name</th><th>Phone</th><th>UTR</th><th>Status</th><th>Action</th></tr>
-    ${db.payments.map((p, i) => `<tr><td>${p.name}</td><td>${p.phone}</td><td>${p.utr}</td><td>${p.status}</td>
-    <td><button class="btn btn-green" style="padding:3px 8px;font-size:11px;" onclick="approvePay(${i})">Approve</button></td></tr>`).join("")}
-    </table>` : "<p style='color:var(--muted);margin-top:8px;'>No payment requests yet.</p>";
-}
+    window.savePricing = async () => {
+      const prices = {};
+      CLASSES.forEach(c => {
+        prices[c] = {
+          demo: 0,
+          starter: Number($(`pr_${c}_starter`).value) || 1,
+          pro: Number($(`pr_${c}_pro`).value) || 100,
+          complete: Number($(`pr_${c}_complete`).value) || 300
+        };
+      });
+      await setDoc(doc(db, "config", "settings"), { prices }, { merge: true });
+      toast("All prices synced live!");
+    };
 
-function addMock() {
-  const title = document.getElementById("newMockTitle").value.trim();
-  if (!title) return alert("Enter mock title");
-  db.mocks.push({ id: "m" + Date.now(), title, type: document.getElementById("newMockType").value, duration: +document.getElementById("newMockTime").value || 15, questions: [] });
-  document.getElementById("newMockTitle").value = "";
-  saveDB(); loadAdminData();
-}
+    window.addMock = async () => {
+      let questions = [];
+      try {
+        questions = JSON.parse($("mockQuestionsJson").value);
+      } catch {
+        return toast("Invalid Questions JSON format!");
+      }
+      await addDoc(collection(db, "mocks"), {
+        class: $("mockClass").value,
+        plan: $("mockPlan").value,
+        title: $("mockTitle").value.trim() || "Untitled Mock",
+        duration: Number($("mockDuration").value) || 15,
+        questions
+      });
+      toast("Mock published live!");
+    };
 
-function deleteMock(id) {
-  if (!confirm("Delete this mock?")) return;
-  db.mocks = db.mocks.filter(m => m.id !== id);
-  saveDB(); loadAdminData();
-}
+    function renderAdminMocks() {
+      $("mocksTableBody").innerHTML = state.mocks.map(m => `
+        <tr>
+          <td>${m.title}</td>
+          <td>${m.class}</td>
+          <td>${m.plan}</td>
+          <td>${(m.questions || []).length}</td>
+          <td><button class="btn btn-danger btn-sm" onclick="delDoc('mocks','${m.id}')">Del</button></td>
+        </tr>
+      `).join("");
+    }
 
-function addQuestion() {
-  const mId = document.getElementById("qMockSelect").value;
-  const mock = db.mocks.find(m => m.id === mId);
-  const q = document.getElementById("qNewText").value.trim();
-  if (!mock || !q) return alert("Enter question text");
-  mock.questions.push({
-    q,
-    opts: [document.getElementById("qOptA").value, document.getElementById("qOptB").value, document.getElementById("qOptC").value, document.getElementById("qOptD").value],
-    ans: +document.getElementById("qCorrect").value,
-    sol: document.getElementById("qSol").value
-  });
-  ["qNewText","qOptA","qOptB","qOptC","qOptD","qSol"].forEach(id => document.getElementById(id).value = "");
-  saveDB(); loadAdminData(); alert("Question added!");
-}
+    function renderAdminResults() {
+      $("resultsTableBody").innerHTML = state.results.map(r => `
+        <tr><td>${r.student}</td><td>${r.mockTitle}</td><td><strong>${r.score}</strong></td><td>${r.date}</td></tr>
+      `).join("");
+    }
 
-function uploadImage(e, type) {
-  const file = e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => { db[type] = reader.result; saveDB(); alert(type.toUpperCase() + " uploaded!"); };
-  reader.readAsDataURL(file);
-}
+    window.delDoc = async (col, id) => {
+      await deleteDoc(doc(db, col, id));
+      toast("Deleted!");
+    };
 
-function saveSettings() {
-  db.upi = document.getElementById("setUpi").value.trim();
-  db.price = +document.getElementById("setPrice").value || 100;
-  db.wa = document.getElementById("setWa").value.trim();
-  db.pin = document.getElementById("setPin").value.trim() || "gunu2310";
-  saveDB(); alert("Settings saved!");
-}
-
-function clearScores() { if (confirm("Clear all scores?")) { db.scores = []; saveDB(); loadAdminData(); } }
-function approvePay(i) { db.payments[i].status = "Approved ✅"; saveDB(); loadAdminData(); }
-
-applySettings();
-</script>
+    renderClassTabs();
+    applyBranding();
+    renderPlans();
+    renderMocks();
+  </script>
 </body>
 </html>
