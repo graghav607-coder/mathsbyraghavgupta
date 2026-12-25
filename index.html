@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maths by Raghav Gupta — Mock Test Platform</title>
+  <title>Maths by Raghav Gupta — Mock Test & Question Bank</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -39,7 +39,7 @@
     /* Navbar */
     .navbar {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -63,11 +63,11 @@
       transition: all 0.2s ease;
     }
     .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-primary {
       background: linear-gradient(135deg, var(--primary-light), var(--primary));
       color: #fff; box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.45);
     }
-    .btn-primary:hover { filter: brightness(1.06); }
     .btn-gold {
       background: linear-gradient(135deg, #fbbf24, var(--accent-dark));
       color: #111827; box-shadow: 0 6px 16px -4px rgba(245, 158, 11, 0.45);
@@ -83,9 +83,9 @@
 
     /* Hero */
     .hero {
-      margin: 22px 0 28px;
+      margin: 22px 0 26px;
       background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--primary-light) 100%);
-      color: #fff; border-radius: 24px; padding: 36px 28px;
+      color: #fff; border-radius: 24px; padding: 34px 26px;
       position: relative; overflow: hidden; box-shadow: 0 20px 40px -15px rgba(23, 37, 84, 0.45);
     }
     .hero::after {
@@ -96,39 +96,51 @@
     .hero-badge {
       display: inline-block; background: rgba(255,255,255,0.16);
       padding: 5px 14px; border-radius: 999px; font-size: 0.78rem;
-      font-weight: 700; margin-bottom: 14px; backdrop-filter: blur(4px);
+      font-weight: 700; margin-bottom: 12px;
     }
-    .hero h1 { font-size: clamp(1.65rem, 4vw, 2.5rem); font-weight: 800; line-height: 1.18; max-width: 680px; }
-    .hero p { color: #dbeafe; margin-top: 10px; max-width: 580px; font-size: 0.98rem; }
-    .hero-stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .hero h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 800; line-height: 1.18; max-width: 680px; }
+    .hero p { color: #dbeafe; margin-top: 10px; max-width: 600px; font-size: 0.96rem; }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
     .stat-pill {
       background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.2);
       padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
     }
 
-    /* Section & Class Tabs */
-    .section-title { font-size: 1.35rem; font-weight: 800; color: var(--primary-dark); margin: 24px 0 12px; }
-    .class-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    /* Section & Tabs */
+    .section-title { font-size: 1.3rem; font-weight: 800; color: var(--primary-dark); margin: 22px 0 12px; }
+    .class-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .class-tab {
-      padding: 10px 18px; border-radius: 999px; border: 1.5px solid var(--border);
+      padding: 9px 18px; border-radius: 999px; border: 1.5px solid var(--border);
       background: #fff; color: var(--muted); font-weight: 700; cursor: pointer;
-      transition: all 0.2s;
     }
     .class-tab.active {
       background: var(--primary); color: #fff; border-color: var(--primary);
       box-shadow: 0 6px 14px -4px rgba(30, 58, 138, 0.4);
     }
 
+    /* Category Switch (Test Series vs Question Bank) */
+    .cat-tabs {
+      display: inline-flex; gap: 6px; background: #fff; padding: 6px;
+      border-radius: 14px; border: 1.5px solid var(--border); margin-bottom: 18px;
+    }
+    .cat-tab {
+      padding: 9px 18px; border-radius: 10px; border: none; background: transparent;
+      color: var(--muted); font-weight: 700; font-size: 0.9rem; cursor: pointer;
+    }
+    .cat-tab.active {
+      background: linear-gradient(135deg, var(--primary-light), var(--primary));
+      color: #fff; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    }
+
     /* Grids & Cards */
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 16px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
     .card {
       background: var(--card); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
-      transition: transform 0.2s, box-shadow 0.2s; position: relative;
+      position: relative;
     }
-    .card:hover { transform: translateY(-2px); }
     .plan-card.best {
       border: 2px solid var(--accent);
       box-shadow: 0 14px 32px -10px rgba(245, 158, 11, 0.3);
@@ -137,7 +149,7 @@
       position: absolute; top: -11px; right: 16px;
       background: linear-gradient(135deg, #fbbf24, var(--accent-dark));
       color: #111827; font-size: 0.7rem; font-weight: 800;
-      padding: 3px 10px; border-radius: 999px; letter-spacing: 0.4px;
+      padding: 3px 10px; border-radius: 999px;
     }
     .badge {
       display: inline-block; padding: 3px 10px; border-radius: 999px;
@@ -149,9 +161,9 @@
     .badge-used { background: #fee2e2; color: #991b1b; }
     .badge-unused { background: #dcfce7; color: #166534; }
     .plan-price { font-size: 2rem; font-weight: 800; color: var(--primary-dark); margin: 8px 0 2px; }
-    .plan-meta { font-size: 0.85rem; color: var(--muted); margin: 8px 0 14px; }
+    .plan-meta { font-size: 0.84rem; color: var(--muted); margin: 8px 0 14px; }
 
-    /* Mock Card */
+    /* Mock / Q-Bank Item */
     .mock-item {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
@@ -159,6 +171,8 @@
     }
     .mock-info h4 { font-size: 0.98rem; color: var(--primary-dark); }
     .mock-info p { font-size: 0.8rem; color: var(--muted); }
+    .rules-list { margin: 12px 0; padding-left: 18px; font-size: 0.88rem; color: #334155; }
+    .rules-list li { margin-bottom: 6px; }
 
     /* Modals */
     .modal-backdrop {
@@ -168,11 +182,11 @@
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      background: #fff; border-radius: 20px; width: 100%; max-width: 520px;
+      background: #fff; border-radius: 20px; width: 100%; max-width: 560px;
       max-height: 92vh; overflow-y: auto; padding: 24px;
       box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35);
     }
-    .modal.wide { max-width: 900px; }
+    .modal.wide { max-width: 920px; }
     .modal-header {
       display: flex; justify-content: space-between; align-items: center;
       margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
@@ -198,8 +212,8 @@
       background: #f8fafc; font-weight: 700; font-size: 0.8rem; cursor: pointer;
     }
     .admin-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
-    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
     th { background: #f8fafc; color: var(--primary-dark); font-weight: 700; }
     .table-wrap { overflow-x: auto; }
 
@@ -209,7 +223,7 @@
     .option-btn {
       width: 100%; text-align: left; padding: 12px 14px; margin-bottom: 8px;
       border-radius: 11px; border: 1.5px solid var(--border); background: #fff;
-      cursor: pointer; font-weight: 500; transition: all 0.15s;
+      cursor: pointer; font-weight: 500;
     }
     .option-btn.selected { border-color: var(--primary-light); background: #eff6ff; color: var(--primary-dark); font-weight: 700; }
     .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
@@ -253,13 +267,13 @@
   <main class="container">
     <!-- Hero -->
     <section class="hero">
-      <div class="hero-badge">🔥 V2 Live Platform • Real-Time Sync</div>
-      <h1>Master Mathematics with Real NTA-Style CBT Mocks</h1>
-      <p>Structured chapter-wise practice & full-length mock tests for Class 9, 10, 11, 12 & JEE with instant +4 / -1 scoring and detailed solutions.</p>
+      <div class="hero-badge">🔥 Live CBT Platform • Detailed Step-by-Step Solutions</div>
+      <h1>Master Mathematics with Real Mocks & Question Banks</h1>
+      <p>JEE Main Test Series and Class 9–12 Chapter-wise Question Banks & Mocks with instant scoring and detailed solutions.</p>
       <div class="hero-stats">
-        <span class="stat-pill">📚 5 Classes</span>
-        <span class="stat-pill">⚡ Instant Results</span>
-        <span class="stat-pill">🔒 One-Time Secure Unlock</span>
+        <span class="stat-pill">📚 Class 9–12 & JEE</span>
+        <span class="stat-pill">⚡ Instant Analysis & Solutions</span>
+        <span class="stat-pill">🔒 Separate Q-Bank & Test Series</span>
       </div>
     </section>
 
@@ -267,12 +281,20 @@
     <h2 class="section-title">Select Your Class / Exam</h2>
     <div class="class-tabs" id="classTabs"></div>
 
+    <!-- Category Selector (Hidden automatically for JEE) -->
+    <div id="catSwitchWrap">
+      <div class="cat-tabs">
+        <button class="cat-tab active" id="catBtn-test_series" onclick="selectCategory('test_series')">📝 Chapter-wise Mocks / Test Series</button>
+        <button class="cat-tab" id="catBtn-q_bank" onclick="selectCategory('q_bank')">📚 Chapter-wise Question Bank</button>
+      </div>
+    </div>
+
     <!-- Plans Grid -->
     <h2 class="section-title" id="plansHeading">Available Plans</h2>
     <div class="grid-4" id="plansGrid"></div>
 
-    <!-- Mocks List -->
-    <h2 class="section-title" id="mocksHeading">Mock Tests</h2>
+    <!-- Mocks / Q-Bank List -->
+    <h2 class="section-title" id="mocksHeading">Tests</h2>
     <div id="mocksContainer"></div>
   </main>
 
@@ -310,6 +332,23 @@
     </div>
   </div>
 
+  <!-- Rules & Instructions Modal -->
+  <div class="modal-backdrop" id="rulesModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="rulesTitle">Instructions & Rules</h3>
+        <button class="close-btn" onclick="closeModal('rulesModal')">×</button>
+      </div>
+      <div id="rulesMeta" style="font-weight:700;color:var(--primary);margin-bottom:8px;font-size:0.9rem;"></div>
+      <ul class="rules-list" id="rulesList"></ul>
+      <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;font-weight:600;margin:14px 0;cursor:pointer;">
+        <input type="checkbox" id="rulesAgreeChk" onchange="toggleRulesBtn()" style="width:16px;height:16px;" />
+        I have read and understood all the instructions and rules.
+      </label>
+      <button class="btn btn-primary" id="startTestAfterRulesBtn" style="width:100%;" disabled onclick="launchActiveMock()">Start Now →</button>
+    </div>
+  </div>
+
   <!-- CBT Test Runner Modal -->
   <div class="modal-backdrop" id="testModal">
     <div class="modal wide">
@@ -342,18 +381,18 @@
     </div>
   </div>
 
-  <!-- Result Modal -->
+  <!-- Detailed Result Modal -->
   <div class="modal-backdrop" id="resultModal">
-    <div class="modal">
+    <div class="modal wide">
       <div class="modal-header">
-        <h3>Test Result Summary</h3>
+        <h3>Detailed Result & Solutions</h3>
         <button class="close-btn" onclick="closeModal('resultModal')">×</button>
       </div>
-      <div style="text-align:center;padding:12px 0;">
+      <div style="text-align:center;padding:10px 0 14px;border-bottom:1px solid var(--border);">
         <div style="font-size:2.4rem;font-weight:800;color:var(--primary);" id="resScore">0 / 0</div>
-        <div style="color:var(--muted);font-weight:600;" id="resBreakdown"></div>
+        <div style="color:var(--muted);font-weight:700;" id="resBreakdown"></div>
       </div>
-      <div id="resSolutions" style="margin-top:12px;max-height:280px;overflow-y:auto;"></div>
+      <div id="resSolutions" style="margin-top:14px;max-height:420px;overflow-y:auto;"></div>
       <button class="btn btn-primary" style="width:100%;margin-top:14px;" onclick="closeModal('resultModal')">Done</button>
     </div>
   </div>
@@ -384,16 +423,23 @@
         <button class="admin-tab active" onclick="switchAdminTab('codes', this)">🔑 Codes Manager</button>
         <button class="admin-tab" onclick="switchAdminTab('branding', this)">🎨 Branding & QR</button>
         <button class="admin-tab" onclick="switchAdminTab('pricing', this)">💰 Pricing & Validity</button>
-        <button class="admin-tab" onclick="switchAdminTab('mocks', this)">📝 Mocks Manager</button>
+        <button class="admin-tab" onclick="switchAdminTab('mocks', this)">📝 Mocks & Q-Bank</button>
         <button class="admin-tab" onclick="switchAdminTab('results', this)">📊 Student Results</button>
       </div>
 
       <!-- Tab: Codes -->
       <div id="tab-codes" class="admin-pane">
-        <div class="grid-2" style="margin-bottom:12px;">
+        <div class="grid-3" style="margin-bottom:12px;">
           <div class="field">
             <label>Select Class</label>
             <select id="genCodeClass" class="input"></select>
+          </div>
+          <div class="field">
+            <label>Select Section</label>
+            <select id="genCodeCategory" class="input">
+              <option value="test_series">Test Series / Mocks</option>
+              <option value="q_bank">Question Bank</option>
+            </select>
           </div>
           <div class="field">
             <label>Select Plan</label>
@@ -408,7 +454,7 @@
         <div id="latestCodeBox" style="margin:12px 0;font-weight:800;color:var(--primary);"></div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Code</th><th>Class / Plan</th><th>Status</th><th>Used By</th><th>Action</th></tr></thead>
+            <thead><tr><th>Code</th><th>Class / Section / Plan</th><th>Status</th><th>Used By</th><th>Action</th></tr></thead>
             <tbody id="codesTableBody"></tbody>
           </table>
         </div>
@@ -426,6 +472,10 @@
 
       <!-- Tab: Pricing & Validity -->
       <div id="tab-pricing" class="admin-pane hidden">
+        <div style="display:flex;gap:8px;margin-bottom:12px;align-items:center;flex-wrap:wrap;">
+          <button class="admin-tab active" id="priceTab-test_series" onclick="switchPriceSection('test_series')">📝 Test Series Prices</button>
+          <button class="admin-tab" id="priceTab-q_bank" onclick="switchPriceSection('q_bank')">📚 Question Bank Prices</button>
+        </div>
         <div style="font-size:0.82rem;color:var(--muted);margin-bottom:10px;">
           <strong>Validity Days Tip:</strong> Manual days daalo (jaise <code>30</code> = 30 days). Agar <strong>Lifetime / Full Time</strong> rakhna hai to <code>0</code> daal do.
         </div>
@@ -433,10 +483,17 @@
         <button class="btn btn-primary" style="margin-top:10px;" onclick="savePricing()">Save Prices & Validity Live</button>
       </div>
 
-      <!-- Tab: Mocks -->
+      <!-- Tab: Mocks & Q-Bank -->
       <div id="tab-mocks" class="admin-pane hidden">
         <div class="grid-2">
           <div class="field"><label>Class</label><select id="mockClass" class="input"></select></div>
+          <div class="field">
+            <label>Section</label>
+            <select id="mockCategory" class="input">
+              <option value="test_series">Test Series / Mock</option>
+              <option value="q_bank">Question Bank</option>
+            </select>
+          </div>
           <div class="field">
             <label>Plan Tier</label>
             <select id="mockPlan" class="input">
@@ -446,17 +503,17 @@
               <option value="complete">Complete</option>
             </select>
           </div>
-          <div class="field"><label>Mock Title</label><input id="mockTitle" class="input" placeholder="e.g. Quadratic Equations Test 1" /></div>
           <div class="field"><label>Duration (Minutes)</label><input id="mockDuration" type="number" class="input" value="15" /></div>
         </div>
+        <div class="field"><label>Title</label><input id="mockTitle" class="input" placeholder="e.g. Quadratic Equations Test 1" /></div>
         <div class="field">
-          <label>Questions JSON (Format: [{"q":"2+2?","opts":["3","4","5","6"],"ans":1}])</label>
-          <textarea id="mockQuestionsJson" class="input" rows="4">[{"q":"What is the derivative of x²?","opts":["x","2x","x²","2"],"ans":1},{"q":"Value of sin(90°)?","opts":["0","0.5","1","-1"],"ans":2}]</textarea>
+          <label>Questions JSON (Include "sol" for detailed step-by-step solution)</label>
+          <textarea id="mockQuestionsJson" class="input" rows="5">[{"q":"What is the derivative of x²?","opts":["x","2x","x²","2"],"ans":1,"sol":"Using power rule: d/dx(x^n) = n*x^(n-1). Here n=2, so 2x."},{"q":"Value of sin(90°)?","opts":["0","0.5","1","-1"],"ans":2,"sol":"Standard trigonometric value: sin(90°) = 1."}]</textarea>
         </div>
-        <button class="btn btn-primary" onclick="addMock()">+ Publish Mock Live</button>
+        <button class="btn btn-primary" onclick="addMock()">+ Publish Live</button>
         <div class="table-wrap" style="margin-top:14px;">
           <table>
-            <thead><tr><th>Title</th><th>Class</th><th>Plan</th><th>Qs</th><th>Action</th></tr></thead>
+            <thead><tr><th>Title</th><th>Class / Section</th><th>Plan</th><th>Qs</th><th>Action</th></tr></thead>
             <tbody id="mocksTableBody"></tbody>
           </table>
         </div>
@@ -466,7 +523,7 @@
       <div id="tab-results" class="admin-pane hidden">
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Student</th><th>Mock</th><th>Score</th><th>Date</th></tr></thead>
+            <thead><tr><th>Student</th><th>Test</th><th>Score</th><th>Date</th></tr></thead>
             <tbody id="resultsTableBody"></tbody>
           </table>
         </div>
@@ -496,35 +553,38 @@
 
     const CLASSES = ["Class 9", "Class 10", "Class 11", "Class 12", "JEE"];
     const PLANS = [
-      { id: "demo", name: "Demo / Free", badge: "FREE", desc: "Try 1 sample mock free" },
-      { id: "starter", name: "Starter Plan", badge: "STARTER", desc: "Essential practice tests" },
-      { id: "pro", name: "Pro Plan", badge: "POPULAR", desc: "Chapter-wise + Full mocks" },
-      { id: "complete", name: "Complete Pack", badge: "BEST VALUE", desc: "All tests & full access", best: true }
+      { id: "demo", name: "Demo / Free", badge: "FREE", desc: "Try free sample first" },
+      { id: "starter", name: "Starter Plan", badge: "STARTER", desc: "Essential practice pack" },
+      { id: "pro", name: "Pro Plan", badge: "POPULAR", desc: "Complete chapter-wise access" },
+      { id: "complete", name: "Complete Pack", badge: "BEST VALUE", desc: "All chapters & full access", best: true }
     ];
 
+    const DEFAULT_PRICES = { demo: 0, starter: 1, pro: 100, complete: 300 };
     const DEFAULT_VALIDITY = { demo: 0, starter: 30, pro: 90, complete: 0 };
+
+    function makeDefaultMap(obj) {
+      const m = {};
+      CLASSES.forEach(c => { m[c] = { ...obj }; });
+      return m;
+    }
 
     let state = {
       activeClass: "Class 10",
+      activeCategory: "test_series", // 'test_series' | 'q_bank'
+      adminPriceCat: "test_series",
       settings: {
         siteTitle: "Maths by Raghav Gupta",
         logoUrl: "https://placehold.co/80x80/1e3a8a/ffffff?text=MRG",
         upiId: "",
         qrUrl: "https://placehold.co/220x220/eef2ff/1e3a8a?text=GPay+QR",
         instaHandle: "@mathsbyraghavgupta",
-        prices: {
-          "Class 9": { demo: 0, starter: 1, pro: 100, complete: 300 },
-          "Class 10": { demo: 0, starter: 1, pro: 100, complete: 300 },
-          "Class 11": { demo: 0, starter: 1, pro: 100, complete: 300 },
-          "Class 12": { demo: 0, starter: 1, pro: 100, complete: 300 },
-          "JEE": { demo: 0, starter: 1, pro: 100, complete: 300 }
+        pricesByCat: {
+          test_series: makeDefaultMap(DEFAULT_PRICES),
+          q_bank: makeDefaultMap(DEFAULT_PRICES)
         },
-        validityDays: {
-          "Class 9": { ...DEFAULT_VALIDITY },
-          "Class 10": { ...DEFAULT_VALIDITY },
-          "Class 11": { ...DEFAULT_VALIDITY },
-          "Class 12": { ...DEFAULT_VALIDITY },
-          "JEE": { ...DEFAULT_VALIDITY }
+        validityByCat: {
+          test_series: makeDefaultMap(DEFAULT_VALIDITY),
+          q_bank: makeDefaultMap(DEFAULT_VALIDITY)
         }
       },
       mocks: [],
@@ -532,6 +592,7 @@
       results: [],
       unlocked: JSON.parse(localStorage.getItem("mrg_unlocked") || "{}"),
       pendingUnlock: null,
+      pendingMockId: null,
       activeTest: null,
       qIndex: 0,
       answers: {},
@@ -556,7 +617,14 @@
         state.settings = {
           ...state.settings,
           ...data,
-          validityDays: data.validityDays || state.settings.validityDays
+          pricesByCat: data.pricesByCat || {
+            test_series: data.prices || makeDefaultMap(DEFAULT_PRICES),
+            q_bank: makeDefaultMap(DEFAULT_PRICES)
+          },
+          validityByCat: data.validityByCat || {
+            test_series: data.validityDays || makeDefaultMap(DEFAULT_VALIDITY),
+            q_bank: makeDefaultMap(DEFAULT_VALIDITY)
+          }
         };
       }
       applyBranding();
@@ -564,7 +632,7 @@
       renderMocks();
     });
 
-    // Live Firebase Sync: Mocks
+    // Live Firebase Sync: Mocks & Q-Bank
     onSnapshot(collection(db, "mocks"), (snap) => {
       state.mocks = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       renderMocks();
@@ -601,31 +669,61 @@
       `).join("");
       $("genCodeClass").innerHTML = CLASSES.map(c => `<option value="${c}">${c}</option>`).join("");
       $("mockClass").innerHTML = CLASSES.map(c => `<option value="${c}">${c}</option>`).join("");
+
+      // Hide Question Bank toggle for JEE (Test Series only)
+      if (state.activeClass === "JEE") {
+        $("catSwitchWrap").classList.add("hidden");
+        state.activeCategory = "test_series";
+      } else {
+        $("catSwitchWrap").classList.remove("hidden");
+      }
+      $("catBtn-test_series").classList.toggle("active", state.activeCategory === "test_series");
+      $("catBtn-q_bank").classList.toggle("active", state.activeCategory === "q_bank");
     }
 
     window.selectClass = (c) => {
       state.activeClass = c;
+      if (c === "JEE") state.activeCategory = "test_series";
       renderClassTabs();
       renderPlans();
       renderMocks();
     };
 
-    function getPlanValidityDays(cls, planId) {
-      if (planId === "demo") return 0;
-      const vMap = state.settings.validityDays?.[cls];
-      if (!vMap || vMap[planId] === undefined) return DEFAULT_VALIDITY[planId] ?? 0;
-      return Math.max(0, Number(vMap[planId]) || 0);
+    window.selectCategory = (cat) => {
+      if (state.activeClass === "JEE") return;
+      state.activeCategory = cat;
+      renderClassTabs();
+      renderPlans();
+      renderMocks();
+    };
+
+    function getCatLabel(cat) {
+      return cat === "q_bank" ? "Question Bank" : "Test Series / Mocks";
     }
 
-    function getUnlockStatus(cls, planId) {
+    function getPlanPrice(cls, cat, planId) {
+      if (planId === "demo") return 0;
+      const map = state.settings.pricesByCat?.[cat]?.[cls];
+      if (!map || map[planId] === undefined) return DEFAULT_PRICES[planId] ?? 0;
+      return Number(map[planId]) || 0;
+    }
+
+    function getPlanValidityDays(cls, cat, planId) {
+      if (planId === "demo") return 0;
+      const map = state.settings.validityByCat?.[cat]?.[cls];
+      if (!map || map[planId] === undefined) return DEFAULT_VALIDITY[planId] ?? 0;
+      return Math.max(0, Number(map[planId]) || 0);
+    }
+
+    function getUnlockKey(cls, cat, planId) {
+      return `${cls}_${cat}_${planId}`;
+    }
+
+    function getUnlockStatus(cls, cat, planId) {
       if (planId === "demo") return { unlocked: true, label: "Free Forever" };
-      const key = `${cls}_${planId}`;
+      const key = getUnlockKey(cls, cat, planId);
       const record = state.unlocked[key];
       if (!record) return { unlocked: false, label: "" };
-
-      // Backward compatibility for old boolean unlocks
-      if (record === true) return { unlocked: true, label: "Lifetime Access" };
-
       if (!record.expiresAt) return { unlocked: true, label: "Lifetime Access" };
       const msLeft = record.expiresAt - Date.now();
       if (msLeft <= 0) {
@@ -639,16 +737,16 @@
 
     function renderPlans() {
       const cls = state.activeClass;
-      $("plansHeading").textContent = `${cls} — Plans & Pricing`;
-      const pMap = (state.settings.prices && state.settings.prices[cls]) || { demo: 0, starter: 1, pro: 100, complete: 300 };
+      const cat = state.activeCategory;
+      $("plansHeading").textContent = `${cls} — ${getCatLabel(cat)} Plans`;
 
       $("plansGrid").innerHTML = PLANS.map(p => {
-        const price = pMap[p.id] ?? 0;
-        const days = getPlanValidityDays(cls, p.id);
+        const price = getPlanPrice(cls, cat, p.id);
+        const days = getPlanValidityDays(cls, cat, p.id);
         const validityBadge = p.id === "demo"
           ? "Free Access"
           : (days > 0 ? `Validity: ${days} Days` : "Validity: Lifetime");
-        const status = getUnlockStatus(cls, p.id);
+        const status = getUnlockStatus(cls, cat, p.id);
 
         return `
           <div class="card plan-card ${p.best ? 'best' : ''}">
@@ -660,7 +758,7 @@
             <div class="plan-meta">${p.desc}</div>
             ${status.unlocked
               ? `<button class="btn btn-success btn-sm" style="width:100%;" onclick="document.getElementById('mocksHeading').scrollIntoView({behavior:'smooth'})">✓ Active (${status.label})</button>`
-              : `<button class="btn ${p.best ? 'btn-gold' : 'btn-primary'} btn-sm" style="width:100%;" onclick="openUnlockModal('${cls}','${p.id}','${p.name}',${price})">${status.expired ? 'Renew Plan' : 'Unlock Now'}</button>`
+              : `<button class="btn ${p.best ? 'btn-gold' : 'btn-primary'} btn-sm" style="width:100%;" onclick="openUnlockModal('${cls}','${cat}','${p.id}','${p.name}',${price})">${status.expired ? 'Renew Plan' : 'Unlock Now'}</button>`
             }
           </div>
         `;
@@ -669,14 +767,16 @@
 
     function renderMocks() {
       const cls = state.activeClass;
-      $("mocksHeading").textContent = `${cls} — Mock Tests`;
-      const list = state.mocks.filter(m => m.class === cls);
+      const cat = state.activeCategory;
+      $("mocksHeading").textContent = `${cls} — ${getCatLabel(cat)}`;
+      const list = state.mocks.filter(m => m.class === cls && (m.category || "test_series") === cat);
       if (!list.length) {
-        $("mocksContainer").innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">No mock tests published for ${cls} yet. Admin will add soon!</div>`;
+        $("mocksContainer").innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">No ${getCatLabel(cat)} published for ${cls} yet. Admin will add soon!</div>`;
         return;
       }
       $("mocksContainer").innerHTML = list.map(m => {
-        const status = getUnlockStatus(cls, m.plan);
+        const status = getUnlockStatus(cls, cat, m.plan);
+        const price = getPlanPrice(cls, cat, m.plan);
         return `
           <div class="mock-item">
             <div class="mock-info">
@@ -684,23 +784,24 @@
               <p>${m.plan.toUpperCase()} Plan • ${m.duration || 15} mins • ${(m.questions || []).length} Questions${status.unlocked && m.plan !== 'demo' ? ` • <strong style="color:var(--success);">${status.label}</strong>` : ''}</p>
             </div>
             ${status.unlocked
-              ? `<button class="btn btn-primary btn-sm" onclick="startMock('${m.id}')">Start Test →</button>`
-              : `<button class="btn btn-outline btn-sm" onclick="openUnlockModal('${cls}','${m.plan}','${m.plan.toUpperCase()} Plan',${(state.settings.prices?.[cls]?.[m.plan]) ?? 100})">🔒 Locked</button>`
+              ? `<button class="btn btn-primary btn-sm" onclick="openRulesModal('${m.id}')">Start →</button>`
+              : `<button class="btn btn-outline btn-sm" onclick="openUnlockModal('${cls}','${cat}','${m.plan}','${m.plan.toUpperCase()} Plan',${price})">🔒 Locked</button>`
             }
           </div>
         `;
       }).join("");
     }
 
-    window.openUnlockModal = (cls, planId, planName, price) => {
-      state.pendingUnlock = { cls, planId, planName };
-      const days = getPlanValidityDays(cls, planId);
-      $("unlockModalTitle").textContent = `Unlock ${cls} — ${planName}`;
+    window.openUnlockModal = (cls, cat, planId, planName, price) => {
+      state.pendingUnlock = { cls, cat, planId, planName };
+      const days = getPlanValidityDays(cls, cat, planId);
+      const catShort = cat === "q_bank" ? "Q-Bank" : "Test Series";
+      $("unlockModalTitle").textContent = `Unlock ${cls} (${catShort}) — ${planName}`;
       $("unlockPriceText").textContent = `₹${price}`;
       $("unlockValidityText").textContent = days > 0 ? `⏳ Plan Validity: ${days} Days` : `⏳ Plan Validity: Lifetime / Full Time`;
       $("unlockCodeInput").value = "";
       const upiId = (state.settings.upiId || "").trim();
-      const noteText = `${cls} - ${planName}`;
+      const noteText = `${cls} ${catShort} - ${planName}`;
       if (upiId) {
         const note = encodeURIComponent(noteText);
         const upiLink = `upi://pay?pa=${upiId}&pn=MathsByRaghavGupta&am=${price}&cu=INR&tn=${note}`;
@@ -720,15 +821,16 @@
       if (!code) return toast("Please enter unlock code");
       if (!state.pendingUnlock) return;
 
-      const { cls, planId } = state.pendingUnlock;
+      const { cls, cat, planId } = state.pendingUnlock;
       const match = state.codes.find(c => c.code === code);
       if (!match) return toast("❌ Invalid unlock code!");
       if (match.used) return toast("⚠️ Code already used!");
-      if (match.class !== cls || match.plan !== planId) {
-        return toast(`⚠️ Code is for ${match.class} (${match.plan.toUpperCase()})`);
+      const matchCat = match.category || "test_series";
+      if (match.class !== cls || matchCat !== cat || match.plan !== planId) {
+        return toast(`⚠️ Code is for ${match.class} / ${matchCat === "q_bank" ? "Q-Bank" : "Test Series"} (${match.plan.toUpperCase()})`);
       }
 
-      const days = getPlanValidityDays(cls, planId);
+      const days = getPlanValidityDays(cls, cat, planId);
       const expiresAt = days > 0 ? Date.now() + days * 24 * 60 * 60 * 1000 : null;
 
       try {
@@ -737,7 +839,7 @@
           usedBy: name,
           usedAt: new Date().toISOString()
         });
-        state.unlocked[`${cls}_${planId}`] = {
+        state.unlocked[getUnlockKey(cls, cat, planId)] = {
           unlockedAt: Date.now(),
           expiresAt,
           days
@@ -752,6 +854,40 @@
         toast("Error verifying code: " + e.message);
       }
     };
+    // Rules & Instructions Modal before Test
+    window.openRulesModal = (id) => {
+      const m = state.mocks.find(x => x.id === id);
+      if (!m || !m.questions?.length) return toast("No questions in this test.");
+      state.pendingMockId = id;
+      const isJEE = m.class === "JEE";
+      const isQBank = (m.category || "test_series") === "q_bank";
+      $("rulesTitle").textContent = `${m.title} — Instructions`;
+      $("rulesMeta").textContent = `${m.class} • ${isQBank ? "Question Bank" : "Test Series"} • ${m.duration || 15} mins • ${m.questions.length} Questions`;
+
+      const rules = [
+        `Total Duration: <strong>${m.duration || 15} minutes</strong>. The timer starts as soon as you click Start Now.`,
+        isJEE
+          ? `Marking Scheme (JEE): <strong>+4</strong> for each correct answer, <strong>-1</strong> for each wrong answer, <strong>0</strong> for skipped.`
+          : `Marking Scheme: <strong>+4</strong> for each correct answer, <strong>-1</strong> for each wrong answer, <strong>0</strong> for skipped.`,
+        `You can switch between questions anytime using the Question Palette or Next / Previous buttons.`,
+        `The test will <strong>auto-submit</strong> automatically when the timer reaches 00:00.`,
+        `After submission, you will get <strong>Your Answer vs Correct Answer</strong> and <strong>detailed step-by-step solutions</strong>.`
+      ];
+      $("rulesList").innerHTML = rules.map(r => `<li>${r}</li>`).join("");
+      $("rulesAgreeChk").checked = false;
+      $("startTestAfterRulesBtn").disabled = true;
+      openModal("rulesModal");
+    };
+
+    window.toggleRulesBtn = () => {
+      $("startTestAfterRulesBtn").disabled = !$("rulesAgreeChk").checked;
+    };
+
+    window.launchActiveMock = () => {
+      if (!state.pendingMockId) return;
+      closeModal("rulesModal");
+      startMock(state.pendingMockId);
+    };
 
     // CBT Test Runner
     window.startMock = (id) => {
@@ -762,7 +898,7 @@
       state.answers = {};
       state.timeLeft = (m.duration || 15) * 60;
       $("testTitle").textContent = m.title;
-      $("testMeta").textContent = `${m.class} • +4 / -1 Marking`;
+      $("testMeta").textContent = `${m.class} • ${(m.category || "test_series") === "q_bank" ? "Q-Bank" : "Test Series"} • +4 / -1 Marking`;
       renderQuestion();
       openModal("testModal");
       clearInterval(state.timerInt);
@@ -795,6 +931,7 @@
     window.nextQ = () => { if (state.qIndex < state.activeTest.questions.length - 1) { state.qIndex++; renderQuestion(); } };
     window.jumpQ = (i) => { state.qIndex = i; renderQuestion(); };
 
+    // Detailed Result & Step-by-Step Solutions Analysis
     window.submitTest = async () => {
       clearInterval(state.timerInt);
       const qs = state.activeTest.questions;
@@ -808,12 +945,25 @@
       const maxScore = qs.length * 4;
       $("resScore").textContent = `${score} / ${maxScore}`;
       $("resBreakdown").textContent = `✅ ${correct} Correct • ❌ ${wrong} Wrong • ⚪ ${unattempted} Skipped`;
-      $("resSolutions").innerHTML = qs.map((q, i) => `
-        <div style="padding:8px 0;border-bottom:1px solid var(--border);font-size:0.84rem;">
-          <strong>Q${i + 1}:</strong> ${q.q}<br/>
-          <span style="color:var(--success);font-weight:700;">Ans: ${q.opts[q.ans]}</span>
-        </div>
-      `).join("");
+      $("resSolutions").innerHTML = qs.map((q, i) => {
+        const userIdx = state.answers[i];
+        const isSkipped = userIdx === undefined;
+        const isCorrect = userIdx === q.ans;
+        const statusColor = isSkipped ? "#64748b" : (isCorrect ? "#065f46" : "#991b1b");
+        const statusBg = isSkipped ? "#f1f5f9" : (isCorrect ? "#d1fae5" : "#fee2e2");
+        const statusText = isSkipped ? "⚪ Skipped (0)" : (isCorrect ? "✅ Correct (+4)" : "❌ Wrong (-1)");
+        return `
+          <div style="padding:12px;margin-bottom:10px;border-radius:12px;border:1px solid var(--border);background:#fff;font-size:0.86rem;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;gap:8px;">
+              <strong>Q${i + 1}: ${q.q}</strong>
+              <span style="background:${statusBg};color:${statusColor};padding:2px 9px;border-radius:999px;font-size:0.72rem;font-weight:700;white-space:nowrap;">${statusText}</span>
+            </div>
+            ${!isSkipped ? `<div style="color:${isCorrect ? 'var(--success)' : 'var(--danger)'};font-weight:600;margin-bottom:2px;">Your Answer: ${q.opts[userIdx]}</div>` : ''}
+            <div style="color:var(--success);font-weight:700;">Correct Answer: ${q.opts[q.ans]}</div>
+            ${q.sol ? `<div style="margin-top:6px;padding:8px 10px;background:#f8fafc;border-left:3px solid var(--primary-light);border-radius:6px;color:#334155;"><strong>Detailed Solution:</strong> ${q.sol}</div>` : ''}
+          </div>
+        `;
+      }).join("");
       closeModal("testModal");
       openModal("resultModal");
 
@@ -845,36 +995,39 @@
       btn.classList.add("active");
     };
 
-    function loadAdminInputs() {
-      const s = state.settings;
-      $("setSiteTitle").value = s.siteTitle || "";
-      $("setLogoUrl").value = s.logoUrl || "";
-      $("setUpiId").value = s.upiId || "";
-      $("setQrUrl").value = s.qrUrl || "";
-      $("setInsta").value = s.instaHandle || "";
-      $("pricingEditor").innerHTML = CLASSES.map(c => {
-        const p = s.prices?.[c] || { demo: 0, starter: 1, pro: 100, complete: 300 };
-        const v = s.validityDays?.[c] || { ...DEFAULT_VALIDITY };
+    window.switchPriceSection = (cat) => {
+      state.adminPriceCat = cat;
+      $("priceTab-test_series").classList.toggle("active", cat === "test_series");
+      $("priceTab-q_bank").classList.toggle("active", cat === "q_bank");
+      renderPricingEditor();
+    };
+
+    function renderPricingEditor() {
+      const cat = state.adminPriceCat;
+      const listClasses = cat === "q_bank" ? CLASSES.filter(c => c !== "JEE") : CLASSES;
+      $("pricingEditor").innerHTML = listClasses.map(c => {
+        const p = state.settings.pricesByCat?.[cat]?.[c] || DEFAULT_PRICES;
+        const v = state.settings.validityByCat?.[cat]?.[c] || DEFAULT_VALIDITY;
         return `
           <div style="margin-bottom:12px;padding:12px;background:#f8fafc;border-radius:12px;border:1px solid var(--border);">
-            <strong style="color:var(--primary-dark);font-size:0.95rem;">${c}</strong>
+            <strong style="color:var(--primary-dark);font-size:0.95rem;">${c} (${cat === "q_bank" ? "Q-Bank" : "Test Series"})</strong>
             <div class="grid-3" style="margin-top:8px;">
               <div>
                 <label style="font-size:0.75rem;font-weight:700;">Starter ₹</label>
                 <input class="input" type="number" id="pr_${c}_starter" value="${p.starter}" />
-                <label style="font-size:0.72rem;color:var(--muted);">Days (0 = Full Time)</label>
+                <label style="font-size:0.72rem;color:var(--muted);">Days (0 = Lifetime)</label>
                 <input class="input" type="number" id="vd_${c}_starter" value="${v.starter ?? 30}" />
               </div>
               <div>
                 <label style="font-size:0.75rem;font-weight:700;">Pro ₹</label>
                 <input class="input" type="number" id="pr_${c}_pro" value="${p.pro}" />
-                <label style="font-size:0.72rem;color:var(--muted);">Days (0 = Full Time)</label>
+                <label style="font-size:0.72rem;color:var(--muted);">Days (0 = Lifetime)</label>
                 <input class="input" type="number" id="vd_${c}_pro" value="${v.pro ?? 90}" />
               </div>
               <div>
                 <label style="font-size:0.75rem;font-weight:700;">Complete ₹</label>
                 <input class="input" type="number" id="pr_${c}_complete" value="${p.complete}" />
-                <label style="font-size:0.72rem;color:var(--muted);">Days (0 = Full Time)</label>
+                <label style="font-size:0.72rem;color:var(--muted);">Days (0 = Lifetime)</label>
                 <input class="input" type="number" id="vd_${c}_complete" value="${v.complete ?? 0}" />
               </div>
             </div>
@@ -883,14 +1036,25 @@
       }).join("");
     }
 
+    function loadAdminInputs() {
+      const s = state.settings;
+      $("setSiteTitle").value = s.siteTitle || "";
+      $("setLogoUrl").value = s.logoUrl || "";
+      $("setUpiId").value = s.upiId || "";
+      $("setQrUrl").value = s.qrUrl || "";
+      $("setInsta").value = s.instaHandle || "";
+      renderPricingEditor();
+    }
+
     window.generateAdminCode = async () => {
       const cls = $("genCodeClass").value;
+      const cat = cls === "JEE" ? "test_series" : $("genCodeCategory").value;
       const plan = $("genCodePlan").value;
       const rand = Math.random().toString(36).substring(2, 6).toUpperCase();
       const code = `RG-${rand}`;
       try {
         await addDoc(collection(db, "codes"), {
-          code, class: cls, plan, used: false, usedBy: "-", createdAt: new Date().toISOString()
+          code, class: cls, category: cat, plan, used: false, usedBy: "-", createdAt: new Date().toISOString()
         });
         $("latestCodeBox").innerHTML = `New Code Generated: <span style="background:#dbeafe;padding:4px 10px;border-radius:8px;">${code}</span> <button class="btn btn-outline btn-sm" onclick="navigator.clipboard.writeText('${code}');toast('Copied!')">Copy</button>`;
         toast("Code generated & saved live!");
@@ -900,15 +1064,18 @@
     };
 
     function renderAdminCodes() {
-      $("codesTableBody").innerHTML = state.codes.map(c => `
-        <tr>
-          <td><strong>${c.code}</strong></td>
-          <td>${c.class} / ${c.plan}</td>
-          <td><span class="badge ${c.used ? 'badge-used' : 'badge-unused'}">${c.used ? 'USED' : 'UNUSED'}</span></td>
-          <td>${c.usedBy || '-'}</td>
-          <td><button class="btn btn-danger btn-sm" onclick="delDoc('codes','${c.id}')">Del</button></td>
-        </tr>
-      `).join("");
+      $("codesTableBody").innerHTML = state.codes.map(c => {
+        const catShort = (c.category || "test_series") === "q_bank" ? "Q-Bank" : "Test Series";
+        return `
+          <tr>
+            <td><strong>${c.code}</strong></td>
+            <td>${c.class} / ${catShort} / ${c.plan}</td>
+            <td><span class="badge ${c.used ? 'badge-used' : 'badge-unused'}">${c.used ? 'USED' : 'UNUSED'}</span></td>
+            <td>${c.usedBy || '-'}</td>
+            <td><button class="btn btn-danger btn-sm" onclick="delDoc('codes','${c.id}')">Del</button></td>
+          </tr>
+        `;
+      }).join("");
     }
 
     window.saveBranding = async () => {
@@ -924,24 +1091,29 @@
     };
 
     window.savePricing = async () => {
-      const prices = {};
-      const validityDays = {};
-      CLASSES.forEach(c => {
-        prices[c] = {
+      const cat = state.adminPriceCat;
+      const listClasses = cat === "q_bank" ? CLASSES.filter(c => c !== "JEE") : CLASSES;
+      const pricesByCat = { ...state.settings.pricesByCat };
+      const validityByCat = { ...state.settings.validityByCat };
+      pricesByCat[cat] = { ...(pricesByCat[cat] || {}) };
+      validityByCat[cat] = { ...(validityByCat[cat] || {}) };
+
+      listClasses.forEach(c => {
+        pricesByCat[cat][c] = {
           demo: 0,
           starter: Number($(`pr_${c}_starter`).value) || 1,
           pro: Number($(`pr_${c}_pro`).value) || 100,
           complete: Number($(`pr_${c}_complete`).value) || 300
         };
-        validityDays[c] = {
+        validityByCat[cat][c] = {
           demo: 0,
           starter: Math.max(0, Number($(`vd_${c}_starter`).value) || 0),
           pro: Math.max(0, Number($(`vd_${c}_pro`).value) || 0),
           complete: Math.max(0, Number($(`vd_${c}_complete`).value) || 0)
         };
       });
-      await setDoc(doc(db, "config", "settings"), { prices, validityDays }, { merge: true });
-      toast("All prices & validity days synced live!");
+      await setDoc(doc(db, "config", "settings"), { pricesByCat, validityByCat }, { merge: true });
+      toast(`${cat === "q_bank" ? "Q-Bank" : "Test Series"} prices & validity synced live!`);
     };
 
     window.addMock = async () => {
@@ -951,26 +1123,32 @@
       } catch {
         return toast("Invalid Questions JSON format!");
       }
+      const cls = $("mockClass").value;
+      const cat = cls === "JEE" ? "test_series" : $("mockCategory").value;
       await addDoc(collection(db, "mocks"), {
-        class: $("mockClass").value,
+        class: cls,
+        category: cat,
         plan: $("mockPlan").value,
-        title: $("mockTitle").value.trim() || "Untitled Mock",
+        title: $("mockTitle").value.trim() || "Untitled Test",
         duration: Number($("mockDuration").value) || 15,
         questions
       });
-      toast("Mock published live!");
+      toast("Published live!");
     };
 
     function renderAdminMocks() {
-      $("mocksTableBody").innerHTML = state.mocks.map(m => `
-        <tr>
-          <td>${m.title}</td>
-          <td>${m.class}</td>
-          <td>${m.plan}</td>
-          <td>${(m.questions || []).length}</td>
-          <td><button class="btn btn-danger btn-sm" onclick="delDoc('mocks','${m.id}')">Del</button></td>
-        </tr>
-      `).join("");
+      $("mocksTableBody").innerHTML = state.mocks.map(m => {
+        const catShort = (m.category || "test_series") === "q_bank" ? "Q-Bank" : "Test Series";
+        return `
+          <tr>
+            <td>${m.title}</td>
+            <td>${m.class} / ${catShort}</td>
+            <td>${m.plan}</td>
+            <td>${(m.questions || []).length}</td>
+            <td><button class="btn btn-danger btn-sm" onclick="delDoc('mocks','${m.id}')">Del</button></td>
+          </tr>
+        `;
+      }).join("");
     }
 
     function renderAdminResults() {
