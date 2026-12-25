@@ -288,9 +288,10 @@
         <button class="close-btn" onclick="closeModal('unlockModal')">×</button>
       </div>
       <div class="qr-box">
-        <div style="font-weight:700;color:var(--primary-dark);">Step 1: Pay via GPay / UPI</div>
+        <div style="font-weight:700;color:var(--primary-dark);">Step 1: Pay via GPay / PhonePe / Paytm</div>
         <div style="font-size:1.3rem;font-weight:800;color:var(--primary);" id="unlockPriceText">₹0</div>
         <img id="modalQrImg" src="https://placehold.co/220x220/eef2ff/1e3a8a?text=GPay+QR" alt="GPay QR" />
+        <div id="upiBatchNote" style="font-size:0.78rem;font-weight:700;color:var(--success);margin-top:4px;"></div>
         <div style="font-size:0.84rem;color:var(--muted);margin-top:6px;">
           Step 2: Send payment screenshot on Instagram<br/>
           <strong style="color:var(--primary);" id="modalInstaHandle">@mathsbyraghavgupta</strong>
@@ -396,9 +397,9 @@
           <div class="field">
             <label>Select Plan</label>
             <select id="genCodePlan" class="input">
-              <option value="starter">₹1 Starter Plan</option>
-              <option value="pro">₹100 Pro Plan</option>
-              <option value="complete">₹300 Complete Plan</option>
+              <option value="starter">Starter Plan</option>
+              <option value="pro">Pro Plan</option>
+              <option value="complete">Complete Plan</option>
             </select>
           </div>
         </div>
@@ -416,7 +417,8 @@
       <div id="tab-branding" class="admin-pane hidden">
         <div class="field"><label>Website Title</label><input id="setSiteTitle" class="input" /></div>
         <div class="field"><label>Logo Image URL</label><input id="setLogoUrl" class="input" /></div>
-        <div class="field"><label>GPay / UPI QR Image URL</label><input id="setQrUrl" class="input" /></div>
+        <div class="field"><label>UPI ID (Auto-Amount QR ke liye, e.g. raghav@okaxis)</label><input id="setUpiId" class="input" placeholder="raghav@okaxis" /></div>
+        <div class="field"><label>Fallback GPay QR Image URL (optional)</label><input id="setQrUrl" class="input" /></div>
         <div class="field"><label>Instagram Handle (e.g. @mathsbyraghavgupta)</label><input id="setInsta" class="input" /></div>
         <button class="btn btn-primary" onclick="saveBranding()">Save & Sync Live</button>
       </div>
@@ -472,8 +474,8 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getFirestore, doc, getDoc, setDoc, onSnapshot,
-      collection, addDoc, updateDoc, deleteDoc, query, where, getDocs, orderBy
+      getFirestore, doc, setDoc, onSnapshot,
+      collection, addDoc, updateDoc, deleteDoc
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -501,6 +503,7 @@
       settings: {
         siteTitle: "Maths by Raghav Gupta",
         logoUrl: "https://placehold.co/80x80/1e3a8a/ffffff?text=MRG",
+        upiId: "",
         qrUrl: "https://placehold.co/220x220/eef2ff/1e3a8a?text=GPay+QR",
         instaHandle: "@mathsbyraghavgupta",
         prices: {
@@ -647,6 +650,17 @@
       $("unlockModalTitle").textContent = `Unlock ${cls} — ${planName}`;
       $("unlockPriceText").textContent = `₹${price}`;
       $("unlockCodeInput").value = "";
+      const upiId = (state.settings.upiId || "").trim();
+      const noteText = `${cls} - ${planName}`;
+      if (upiId) {
+        const note = encodeURIComponent(noteText);
+        const upiLink = `upi://pay?pa=${upiId}&pn=MathsByRaghavGupta&am=${price}&cu=INR&tn=${note}`;
+        $("modalQrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiLink)}`;
+        $("upiBatchNote").textContent = `✓ Auto-filled: ₹${price} • Note: ${noteText}`;
+      } else {
+        $("modalQrImg").src = state.settings.qrUrl || "https://placehold.co/220x220/eef2ff/1e3a8a?text=GPay+QR";
+        $("upiBatchNote").textContent = "";
+      }
       openModal("unlockModal");
     };
 
@@ -779,6 +793,7 @@
       const s = state.settings;
       $("setSiteTitle").value = s.siteTitle || "";
       $("setLogoUrl").value = s.logoUrl || "";
+      $("setUpiId").value = s.upiId || "";
       $("setQrUrl").value = s.qrUrl || "";
       $("setInsta").value = s.instaHandle || "";
       $("pricingEditor").innerHTML = CLASSES.map(c => {
@@ -828,11 +843,12 @@
       const payload = {
         siteTitle: $("setSiteTitle").value.trim(),
         logoUrl: $("setLogoUrl").value.trim(),
+        upiId: $("setUpiId").value.trim(),
         qrUrl: $("setQrUrl").value.trim(),
         instaHandle: $("setInsta").value.trim()
       };
       await setDoc(doc(db, "config", "settings"), payload, { merge: true });
-      toast("Branding synced live!");
+      toast("Branding & UPI ID synced live!");
     };
 
     window.savePricing = async () => {
