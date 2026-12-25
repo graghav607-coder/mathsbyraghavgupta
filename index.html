@@ -7,6 +7,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- MathJax for Pure NCERT-style Maths Rendering -->
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
   <style>
     :root {
       --primary: #1e3a8a;
@@ -508,7 +518,7 @@
         <div class="field"><label>Title</label><input id="mockTitle" class="input" placeholder="e.g. Real Numbers — 25Q Practice Bank" /></div>
         <div class="field">
           <label>Questions JSON (Q-Bank ke liye sirf "q" aur "sol" kaafi hai!)</label>
-          <textarea id="mockQuestionsJson" class="input" rows="5">[{"q":"Find the HCF of 26 and 91 using prime factorisation.","sol":"26 = 2 × 13 and 91 = 7 × 13. Common prime factor is 13, so HCF = 13."}]</textarea>
+          <textarea id="mockQuestionsJson" class="input" rows="5">[{"q":"Find the value of $(64)^{\\frac{1}{2}}$ and $(32)^{\\frac{1}{5}}$.","sol":"$(64)^{\\frac{1}{2}} = (8^2)^{\\frac{1}{2}} = 8$. And $(32)^{\\frac{1}{5}} = (2^5)^{\\frac{1}{5}} = 2$."}]</textarea>
         </div>
         <button class="btn btn-primary" onclick="addMock()">+ Publish Live</button>
         <div class="table-wrap" style="margin-top:14px;">
@@ -858,6 +868,13 @@
         toast("Error verifying code: " + e.message);
       }
     };
+    // Helper to trigger MathJax rendering cleanly
+    function typesetMath(el) {
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        MathJax.typesetPromise(el ? [el] : undefined).catch(() => {});
+      }
+    }
+
     // Question Bank Viewer vs Mock Test Rules
     window.openRulesModal = (id) => {
       const m = state.mocks.find(x => x.id === id);
@@ -907,6 +924,7 @@
         </div>
       `).join("");
       openModal("resultModal");
+      typesetMath($("resSolutions"));
     };
 
     window.toggleQBSol = (i) => {
@@ -915,6 +933,7 @@
       const isHidden = solEl.classList.contains("hidden");
       solEl.classList.toggle("hidden", !isHidden);
       btn.textContent = isHidden ? "Hide Solution ↑" : "See Solution ↓";
+      if (isHidden) typesetMath(solEl);
     };
 
     window.toggleRulesBtn = () => {
@@ -962,6 +981,7 @@
       $("qPalette").innerHTML = qs.map((_, i) => `
         <button class="pal-btn ${state.answers[i] !== undefined ? 'answered' : ''} ${i === state.qIndex ? 'current' : ''}" onclick="jumpQ(${i})">${i + 1}</button>
       `).join("");
+      typesetMath($("testModal"));
     }
     window.pickOpt = (idx) => { state.answers[state.qIndex] = idx; renderQuestion(); };
     window.clearQ = () => { delete state.answers[state.qIndex]; renderQuestion(); };
@@ -1005,6 +1025,7 @@
       }).join("");
       closeModal("testModal");
       openModal("resultModal");
+      typesetMath($("resSolutions"));
 
       try {
         await addDoc(collection(db, "results"), {
