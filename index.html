@@ -53,7 +53,6 @@
       border: 2px solid var(--primary-light); background: #fff;
     }
     .brand-title { font-weight: 800; font-size: 1.05rem; color: var(--primary-dark); line-height: 1.1; }
-    .brand-sub { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
     .nav-actions { display: flex; align-items: center; gap: 8px; }
 
     /* Buttons */
@@ -123,6 +122,7 @@
     /* Grids & Cards */
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
     .card {
       background: var(--card); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
@@ -145,10 +145,11 @@
     }
     .badge-free { background: #d1fae5; color: #065f46; }
     .badge-paid { background: #dbeafe; color: #1e40af; }
+    .badge-validity { background: #fef3c7; color: #92400e; margin-top: 6px; }
     .badge-used { background: #fee2e2; color: #991b1b; }
     .badge-unused { background: #dcfce7; color: #166534; }
-    .plan-price { font-size: 2rem; font-weight: 800; color: var(--primary-dark); margin: 8px 0 4px; }
-    .plan-meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .plan-price { font-size: 2rem; font-weight: 800; color: var(--primary-dark); margin: 8px 0 2px; }
+    .plan-meta { font-size: 0.85rem; color: var(--muted); margin: 8px 0 14px; }
 
     /* Mock Card */
     .mock-item {
@@ -240,7 +241,6 @@
         <img id="navLogo" src="https://placehold.co/80x80/1e3a8a/ffffff?text=MRG" alt="Logo" />
         <div>
           <div class="brand-title" id="navTitle">Maths by Raghav Gupta</div>
-          <div class="brand-sub">NTA-Style CBT Mock Test Series</div>
         </div>
       </div>
       <div class="nav-actions">
@@ -290,10 +290,11 @@
       <div class="qr-box">
         <div style="font-weight:700;color:var(--primary-dark);">Step 1: Pay via GPay / PhonePe / Paytm</div>
         <div style="font-size:1.3rem;font-weight:800;color:var(--primary);" id="unlockPriceText">₹0</div>
+        <div id="unlockValidityText" style="font-size:0.8rem;font-weight:700;color:#92400e;margin-bottom:4px;"></div>
         <img id="modalQrImg" src="https://placehold.co/220x220/eef2ff/1e3a8a?text=GPay+QR" alt="GPay QR" />
         <div id="upiBatchNote" style="font-size:0.78rem;font-weight:700;color:var(--success);margin-top:4px;"></div>
         <div style="font-size:0.84rem;color:var(--muted);margin-top:6px;">
-          Step 2: Send payment screenshot on Instagram<br/>
+          Step 2: Send payment screenshot on Instagram for unlock code<br/>
           <strong style="color:var(--primary);" id="modalInstaHandle">@mathsbyraghavgupta</strong>
         </div>
       </div>
@@ -302,7 +303,7 @@
         <input id="studentNameInput" class="input" placeholder="e.g. Rahul Sharma" />
       </div>
       <div class="field">
-        <label>Enter One-Time Unlock Code (from Admin)</label>
+        <label>Unlock Code</label>
         <input id="unlockCodeInput" class="input" placeholder="e.g. RG-9K4X" style="text-transform:uppercase;font-weight:700;letter-spacing:1px;" />
       </div>
       <button class="btn btn-primary" style="width:100%;" onclick="verifyAndUnlock()">Verify & Unlock Plan</button>
@@ -382,7 +383,7 @@
       <div class="admin-tabs">
         <button class="admin-tab active" onclick="switchAdminTab('codes', this)">🔑 Codes Manager</button>
         <button class="admin-tab" onclick="switchAdminTab('branding', this)">🎨 Branding & QR</button>
-        <button class="admin-tab" onclick="switchAdminTab('pricing', this)">💰 Pricing & Plans</button>
+        <button class="admin-tab" onclick="switchAdminTab('pricing', this)">💰 Pricing & Validity</button>
         <button class="admin-tab" onclick="switchAdminTab('mocks', this)">📝 Mocks Manager</button>
         <button class="admin-tab" onclick="switchAdminTab('results', this)">📊 Student Results</button>
       </div>
@@ -423,10 +424,13 @@
         <button class="btn btn-primary" onclick="saveBranding()">Save & Sync Live</button>
       </div>
 
-      <!-- Tab: Pricing -->
+      <!-- Tab: Pricing & Validity -->
       <div id="tab-pricing" class="admin-pane hidden">
+        <div style="font-size:0.82rem;color:var(--muted);margin-bottom:10px;">
+          <strong>Validity Days Tip:</strong> Manual days daalo (jaise <code>30</code> = 30 days). Agar <strong>Lifetime / Full Time</strong> rakhna hai to <code>0</code> daal do.
+        </div>
         <div id="pricingEditor"></div>
-        <button class="btn btn-primary" style="margin-top:10px;" onclick="savePricing()">Save All Prices Live</button>
+        <button class="btn btn-primary" style="margin-top:10px;" onclick="savePricing()">Save Prices & Validity Live</button>
       </div>
 
       <!-- Tab: Mocks -->
@@ -498,6 +502,8 @@
       { id: "complete", name: "Complete Pack", badge: "BEST VALUE", desc: "All tests & full access", best: true }
     ];
 
+    const DEFAULT_VALIDITY = { demo: 0, starter: 30, pro: 90, complete: 0 };
+
     let state = {
       activeClass: "Class 10",
       settings: {
@@ -512,6 +518,13 @@
           "Class 11": { demo: 0, starter: 1, pro: 100, complete: 300 },
           "Class 12": { demo: 0, starter: 1, pro: 100, complete: 300 },
           "JEE": { demo: 0, starter: 1, pro: 100, complete: 300 }
+        },
+        validityDays: {
+          "Class 9": { ...DEFAULT_VALIDITY },
+          "Class 10": { ...DEFAULT_VALIDITY },
+          "Class 11": { ...DEFAULT_VALIDITY },
+          "Class 12": { ...DEFAULT_VALIDITY },
+          "JEE": { ...DEFAULT_VALIDITY }
         }
       },
       mocks: [],
@@ -539,10 +552,16 @@
     // Live Firebase Sync: Settings
     onSnapshot(doc(db, "config", "settings"), (snap) => {
       if (snap.exists()) {
-        state.settings = { ...state.settings, ...snap.data() };
+        const data = snap.data();
+        state.settings = {
+          ...state.settings,
+          ...data,
+          validityDays: data.validityDays || state.settings.validityDays
+        };
       }
       applyBranding();
       renderPlans();
+      renderMocks();
     });
 
     // Live Firebase Sync: Mocks
@@ -591,9 +610,31 @@
       renderMocks();
     };
 
-    function isPlanUnlocked(cls, planId) {
-      if (planId === "demo") return true;
-      return !!state.unlocked[`${cls}_${planId}`];
+    function getPlanValidityDays(cls, planId) {
+      if (planId === "demo") return 0;
+      const vMap = state.settings.validityDays?.[cls];
+      if (!vMap || vMap[planId] === undefined) return DEFAULT_VALIDITY[planId] ?? 0;
+      return Math.max(0, Number(vMap[planId]) || 0);
+    }
+
+    function getUnlockStatus(cls, planId) {
+      if (planId === "demo") return { unlocked: true, label: "Free Forever" };
+      const key = `${cls}_${planId}`;
+      const record = state.unlocked[key];
+      if (!record) return { unlocked: false, label: "" };
+
+      // Backward compatibility for old boolean unlocks
+      if (record === true) return { unlocked: true, label: "Lifetime Access" };
+
+      if (!record.expiresAt) return { unlocked: true, label: "Lifetime Access" };
+      const msLeft = record.expiresAt - Date.now();
+      if (msLeft <= 0) {
+        delete state.unlocked[key];
+        localStorage.setItem("mrg_unlocked", JSON.stringify(state.unlocked));
+        return { unlocked: false, expired: true, label: "Expired" };
+      }
+      const daysLeft = Math.ceil(msLeft / (1000 * 60 * 60 * 24));
+      return { unlocked: true, daysLeft, label: `${daysLeft} day${daysLeft === 1 ? '' : 's'} left` };
     }
 
     function renderPlans() {
@@ -603,17 +644,23 @@
 
       $("plansGrid").innerHTML = PLANS.map(p => {
         const price = pMap[p.id] ?? 0;
-        const unlocked = isPlanUnlocked(cls, p.id);
+        const days = getPlanValidityDays(cls, p.id);
+        const validityBadge = p.id === "demo"
+          ? "Free Access"
+          : (days > 0 ? `Validity: ${days} Days` : "Validity: Lifetime");
+        const status = getUnlockStatus(cls, p.id);
+
         return `
           <div class="card plan-card ${p.best ? 'best' : ''}">
             ${p.best ? '<div class="best-ribbon">★ BEST VALUE</div>' : ''}
             <span class="badge ${p.id === 'demo' ? 'badge-free' : 'badge-paid'}">${p.badge}</span>
             <h3 style="margin-top:8px;color:var(--primary-dark);">${p.name}</h3>
             <div class="plan-price">${price == 0 ? 'Free' : '₹' + price}</div>
+            <div><span class="badge badge-validity">⏳ ${validityBadge}</span></div>
             <div class="plan-meta">${p.desc}</div>
-            ${unlocked
-              ? `<button class="btn btn-success btn-sm" style="width:100%;" onclick="document.getElementById('mocksHeading').scrollIntoView({behavior:'smooth'})">✓ Unlocked</button>`
-              : `<button class="btn ${p.best ? 'btn-gold' : 'btn-primary'} btn-sm" style="width:100%;" onclick="openUnlockModal('${cls}','${p.id}','${p.name}',${price})">Unlock Now</button>`
+            ${status.unlocked
+              ? `<button class="btn btn-success btn-sm" style="width:100%;" onclick="document.getElementById('mocksHeading').scrollIntoView({behavior:'smooth'})">✓ Active (${status.label})</button>`
+              : `<button class="btn ${p.best ? 'btn-gold' : 'btn-primary'} btn-sm" style="width:100%;" onclick="openUnlockModal('${cls}','${p.id}','${p.name}',${price})">${status.expired ? 'Renew Plan' : 'Unlock Now'}</button>`
             }
           </div>
         `;
@@ -629,14 +676,14 @@
         return;
       }
       $("mocksContainer").innerHTML = list.map(m => {
-        const unlocked = isPlanUnlocked(cls, m.plan);
+        const status = getUnlockStatus(cls, m.plan);
         return `
           <div class="mock-item">
             <div class="mock-info">
               <h4>${m.title}</h4>
-              <p>${m.plan.toUpperCase()} Plan • ${m.duration || 15} mins • ${(m.questions || []).length} Questions</p>
+              <p>${m.plan.toUpperCase()} Plan • ${m.duration || 15} mins • ${(m.questions || []).length} Questions${status.unlocked && m.plan !== 'demo' ? ` • <strong style="color:var(--success);">${status.label}</strong>` : ''}</p>
             </div>
-            ${unlocked
+            ${status.unlocked
               ? `<button class="btn btn-primary btn-sm" onclick="startMock('${m.id}')">Start Test →</button>`
               : `<button class="btn btn-outline btn-sm" onclick="openUnlockModal('${cls}','${m.plan}','${m.plan.toUpperCase()} Plan',${(state.settings.prices?.[cls]?.[m.plan]) ?? 100})">🔒 Locked</button>`
             }
@@ -647,8 +694,10 @@
 
     window.openUnlockModal = (cls, planId, planName, price) => {
       state.pendingUnlock = { cls, planId, planName };
+      const days = getPlanValidityDays(cls, planId);
       $("unlockModalTitle").textContent = `Unlock ${cls} — ${planName}`;
       $("unlockPriceText").textContent = `₹${price}`;
+      $("unlockValidityText").textContent = days > 0 ? `⏳ Plan Validity: ${days} Days` : `⏳ Plan Validity: Lifetime / Full Time`;
       $("unlockCodeInput").value = "";
       const upiId = (state.settings.upiId || "").trim();
       const noteText = `${cls} - ${planName}`;
@@ -679,19 +728,26 @@
         return toast(`⚠️ Code is for ${match.class} (${match.plan.toUpperCase()})`);
       }
 
+      const days = getPlanValidityDays(cls, planId);
+      const expiresAt = days > 0 ? Date.now() + days * 24 * 60 * 60 * 1000 : null;
+
       try {
         await updateDoc(doc(db, "codes", match.id), {
           used: true,
           usedBy: name,
           usedAt: new Date().toISOString()
         });
-        state.unlocked[`${cls}_${planId}`] = true;
+        state.unlocked[`${cls}_${planId}`] = {
+          unlockedAt: Date.now(),
+          expiresAt,
+          days
+        };
         localStorage.setItem("mrg_unlocked", JSON.stringify(state.unlocked));
         localStorage.setItem("mrg_student", name);
         closeModal("unlockModal");
         renderPlans();
         renderMocks();
-        toast("🎉 Plan Unlocked Successfully!");
+        toast(days > 0 ? `🎉 Unlocked for ${days} Days!` : "🎉 Unlocked for Lifetime!");
       } catch (e) {
         toast("Error verifying code: " + e.message);
       }
@@ -798,13 +854,29 @@
       $("setInsta").value = s.instaHandle || "";
       $("pricingEditor").innerHTML = CLASSES.map(c => {
         const p = s.prices?.[c] || { demo: 0, starter: 1, pro: 100, complete: 300 };
+        const v = s.validityDays?.[c] || { ...DEFAULT_VALIDITY };
         return `
-          <div style="margin-bottom:10px;padding:10px;background:#f8fafc;border-radius:10px;">
-            <strong style="color:var(--primary-dark);">${c}</strong>
-            <div class="grid-4" style="margin-top:6px;">
-              <div><label style="font-size:0.75rem;">Starter ₹</label><input class="input" type="number" id="pr_${c}_starter" value="${p.starter}" /></div>
-              <div><label style="font-size:0.75rem;">Pro ₹</label><input class="input" type="number" id="pr_${c}_pro" value="${p.pro}" /></div>
-              <div><label style="font-size:0.75rem;">Complete ₹</label><input class="input" type="number" id="pr_${c}_complete" value="${p.complete}" /></div>
+          <div style="margin-bottom:12px;padding:12px;background:#f8fafc;border-radius:12px;border:1px solid var(--border);">
+            <strong style="color:var(--primary-dark);font-size:0.95rem;">${c}</strong>
+            <div class="grid-3" style="margin-top:8px;">
+              <div>
+                <label style="font-size:0.75rem;font-weight:700;">Starter ₹</label>
+                <input class="input" type="number" id="pr_${c}_starter" value="${p.starter}" />
+                <label style="font-size:0.72rem;color:var(--muted);">Days (0 = Full Time)</label>
+                <input class="input" type="number" id="vd_${c}_starter" value="${v.starter ?? 30}" />
+              </div>
+              <div>
+                <label style="font-size:0.75rem;font-weight:700;">Pro ₹</label>
+                <input class="input" type="number" id="pr_${c}_pro" value="${p.pro}" />
+                <label style="font-size:0.72rem;color:var(--muted);">Days (0 = Full Time)</label>
+                <input class="input" type="number" id="vd_${c}_pro" value="${v.pro ?? 90}" />
+              </div>
+              <div>
+                <label style="font-size:0.75rem;font-weight:700;">Complete ₹</label>
+                <input class="input" type="number" id="pr_${c}_complete" value="${p.complete}" />
+                <label style="font-size:0.72rem;color:var(--muted);">Days (0 = Full Time)</label>
+                <input class="input" type="number" id="vd_${c}_complete" value="${v.complete ?? 0}" />
+              </div>
             </div>
           </div>
         `;
@@ -853,6 +925,7 @@
 
     window.savePricing = async () => {
       const prices = {};
+      const validityDays = {};
       CLASSES.forEach(c => {
         prices[c] = {
           demo: 0,
@@ -860,9 +933,15 @@
           pro: Number($(`pr_${c}_pro`).value) || 100,
           complete: Number($(`pr_${c}_complete`).value) || 300
         };
+        validityDays[c] = {
+          demo: 0,
+          starter: Math.max(0, Number($(`vd_${c}_starter`).value) || 0),
+          pro: Math.max(0, Number($(`vd_${c}_pro`).value) || 0),
+          complete: Math.max(0, Number($(`vd_${c}_complete`).value) || 0)
+        };
       });
-      await setDoc(doc(db, "config", "settings"), { prices }, { merge: true });
-      toast("All prices synced live!");
+      await setDoc(doc(db, "config", "settings"), { prices, validityDays }, { merge: true });
+      toast("All prices & validity days synced live!");
     };
 
     window.addMock = async () => {
