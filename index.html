@@ -381,15 +381,15 @@
     </div>
   </div>
 
-  <!-- Detailed Result Modal -->
+  <!-- Detailed Result / Q-Bank Viewer Modal -->
   <div class="modal-backdrop" id="resultModal">
     <div class="modal wide">
       <div class="modal-header">
-        <h3>Detailed Result & Solutions</h3>
+        <h3 id="resModalHeading">Detailed Result & Solutions</h3>
         <button class="close-btn" onclick="closeModal('resultModal')">×</button>
       </div>
       <div style="text-align:center;padding:10px 0 14px;border-bottom:1px solid var(--border);">
-        <div style="font-size:2.4rem;font-weight:800;color:var(--primary);" id="resScore">0 / 0</div>
+        <div style="font-size:2.2rem;font-weight:800;color:var(--primary);" id="resScore">0 / 0</div>
         <div style="color:var(--muted);font-weight:700;" id="resBreakdown"></div>
       </div>
       <div id="resSolutions" style="margin-top:14px;max-height:420px;overflow-y:auto;"></div>
@@ -503,12 +503,12 @@
               <option value="complete">Complete</option>
             </select>
           </div>
-          <div class="field"><label>Duration (Minutes)</label><input id="mockDuration" type="number" class="input" value="15" /></div>
+          <div class="field"><label>Duration (Minutes — only for Mocks)</label><input id="mockDuration" type="number" class="input" value="15" /></div>
         </div>
-        <div class="field"><label>Title</label><input id="mockTitle" class="input" placeholder="e.g. Quadratic Equations Test 1" /></div>
+        <div class="field"><label>Title</label><input id="mockTitle" class="input" placeholder="e.g. Real Numbers — 25Q Practice Bank" /></div>
         <div class="field">
-          <label>Questions JSON (Include "sol" for detailed step-by-step solution)</label>
-          <textarea id="mockQuestionsJson" class="input" rows="5">[{"q":"What is the derivative of x²?","opts":["x","2x","x²","2"],"ans":1,"sol":"Using power rule: d/dx(x^n) = n*x^(n-1). Here n=2, so 2x."},{"q":"Value of sin(90°)?","opts":["0","0.5","1","-1"],"ans":2,"sol":"Standard trigonometric value: sin(90°) = 1."}]</textarea>
+          <label>Questions JSON (Q-Bank ke liye sirf "q" aur "sol" kaafi hai!)</label>
+          <textarea id="mockQuestionsJson" class="input" rows="5">[{"q":"Find the HCF of 26 and 91 using prime factorisation.","sol":"26 = 2 × 13 and 91 = 7 × 13. Common prime factor is 13, so HCF = 13."}]</textarea>
         </div>
         <button class="btn btn-primary" onclick="addMock()">+ Publish Live</button>
         <div class="table-wrap" style="margin-top:14px;">
@@ -777,14 +777,18 @@
       $("mocksContainer").innerHTML = list.map(m => {
         const status = getUnlockStatus(cls, cat, m.plan);
         const price = getPlanPrice(cls, cat, m.plan);
+        const isQBank = cat === "q_bank";
+        const metaText = isQBank
+          ? `${m.plan.toUpperCase()} Plan • ${(m.questions || []).length} Questions • With Solutions`
+          : `${m.plan.toUpperCase()} Plan • ${m.duration || 15} mins • ${(m.questions || []).length} Questions`;
         return `
           <div class="mock-item">
             <div class="mock-info">
               <h4>${m.title}</h4>
-              <p>${m.plan.toUpperCase()} Plan • ${m.duration || 15} mins • ${(m.questions || []).length} Questions${status.unlocked && m.plan !== 'demo' ? ` • <strong style="color:var(--success);">${status.label}</strong>` : ''}</p>
+              <p>${metaText}${status.unlocked && m.plan !== 'demo' ? ` • <strong style="color:var(--success);">${status.label}</strong>` : ''}</p>
             </div>
             ${status.unlocked
-              ? `<button class="btn btn-primary btn-sm" onclick="openRulesModal('${m.id}')">Start →</button>`
+              ? `<button class="btn btn-primary btn-sm" onclick="openRulesModal('${m.id}')">${isQBank ? 'Open →' : 'Start →'}</button>`
               : `<button class="btn btn-outline btn-sm" onclick="openUnlockModal('${cls}','${cat}','${m.plan}','${m.plan.toUpperCase()} Plan',${price})">🔒 Locked</button>`
             }
           </div>
@@ -854,15 +858,23 @@
         toast("Error verifying code: " + e.message);
       }
     };
-    // Rules & Instructions Modal before Test
+    // Question Bank Viewer vs Mock Test Rules
     window.openRulesModal = (id) => {
       const m = state.mocks.find(x => x.id === id);
-      if (!m || !m.questions?.length) return toast("No questions in this test.");
+      if (!m || !m.questions?.length) return toast("No questions found.");
+      const isQBank = (m.category || "test_series") === "q_bank";
+
+      // If Question Bank -> Open simple Q + "See Solution" view (No Timer, No Rules)
+      if (isQBank) {
+        openQBankViewer(m);
+        return;
+      }
+
+      // If Test Series / Mock -> Open Rules Modal
       state.pendingMockId = id;
       const isJEE = m.class === "JEE";
-      const isQBank = (m.category || "test_series") === "q_bank";
       $("rulesTitle").textContent = `${m.title} — Instructions`;
-      $("rulesMeta").textContent = `${m.class} • ${isQBank ? "Question Bank" : "Test Series"} • ${m.duration || 15} mins • ${m.questions.length} Questions`;
+      $("rulesMeta").textContent = `${m.class} • Test Series • ${m.duration || 15} mins • ${m.questions.length} Questions`;
 
       const rules = [
         `Total Duration: <strong>${m.duration || 15} minutes</strong>. The timer starts as soon as you click Start Now.`,
@@ -879,6 +891,32 @@
       openModal("rulesModal");
     };
 
+    // Simple Question Bank Viewer (Q + See Solution toggle button)
+    window.openQBankViewer = (m) => {
+      const qs = m.questions || [];
+      $("resModalHeading").textContent = "Question Bank";
+      $("resScore").textContent = m.title;
+      $("resBreakdown").textContent = `${m.class} • Question Bank • ${qs.length} Questions`;
+      $("resSolutions").innerHTML = qs.map((q, i) => `
+        <div style="padding:14px;margin-bottom:10px;border-radius:12px;border:1px solid var(--border);background:#fff;font-size:0.9rem;">
+          <div style="font-weight:700;color:var(--primary-dark);margin-bottom:8px;">Q${i + 1}. ${q.q}</div>
+          <button class="btn btn-outline btn-sm" id="qbBtn_${i}" onclick="toggleQBSol(${i})">See Solution ↓</button>
+          <div id="qbSol_${i}" class="hidden" style="margin-top:8px;padding:10px 12px;background:#f8fafc;border-left:3px solid var(--primary-light);border-radius:8px;color:#334155;">
+            <strong>Solution:</strong> ${q.sol || q.ansText || "Solution coming soon."}
+          </div>
+        </div>
+      `).join("");
+      openModal("resultModal");
+    };
+
+    window.toggleQBSol = (i) => {
+      const solEl = $("qbSol_" + i);
+      const btn = $("qbBtn_" + i);
+      const isHidden = solEl.classList.contains("hidden");
+      solEl.classList.toggle("hidden", !isHidden);
+      btn.textContent = isHidden ? "Hide Solution ↑" : "See Solution ↓";
+    };
+
     window.toggleRulesBtn = () => {
       $("startTestAfterRulesBtn").disabled = !$("rulesAgreeChk").checked;
     };
@@ -889,7 +927,7 @@
       startMock(state.pendingMockId);
     };
 
-    // CBT Test Runner
+    // CBT Test Runner (For Test Series / Mocks)
     window.startMock = (id) => {
       const m = state.mocks.find(x => x.id === id);
       if (!m || !m.questions?.length) return toast("No questions in this mock.");
@@ -898,7 +936,7 @@
       state.answers = {};
       state.timeLeft = (m.duration || 15) * 60;
       $("testTitle").textContent = m.title;
-      $("testMeta").textContent = `${m.class} • ${(m.category || "test_series") === "q_bank" ? "Q-Bank" : "Test Series"} • +4 / -1 Marking`;
+      $("testMeta").textContent = `${m.class} • Test Series • +4 / -1 Marking`;
       renderQuestion();
       openModal("testModal");
       clearInterval(state.timerInt);
@@ -943,6 +981,7 @@
       });
       const score = correct * 4 - wrong;
       const maxScore = qs.length * 4;
+      $("resModalHeading").textContent = "Detailed Result & Solutions";
       $("resScore").textContent = `${score} / ${maxScore}`;
       $("resBreakdown").textContent = `✅ ${correct} Correct • ❌ ${wrong} Wrong • ⚪ ${unattempted} Skipped`;
       $("resSolutions").innerHTML = qs.map((q, i) => {
