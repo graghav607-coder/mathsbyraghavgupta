@@ -442,8 +442,10 @@
   padding:16px;
   margin-bottom:14px}
 .qr-box img{
-  width:200px;
-  height:200px;
+  width:100%;
+  max-width:290px;
+  max-height:290px;
+  height:auto;
   object-fit:contain;
   border-radius:12px;
   background:#fff;
@@ -1459,11 +1461,20 @@ th{
       $("referModal").classList.add("open");
       };
       
-    function updateModalQR(cls,cat,plan,price){const s=state.settings,note=encodeURIComponent(`${s.siteTitle} ${cls} ${plan}`);
-      const upi=`upi://pay?pa=${encodeURIComponent(s.upiId||"")}&pn=${encodeURIComponent(s.siteTitle)}&am=${price}&cu=INR&tn=${note}`;
-      $("unlockQrImg").src=s.qrUrl||`https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upi)}`;
-      $("unlockUpiText").textContent=`UPI: ${s.upiId||"-"}`;
+    function updateModalQR(cls,cat,plan,price){
+      const s=state.settings;
+      const upiId=(s.upiId||"").trim();
+      const amt=Math.max(0,Number(price)||0);
+      const note=encodeURIComponent(`${s.siteTitle} ${cls} ${plan}`);
+      if(upiId){
+        const upi=`upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(s.siteTitle)}&am=${amt}&cu=INR&tn=${note}`;
+        $("unlockQrImg").src=`https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=${encodeURIComponent(upi)}`;
+        $("unlockUpiText").textContent=`UPI: ${upiId} • Auto Amount: ₹${amt}`;
+      } else {
+        $("unlockQrImg").src=s.qrUrl||"";
+        $("unlockUpiText").textContent="UPI ID Admin > Branding me daalo taaki ₹ auto-set ho";
       }
+    }
     window.openUnlockModal=(cls,cat,planId)=>{const cfg=getPlanConfig(cls,cat,planId);
       state.appliedRef=null;
       state.pendingUnlock={cls,cat,planId,basePrice:Number(cfg.price)||0,days:Number(cfg.days)||0};
@@ -1519,11 +1530,18 @@ th{
       toast(`🎉 Unlocked ${p.cls} ${p.planId}!`);
       };
       
+    window.toggleQbSol=i=>{
+      const el=$(`qbSol-${i}`);
+      if(!el)return;
+      el.classList.toggle("hidden");
+      if(!el.classList.contains("hidden"))typeset(el);
+    };
+
     window.openRulesModal=id=>{const m=state.mocks.find(x=>x.id===id);
       if(!m)return;
       const qs=getQs(m);
       if((m.category||"test_series")==="q_bank"){$("qbTitle").textContent=m.title||"Question Bank";
-      $("qbBody").innerHTML=qs.length?qs.map((q,i)=>`<div class="card" style="margin-bottom:12px;padding:14px;"><div style="font-weight:800;margin-bottom:6px;">Q${i+1}. ${q.q}</div><div style="font-size:.88rem;background:#f8fafc;padding:10px;border-radius:10px;"><strong>Solution:</strong> ${q.sol||"Not provided."}</div></div>`).join(""):`<div class="card" style="color:var(--muted);">No questions found in this Question Bank yet.</div>`;
+      $("qbBody").innerHTML=qs.length?qs.map((q,i)=>`<div class="card" style="margin-bottom:12px;padding:14px;"><div style="font-weight:800;margin-bottom:8px;">Q${i+1}. ${q.q}</div><button class="btn btn-outline btn-sm" type="button" onclick="toggleQbSol(${i})">Solution</button><div id="qbSol-${i}" class="hidden" style="margin-top:8px;font-size:.88rem;background:#f8fafc;padding:10px;border-radius:10px;"><strong>Solution:</strong> ${q.sol||"Not provided."}</div></div>`).join(""):`<div class="card" style="color:var(--muted);">No questions found in this Question Bank yet.</div>`;
       $("qbankModal").classList.add("open");
       typeset($("qbBody"));
       return;
