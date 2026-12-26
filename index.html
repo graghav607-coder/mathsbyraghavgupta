@@ -3,730 +3,807 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maths by Raghav Gupta — Mock Test & Question Bank</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- MathJax for Pure NCERT-style Maths Rendering -->
+  <title>Maths by Raghav Gupta — CBT & Question Bank</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <script>
     window.MathJax = {
-      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
       svg: { fontCache: 'global' }
     };
   </script>
-  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
-
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
   <style>
     :root {
       --primary: #1e3a8a;
-      --primary-light: #2563eb;
-      --primary-dark: #172554;
+      --primary-dark: #0f172a;
+      --primary-light: #3b82f6;
       --accent: #f59e0b;
       --accent-dark: #d97706;
-      --success: #10b981;
-      --danger: #ef4444;
-      --bg: #f0f4ff;
+      --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
+      --success: #10b981;
+      --danger: #ef4444;
       --radius: 16px;
-      --shadow: 0 10px 30px -10px rgba(30, 58, 138, 0.14);
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 45%, #f0f4ff 100%);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
       line-height: 1.5;
+      min-height: 100vh;
     }
-    a { color: inherit; text-decoration: none; }
-    button, input, select, textarea { font-family: inherit; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+    .navbar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+    }
+    .nav-inner {
+      max-width: 1180px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); min-width: 0; }
+    .brand img {
+      width: 42px; height: 42px; border-radius: 12px; object-fit: cover;
+      border: 2px solid var(--primary); background: #eff6ff; flex-shrink: 0;
+    }
+    .brand-title { font-weight: 800; font-size: 0.92rem; color: var(--primary-dark); white-space: nowrap; }
+    .brand-sub { font-size: 0.72rem; color: var(--muted); font-weight: 600; white-space: nowrap; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    /* Maintenance Overlay */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 14px; border-radius: 11px; border: none; cursor: pointer;
+      font-weight: 700; font-size: 0.85rem; transition: all 0.18s ease; text-decoration: none;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); transform: translateY(-1px); }
+    .btn-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--border); }
+    .btn-outline:hover:not(:disabled) { border-color: var(--primary); background: #eff6ff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 6px 11px; font-size: 0.78rem; border-radius: 9px; }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 20px 16px 64px; }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
+      color: #fff; border-radius: 24px; padding: 28px 22px;
+      box-shadow: var(--shadow); margin-bottom: 22px; position: relative; overflow: hidden;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.16); padding: 5px 12px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 700; margin-bottom: 12px;
+    }
+    .hero h1 { font-size: clamp(1.5rem, 4vw, 2.3rem); font-weight: 900; line-height: 1.15; margin-bottom: 8px; }
+    .hero p { color: #dbeafe; max-width: 680px; font-size: 0.94rem; }
+
+    .section-title { font-size: 1.12rem; font-weight: 800; color: var(--primary-dark); margin: 20px 0 12px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .class-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+    .class-tab {
+      flex: 0 0 auto; padding: 10px 18px; border-radius: 999px;
+      background: #fff; border: 1.5px solid var(--border); color: var(--text);
+      font-weight: 700; font-size: 0.88rem; cursor: pointer; transition: 0.18s;
+    }
+    .class-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 6px 16px rgba(30,58,138,0.25); }
+
+    .cat-switch { display: inline-flex; background: #e2e8f0; padding: 4px; border-radius: 14px; gap: 4px; margin-top: 10px; }
+    .cat-btn {
+      padding: 8px 16px; border-radius: 11px; border: none; background: transparent;
+      font-weight: 800; font-size: 0.85rem; color: var(--muted); cursor: pointer; transition: 0.18s;
+    }
+    .cat-btn.active { background: #fff; color: var(--primary-dark); box-shadow: 0 2px 8px rgba(15,23,42,0.08); }
+
+    .plan-filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .pf-btn {
+      padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--border);
+      background: #fff; color: var(--primary-dark); font-weight: 800; font-size: 0.8rem; cursor: pointer;
+    }
+    .pf-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px; box-shadow: var(--shadow); position: relative;
+    }
+    .plan-card { display: flex; flex-direction: column; justify-content: space-between; transition: 0.2s; cursor: pointer; }
+    .plan-card:hover { transform: translateY(-3px); border-color: var(--primary-light); }
+    .plan-card.selected-plan { border: 2px solid var(--primary); box-shadow: 0 0 0 3px rgba(59,130,246,0.16); }
+    .plan-card.best { border: 2px solid var(--accent); }
+    .best-ribbon {
+      position: absolute; top: -11px; right: 14px;
+      background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff;
+      font-size: 0.7rem; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+    }
+    .plan-price { font-size: 1.7rem; font-weight: 900; color: var(--primary-dark); margin: 6px 0 4px; }
+    .plan-meta { font-size: 0.82rem; color: var(--muted); margin-bottom: 12px; }
+
+    .badge { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; }
+    .badge-free { background: #dcfce7; color: #166534; }
+    .badge-paid { background: #dbeafe; color: #1e40af; }
+    .badge-validity { background: #fef3c7; color: #92400e; margin-top: 4px; }
+    .badge-used { background: #fee2e2; color: #991b1b; }
+    .badge-unused { background: #d1fae5; color: #065f46; }
+
+    .mock-list { display: grid; gap: 12px; }
+    .mock-item {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      flex-wrap: wrap;
+    }
+    .mock-info h4 { font-size: 1rem; font-weight: 800; color: var(--primary-dark); }
+    .mock-info p { font-size: 0.82rem; color: var(--muted); }
+
+    .modal {
+      position: fixed; inset: 0; z-index: 500;
+      background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      background: #fff; border-radius: 20px; width: 100%; max-width: 560px;
+      max-height: 90vh; overflow-y: auto; padding: 22px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35);
+      position: relative;
+    }
+    .modal-lg { max-width: 860px; }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 10px; }
+    .modal-head h3 { font-size: 1.15rem; font-weight: 800; color: var(--primary-dark); }
+    .close-x { background: #f1f5f9; border: none; width: 34px; height: 34px; border-radius: 10px; font-weight: 800; cursor: pointer; }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 5px; color: var(--primary-dark); }
+    .input, .textarea, .select {
+      width: 100%; padding: 10px 12px; border-radius: 11px; border: 1.5px solid var(--border);
+      font-family: inherit; font-size: 0.9rem; background: #fff;
+    }
+    .input:focus, .textarea:focus, .select:focus { outline: none; border-color: var(--primary); }
+    .textarea { min-height: 110px; resize: vertical; }
+
+    .qr-box {
+      text-align: center; background: #f8fafc; border: 1.5px dashed #cbd5e1;
+      border-radius: 16px; padding: 16px; margin-bottom: 14px;
+    }
+    .qr-box img { width: 200px; height: 200px; object-fit: contain; border-radius: 12px; background: #fff; padding: 6px; }
+
+    .test-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: #f8fafc; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 14px;
+    }
+    .timer-pill { background: #fee2e2; color: #991b1b; font-weight: 900; padding: 6px 14px; border-radius: 999px; font-size: 0.95rem; }
+    .option-btn {
+      width: 100%; text-align: left; padding: 12px 14px; border-radius: 12px;
+      border: 1.5px solid var(--border); background: #fff; font-weight: 600; cursor: pointer;
+      margin-bottom: 9px; transition: 0.15s;
+    }
+    .option-btn:hover { border-color: var(--primary-light); background: #eff6ff; }
+    .option-btn.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .q-palette { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .pal-btn {
+      width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--border);
+      background: #fff; font-weight: 700; font-size: 0.8rem; cursor: pointer;
+    }
+    .pal-btn.answered { background: var(--success); color: #fff; border-color: var(--success); }
+    .pal-btn.current { outline: 2.5px solid var(--primary); outline-offset: 1px; }
+
+    .admin-tabs { display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px; }
+    .admin-tab { padding: 7px 13px; border-radius: 10px; border: none; background: #f1f5f9; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
+    .admin-tab.active { background: var(--primary); color: #fff; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f8fafc; font-weight: 800; color: var(--primary-dark); }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(100px);
+      background: #0f172a; color: #fff; padding: 11px 18px; border-radius: 12px;
+      font-weight: 700; font-size: 0.88rem; z-index: 999; opacity: 0; transition: 0.25s;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .hidden { display: none !important; }
+
     .maint-overlay {
-      position: fixed; inset: 0; background: #0f172a; color: #fff;
-      display: none; align-items: center; justify-content: center;
-      text-align: center; padding: 24px; z-index: 9999;
+      position: fixed; inset: 0; z-index: 900; background: #0f172a; color: #fff;
+      display: none; align-items: center; justify-content: center; text-align: center; padding: 24px;
     }
     .maint-overlay.show { display: flex; }
 
-    /* Navbar */
-    .navbar {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+    .rules-list { padding-left: 18px; margin: 10px 0 14px; }
+    .rules-list li { margin-bottom: 7px; font-size: 0.9rem; color: #334155; }
+    .check-row {
+      display: flex; align-items: flex-start; gap: 9px; background: #f8fafc;
+      border: 1px solid var(--border); padding: 11px 12px; border-radius: 12px; margin-bottom: 14px;
+      font-size: 0.86rem; font-weight: 600; color: var(--primary-dark);
     }
-    .nav-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 68px; gap: 12px;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-    .brand img {
-      width: 40px; height: 40px; border-radius: 10px; object-fit: cover;
-      border: 2px solid var(--primary-light); background: #fff;
-    }
-    .brand-title { font-weight: 800; font-size: 1.05rem; color: var(--primary-dark); line-height: 1.1; }
-    .nav-actions { display: flex; align-items: center; gap: 8px; }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 10px 18px; border-radius: 12px; border: none;
-      font-weight: 700; font-size: 0.9rem; cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .btn:active { transform: scale(0.97); }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--primary-light), var(--primary));
-      color: #fff; box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.45);
-    }
-    .btn-gold {
-      background: linear-gradient(135deg, #fbbf24, var(--accent-dark));
-      color: #111827; box-shadow: 0 6px 16px -4px rgba(245, 158, 11, 0.45);
-    }
-    .btn-success { background: var(--success); color: #fff; }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn-outline {
-      background: #fff; color: var(--primary);
-      border: 1.5px solid var(--border);
-    }
-    .btn-outline:hover { border-color: var(--primary-light); background: #eff6ff; }
-    .btn-sm { padding: 7px 12px; font-size: 0.8rem; border-radius: 9px; }
-
-    /* Hero */
-    .hero {
-      margin: 22px 0 26px;
-      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--primary-light) 100%);
-      color: #fff; border-radius: 24px; padding: 34px 26px;
-      position: relative; overflow: hidden; box-shadow: 0 20px 40px -15px rgba(23, 37, 84, 0.45);
-    }
-    .hero::after {
-      content: ""; position: absolute; right: -60px; top: -60px;
-      width: 240px; height: 240px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(251, 191, 36, 0.28), transparent 70%);
-    }
-    .hero-badge {
-      display: inline-block; background: rgba(255,255,255,0.16);
-      padding: 5px 14px; border-radius: 999px; font-size: 0.78rem;
-      font-weight: 700; margin-bottom: 12px;
-    }
-    .hero h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 800; line-height: 1.18; max-width: 680px; }
-    .hero p { color: #dbeafe; margin-top: 10px; max-width: 600px; font-size: 0.96rem; }
-    .hero-stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-    .stat-pill {
-      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.2);
-      padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+    .check-row input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; }
+    .ref-box {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; margin-top: 10px; font-size: 0.84rem;
     }
 
-    /* Section & Tabs */
-    .section-title { font-size: 1.3rem; font-weight: 800; color: var(--primary-dark); margin: 22px 0 12px; }
-    .class-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .class-tab {
-      padding: 9px 18px; border-radius: 999px; border: 1.5px solid var(--border);
-      background: #fff; color: var(--muted); font-weight: 700; cursor: pointer;
-    }
-    .class-tab.active {
-      background: var(--primary); color: #fff; border-color: var(--primary);
-      box-shadow: 0 6px 14px -4px rgba(30, 58, 138, 0.4);
-    }
-
-    /* Category Switch */
-    .cat-tabs {
-      display: inline-flex; gap: 6px; background: #fff; padding: 6px;
-      border-radius: 14px; border: 1.5px solid var(--border); margin-bottom: 18px;
-      flex-wrap: wrap;
-    }
-    .cat-tab {
-      padding: 9px 18px; border-radius: 10px; border: none; background: transparent;
-      color: var(--muted); font-weight: 700; font-size: 0.9rem; cursor: pointer;
-    }
-    .cat-tab.active {
-      background: linear-gradient(135deg, var(--primary-light), var(--primary));
-      color: #fff; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
-    }
-
-    /* Strict Plan Filter Tabs (Below Plans) */
-    .plan-filter-bar {
-      display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px;
-    }
-    .plan-filter-btn {
-      padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--border);
-      background: #fff; color: var(--muted); font-weight: 700; font-size: 0.85rem; cursor: pointer;
-    }
-    .plan-filter-btn.active {
-      background: var(--primary-dark); color: #fff; border-color: var(--primary-dark);
-    }
-
-    /* Grids & Cards */
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 16px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
-      position: relative;
-    }
-    .plan-card { cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease; }
-    .plan-card:hover { transform: translateY(-2px); }
-    .plan-card.selected-plan { border: 2px solid var(--primary-light); background: #f8fbff; }
-    .plan-card.best {
-      border: 2px solid var(--accent);
-      box-shadow: 0 14px 32px -10px rgba(245, 158, 11, 0.3);
-    }
-    .best-ribbon {
-      position: absolute; top: -11px; right: 16px;
-      background: linear-gradient(135deg, #fbbf24, var(--accent-dark));
-      color: #111827; font-size: 0.7rem; font-weight: 800;
-      padding: 3px 10px; border-radius: 999px;
-    }
-    .badge {
-      display: inline-block; padding: 3px 10px; border-radius: 999px;
-      font-size: 0.72rem; font-weight: 700;
-    }
-    .badge-free { background: #d1fae5; color: #065f46; }
-    .badge-paid { background: #dbeafe; color: #1e40af; }
-    .badge-validity { background: #fef3c7; color: #92400e; margin-top: 6px; }
-    .badge-used { background: #fee2e2; color: #991b1b; }
-    .badge-unused { background: #dcfce7; color: #166534; }
-    .plan-price { font-size: 2rem; font-weight: 800; color: var(--primary-dark); margin: 8px 0 2px; }
-    .plan-meta { font-size: 0.84rem; color: var(--muted); margin: 8px 0 14px; }
-
-    /* Mock / Q-Bank Item */
-    .mock-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
-      margin-bottom: 10px;
-    }
-    .mock-info h4 { font-size: 0.98rem; color: var(--primary-dark); }
-    .mock-info p { font-size: 0.8rem; color: var(--muted); }
-    .rules-list { margin: 12px 0; padding-left: 18px; font-size: 0.88rem; color: #334155; }
-    .rules-list li { margin-bottom: 6px; }
-
-    /* Modals */
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
-      backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center;
-      z-index: 100; padding: 16px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: #fff; border-radius: 20px; width: 100%; max-width: 560px;
-      max-height: 92vh; overflow-y: auto; padding: 24px;
-      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35);
-    }
-    .modal.wide { max-width: 920px; }
-    .modal-header {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
-    }
-    .close-btn {
-      background: #f1f5f9; border: none; width: 32px; height: 32px;
-      border-radius: 50%; font-size: 1.1rem; cursor: pointer; font-weight: 700;
-    }
-
-    /* Forms */
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 4px; }
-    .input {
-      width: 100%; padding: 10px 12px; border: 1.5px solid var(--border);
-      border-radius: 10px; font-size: 0.92rem; outline: none; background: #fff;
-    }
-    .input:focus { border-color: var(--primary-light); }
-
-    /* Admin Tabs & Tables */
-    .admin-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
-    .admin-tab {
-      padding: 7px 12px; border-radius: 9px; border: 1px solid var(--border);
-      background: #f8fafc; font-weight: 700; font-size: 0.8rem; cursor: pointer;
-    }
-    .admin-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
-    th { background: #f8fafc; color: var(--primary-dark); font-weight: 700; }
-    .table-wrap { overflow-x: auto; }
-
-    /* CBT Test Runner */
-    .cbt-layout { display: grid; grid-template-columns: 1fr 220px; gap: 16px; }
-    @media (max-width: 720px) { .cbt-layout { grid-template-columns: 1fr; } }
-    .option-btn {
-      width: 100%; text-align: left; padding: 12px 14px; margin-bottom: 8px;
-      border-radius: 11px; border: 1.5px solid var(--border); background: #fff;
-      cursor: pointer; font-weight: 500;
-    }
-    .option-btn.selected { border-color: var(--primary-light); background: #eff6ff; color: var(--primary-dark); font-weight: 700; }
-    .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-    .pal-btn {
-      height: 36px; border-radius: 8px; border: 1px solid var(--border);
-      background: #f8fafc; font-weight: 700; cursor: pointer;
-    }
-    .pal-btn.answered { background: var(--success); color: #fff; border-color: var(--success); }
-    .pal-btn.current { outline: 2px solid var(--primary); }
-
-    .qr-box { text-align: center; background: #f8fafc; border: 1.5px dashed var(--border); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
-    .qr-box img { max-width: 200px; border-radius: 12px; margin: 8px auto; display: block; border: 1px solid var(--border); }
-    .toast {
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-      background: var(--primary-dark); color: #fff; padding: 10px 20px;
-      border-radius: 999px; font-weight: 600; font-size: 0.88rem;
-      z-index: 200; display: none; box-shadow: 0 10px 25px rgba(0,0,0,0.25);
-    }
-    .toast.show { display: block; }
-    .hidden { display: none !important; }
-    footer { text-align: center; padding: 28px 16px; color: var(--muted); font-size: 0.82rem; }
+    footer { text-align: center; padding: 26px 16px; color: var(--muted); font-size: 0.82rem; }
   </style>
 </head>
 <body>
-  <!-- Maintenance Overlay -->
-  <div class="maint-overlay" id="maintOverlay">
+  <div id="maintOverlay" class="maint-overlay">
     <div>
-      <h1 style="font-size:2rem;margin-bottom:10px;">🛠️ Maintenance Mode</h1>
-      <p style="color:#cbd5e1;margin-bottom:18px;">Platform is being updated. Please check back shortly.</p>
-      <button class="btn btn-gold btn-sm" onclick="openAdminLogin()">Admin Login</button>
+      <div style="font-size:3rem;margin-bottom:10px;">🛠️</div>
+      <h2 style="font-size:1.7rem;margin-bottom:8px;">Under Maintenance</h2>
+      <p style="color:#cbd5e1;max-width:420px;margin:0 auto 18px;">
+        Maths by Raghav Gupta is currently being updated with fresh tests &amp; question banks. Please check back shortly.
+      </p>
+      <button class="btn btn-gold" onclick="openAdminLogin()">Admin Login</button>
     </div>
   </div>
 
-  <!-- Navbar -->
-  <header class="navbar">
-    <div class="container nav-inner">
-      <div class="brand" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-        <img id="navLogo" src="https://placehold.co/80x80/1e3a8a/ffffff?text=MRG" alt="Logo" />
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#top" onclick="event.preventDefault();window.scrollTo({top:0,behavior:'smooth'});">
+        <img id="navLogo" src="https://dummyimage.com/120x120/1e3a8a/ffffff&text=MRG" alt="Logo" />
         <div>
           <div class="brand-title" id="navTitle">Maths by Raghav Gupta</div>
+          <div class="brand-sub" id="navSub">Classes 9–12 &amp; JEE • Live CBT</div>
         </div>
-      </div>
+      </a>
       <div class="nav-actions">
-        <button class="btn btn-outline btn-sm" onclick="openRefModal()">🎁 Refer</button>
-        <a id="navInstaBtn" href="https://instagram.com" target="_blank" class="btn btn-outline btn-sm">📸 Instagram</a>
+        <button class="btn btn-outline btn-sm" onclick="openReferModal()">🎁 Refer</button>
+        <a id="instaLink" class="btn btn-outline btn-sm" href="https://instagram.com" target="_blank" rel="noopener">📷 Instagram</a>
         <button class="btn btn-primary btn-sm" onclick="openAdminLogin()">Admin</button>
       </div>
     </div>
-  </header>
+  </nav>
 
-  <main class="container">
-    <!-- Hero -->
+  <main class="container" id="top">
     <section class="hero">
-      <div class="hero-badge" id="heroBannerText">🔥 Live CBT Platform • Detailed Step-by-Step Solutions</div>
-      <h1>Master Mathematics with Real Mocks & Question Banks</h1>
-      <p>JEE Main Test Series and Class 9–12 Chapter-wise Question Banks & Mocks with instant scoring and detailed solutions.</p>
-      <div class="hero-stats">
-        <span class="stat-pill">📚 Class 9–12 & JEE</span>
-        <span class="stat-pill">⚡ Instant Analysis & Solutions</span>
-        <span class="stat-pill">🔒 Separate Q-Bank & Test Series</span>
-      </div>
+      <div class="hero-badge">⚡ Live Firestore Sync • NCERT &amp; JEE Pattern</div>
+      <h1 id="heroTitle">Maths by Raghav Gupta</h1>
+      <p id="heroBanner">Structured Test Series &amp; Question Banks for Classes 9, 10, 11, 12 &amp; JEE with instant solutions.</p>
     </section>
 
-    <!-- Class Selector -->
-    <h2 class="section-title">Select Your Class / Exam</h2>
+    <div class="section-title">Select Class / Exam</div>
     <div class="class-tabs" id="classTabs"></div>
 
-    <!-- Category Selector (Hidden automatically for JEE) -->
-    <div id="catSwitchWrap">
-      <div class="cat-tabs">
-        <button class="cat-tab active" id="catBtn-test_series" onclick="selectCategory('test_series')">📝 Chapter-wise Mocks / Test Series</button>
-        <button class="cat-tab" id="catBtn-q_bank" onclick="selectCategory('q_bank')">📚 Chapter-wise Question Bank</button>
+    <div id="categoryWrap">
+      <div class="cat-switch">
+        <button class="cat-btn active" id="catBtn-test_series" onclick="switchCategory('test_series')">📝 Test Series / Mocks</button>
+        <button class="cat-btn" id="catBtn-q_bank" onclick="switchCategory('q_bank')">📚 Question Bank</button>
       </div>
     </div>
 
-    <!-- Plans Grid -->
-    <h2 class="section-title" id="plansHeading">Available Plans</h2>
+    <div class="section-title" id="plansHeading">Plans</div>
     <div class="grid-4" id="plansGrid"></div>
 
-    <!-- Strict Plan-Specific Filter Tabs -->
-    <h2 class="section-title" id="mocksHeading">Tests</h2>
-    <div class="plan-filter-bar" id="planFilterBar">
-      <button class="plan-filter-btn active" id="pf-demo" onclick="selectPlanFilter('demo')">🎯 Demo (Free)</button>
-      <button class="plan-filter-btn" id="pf-starter" onclick="selectPlanFilter('starter')">🚀 Starter</button>
-      <button class="plan-filter-btn" id="pf-pro" onclick="selectPlanFilter('pro')">🔥 Pro</button>
-      <button class="plan-filter-btn" id="pf-complete" onclick="selectPlanFilter('complete')">👑 Complete</button>
-    </div>
-    <div id="mocksContainer"></div>
+    <div class="section-title" id="contentHeading">Available Tests</div>
+    <div class="plan-filter-bar" id="planFilterBar"></div>
+    <div class="mock-list" id="mocksList"></div>
   </main>
 
   <footer>
-    © <span id="footerYear"></span> <strong id="footerBrand">Maths by Raghav Gupta</strong> • All rights reserved.
+    © <span id="yr"></span> <span id="footerBrand">Maths by Raghav Gupta</span>. All rights reserved.
   </footer>
 
-  <!-- Referral Info Modal -->
-  <div class="modal-backdrop" id="refModal">
-    <div class="modal">
-      <div class="modal-header">
-        <h3>🎁 Refer & Earn</h3>
-        <button class="close-btn" onclick="closeModal('refModal')">×</button>
-      </div>
-      <p style="font-size:0.9rem;color:#334155;margin-bottom:10px;">
-        Share your referral code with friends:
-      </p>
-      <ul class="rules-list">
-        <li>Your friend gets <strong>10% instant discount</strong> on any paid plan.</li>
-        <li>You earn <strong>30% of the batch price as points</strong> (1 Point = ₹1).</li>
-      </ul>
-      <div id="refStatusNote" style="font-size:0.84rem;font-weight:700;color:var(--primary);margin-top:10px;"></div>
-      <button class="btn btn-primary" style="width:100%;margin-top:14px;" onclick="closeModal('refModal')">Got It</button>
-    </div>
-  </div>
-
+  <div class="toast" id="toast"></div>
   <!-- Unlock / Payment Modal -->
-  <div class="modal-backdrop" id="unlockModal">
-    <div class="modal">
-      <div class="modal-header">
-        <h3 id="unlockModalTitle">Unlock Plan</h3>
-        <button class="close-btn" onclick="closeModal('unlockModal')">×</button>
+  <div class="modal" id="unlockModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="unlockTitle">Unlock Plan</h3>
+        <button class="close-x" onclick="closeModal('unlockModal')">✕</button>
       </div>
       <div class="qr-box">
-        <div style="font-weight:700;color:var(--primary-dark);">Step 1: Pay via GPay / PhonePe / Paytm</div>
-        <div style="font-size:1.3rem;font-weight:800;color:var(--primary);" id="unlockPriceText">₹0</div>
-        <div id="unlockValidityText" style="font-size:0.8rem;font-weight:700;color:#92400e;margin-bottom:4px;"></div>
-        <img id="modalQrImg" src="https://placehold.co/220x220/eef2ff/1e3a8a?text=GPay+QR" alt="GPay QR" />
-        <div id="upiBatchNote" style="font-size:0.78rem;font-weight:700;color:var(--success);margin-top:4px;"></div>
-        <div style="font-size:0.84rem;color:var(--muted);margin-top:6px;">
-          Step 2: Send payment screenshot on Instagram for unlock code<br/>
-          <strong style="color:var(--primary);" id="modalInstaHandle">@mathsbyraghavgupta</strong>
-        </div>
+        <img id="unlockQrImg" src="" alt="Payment QR" />
+        <div style="font-weight:800;font-size:1.15rem;margin-top:8px;" id="unlockPriceText">₹0</div>
+        <div style="font-size:0.8rem;color:var(--muted);" id="unlockUpiText">UPI: -</div>
+        <div style="font-size:0.78rem;color:var(--primary);font-weight:700;margin-top:4px;" id="unlockValidityText"></div>
       </div>
-      <div class="field" id="referralApplyWrap">
-        <label>Referral Code (Optional — 10% OFF)</label>
+
+      <div id="referralSection" class="field">
+        <label>Referral Code (Optional — verified only)</label>
         <div style="display:flex;gap:8px;">
-          <input id="refCodeInput" class="input" placeholder="e.g. RAGHAV10" style="text-transform:uppercase;" />
+          <input id="refCodeInput" class="input" placeholder="Enter valid referral code" style="text-transform:uppercase;" />
           <button class="btn btn-outline btn-sm" type="button" onclick="applyReferralInModal()">Apply</button>
         </div>
         <div id="refAppliedMsg" style="font-size:0.78rem;color:var(--success);font-weight:700;margin-top:4px;"></div>
       </div>
+
       <div class="field">
-        <label>Your Full Name</label>
-        <input id="studentNameInput" class="input" placeholder="e.g. Rahul Sharma" />
+        <label>Student Name</label>
+        <input id="studentNameInput" class="input" placeholder="Enter your full name" />
       </div>
       <div class="field">
-        <label>Unlock Code</label>
-        <input id="unlockCodeInput" class="input" placeholder="e.g. RG-9K4X" style="text-transform:uppercase;font-weight:700;letter-spacing:1px;" />
+        <label>Unlock Code (from Admin after payment screenshot)</label>
+        <input id="unlockCodeInput" class="input" placeholder="e.g. RG-8K2P" style="text-transform:uppercase;" />
       </div>
-      <button class="btn btn-primary" style="width:100%;" onclick="verifyAndUnlock()">Verify & Unlock Plan</button>
+      <button class="btn btn-success" style="width:100%;" onclick="verifyAndUnlock()">Verify &amp; Unlock</button>
+      <div class="ref-box" style="margin-top:12px;">
+        Pay via GPay/UPI QR, send screenshot on Instagram (<strong id="unlockInstaText">@mathsbyraghavgupta</strong>), and enter the unlock code given by Admin.
+      </div>
     </div>
   </div>
 
-  <!-- Rules & Instructions Modal -->
-  <div class="modal-backdrop" id="rulesModal">
-    <div class="modal">
-      <div class="modal-header">
-        <h3 id="rulesTitle">Instructions & Rules</h3>
-        <button class="close-btn" onclick="closeModal('rulesModal')">×</button>
+  <!-- Refer Modal -->
+  <div class="modal" id="referModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>🎁 Refer &amp; Earn</h3>
+        <button class="close-x" onclick="closeModal('referModal')">✕</button>
       </div>
-      <div id="rulesMeta" style="font-weight:700;color:var(--primary);margin-bottom:8px;font-size:0.9rem;"></div>
-      <ul class="rules-list" id="rulesList"></ul>
-      <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;font-weight:600;margin:14px 0;cursor:pointer;">
-        <input type="checkbox" id="rulesAgreeChk" onchange="toggleRulesBtn()" style="width:16px;height:16px;" />
-        I have read and understood all the instructions and rules.
+      <p style="font-size:0.9rem;color:#334155;margin-bottom:10px;">
+        Share verified referral codes with friends. Random/unverified codes are strictly blocked.
+      </p>
+      <ul class="rules-list">
+        <li>Manual referral codes are issued by Admin (one-time per student).</li>
+        <li>Student auto-referral codes &amp; 30% wallet ledger are being wired next without breaking existing unlocks.</li>
+      </ul>
+      <div class="ref-box" id="myRefStatusBox">
+        Your saved referral status will appear here after unlocking a batch.
+      </div>
+    </div>
+  </div>
+
+  <!-- Rules Modal -->
+  <div class="modal" id="rulesModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="rulesTitle">Test Instructions</h3>
+        <button class="close-x" onclick="closeModal('rulesModal')">✕</button>
+      </div>
+      <div id="rulesMeta" style="font-size:0.85rem;color:var(--muted);margin-bottom:8px;"></div>
+      <ul class="rules-list">
+        <li>Do not refresh or close the tab during a live CBT timer.</li>
+        <li>Use the Question Palette to jump between questions.</li>
+        <li>Solutions and score breakdown appear immediately after submission.</li>
+      </ul>
+      <label class="check-row">
+        <input type="checkbox" id="rulesAgreeCheck" />
+        <span>I have read all instructions and am ready to begin.</span>
       </label>
-      <button class="btn btn-primary" id="startTestAfterRulesBtn" style="width:100%;" disabled onclick="launchActiveMock()">Start Now →</button>
+      <button class="btn btn-primary" style="width:100%;" id="startTestBtn" onclick="confirmStartTest()">Start Test</button>
     </div>
   </div>
 
-  <!-- CBT Test Runner Modal -->
-  <div class="modal-backdrop" id="testModal">
-    <div class="modal wide">
-      <div class="modal-header">
+  <!-- CBT Test Modal -->
+  <div class="modal" id="testModal">
+    <div class="modal-box modal-lg">
+      <div class="test-top">
         <div>
-          <h3 id="testTitle">Mock Test</h3>
-          <div style="font-size:0.8rem;color:var(--muted);" id="testMeta">Timer</div>
+          <strong id="testTitle" style="font-size:1.05rem;color:var(--primary-dark);">Test</strong>
+          <div id="testProgress" style="font-size:0.8rem;color:var(--muted);">Question 1</div>
         </div>
         <div style="display:flex;align-items:center;gap:10px;">
-          <span class="badge badge-paid" id="timerBadge">00:00</span>
+          <div class="timer-pill" id="testTimer">15:00</div>
           <button class="btn btn-danger btn-sm" onclick="submitTest()">Submit</button>
         </div>
       </div>
-      <div class="cbt-layout">
-        <div>
-          <div style="font-weight:700;color:var(--primary-dark);margin-bottom:8px;" id="qCounter">Question 1 of 1</div>
-          <div style="font-size:1rem;font-weight:600;margin-bottom:14px;" id="qText"></div>
-          <div id="qOptions"></div>
-          <div style="display:flex;justify-content:space-between;margin-top:16px;">
-            <button class="btn btn-outline btn-sm" onclick="prevQ()">← Previous</button>
-            <button class="btn btn-outline btn-sm" onclick="clearQ()">Clear</button>
-            <button class="btn btn-primary btn-sm" onclick="nextQ()">Next →</button>
-          </div>
-        </div>
-        <div style="background:#f8fafc;border:1px solid var(--border);border-radius:14px;padding:12px;">
-          <div style="font-size:0.82rem;font-weight:700;margin-bottom:8px;">Question Palette</div>
-          <div class="palette-grid" id="qPalette"></div>
-        </div>
+      <div id="testQuestionArea" style="margin-bottom:14px;"></div>
+      <div style="display:flex;justify-content:space-between;gap:10px;">
+        <button class="btn btn-outline" id="prevQBtn" onclick="moveQuestion(-1)">← Previous</button>
+        <button class="btn btn-primary" id="nextQBtn" onclick="moveQuestion(1)">Next →</button>
       </div>
+      <div class="q-palette" id="qPalette"></div>
     </div>
   </div>
 
-  <!-- Detailed Result / Q-Bank Viewer Modal -->
-  <div class="modal-backdrop" id="resultModal">
-    <div class="modal wide">
-      <div class="modal-header">
-        <h3 id="resModalHeading">Detailed Result & Solutions</h3>
-        <button class="close-btn" onclick="closeModal('resultModal')">×</button>
+  <!-- Question Bank Viewer Modal -->
+  <div class="modal" id="qbankModal">
+    <div class="modal-box modal-lg">
+      <div class="modal-head">
+        <h3 id="qbTitle">Question Bank</h3>
+        <button class="close-x" onclick="closeModal('qbankModal')">✕</button>
       </div>
-      <div style="text-align:center;padding:10px 0 14px;border-bottom:1px solid var(--border);">
-        <div style="font-size:2.2rem;font-weight:800;color:var(--primary);" id="resScore">0 / 0</div>
-        <div style="color:var(--muted);font-weight:700;" id="resBreakdown"></div>
+      <div id="qbBody"></div>
+    </div>
+  </div>
+
+  <!-- Result Modal -->
+  <div class="modal" id="resultModal">
+    <div class="modal-box modal-lg">
+      <div class="modal-head">
+        <h3>Test Result &amp; Solutions</h3>
+        <button class="close-x" onclick="closeModal('resultModal')">✕</button>
       </div>
-      <div id="resSolutions" style="margin-top:14px;max-height:420px;overflow-y:auto;"></div>
-      <button class="btn btn-primary" style="width:100%;margin-top:14px;" onclick="closeModal('resultModal')">Done</button>
+      <div id="resSummary" style="background:#eff6ff;padding:14px;border-radius:14px;margin-bottom:14px;font-weight:700;"></div>
+      <div id="resSolutions"></div>
     </div>
   </div>
 
   <!-- Admin Login Modal -->
-  <div class="modal-backdrop" id="adminLoginModal">
-    <div class="modal">
-      <div class="modal-header">
+  <div class="modal" id="adminLoginModal">
+    <div class="modal-box" style="max-width:400px;">
+      <div class="modal-head">
         <h3>Admin Login</h3>
-        <button class="close-btn" onclick="closeModal('adminLoginModal')">×</button>
+        <button class="close-x" onclick="closeModal('adminLoginModal')">✕</button>
       </div>
       <div class="field">
-        <label>Enter Admin Password</label>
-        <input id="adminPassInput" type="password" class="input" placeholder="Password" />
+        <label>Admin Password</label>
+        <input type="password" id="adminPassInput" class="input" placeholder="Enter password" onkeydown="if(event.key==='Enter')checkAdminPass()" />
       </div>
       <button class="btn btn-primary" style="width:100%;" onclick="checkAdminPass()">Login</button>
     </div>
   </div>
-  <!-- Admin Dashboard Modal -->
-  <div class="modal-backdrop" id="adminModal">
-    <div class="modal wide">
-      <div class="modal-header">
-        <h3>Admin Panel — Global Live Control</h3>
-        <button class="close-btn" onclick="closeModal('adminModal')">×</button>
+  <!-- Admin Panel Modal -->
+  <div class="modal" id="adminModal">
+    <div class="modal-box modal-lg">
+      <div class="modal-head">
+        <h3>Admin Panel</h3>
+        <button class="close-x" onclick="closeModal('adminModal')">✕</button>
       </div>
       <div class="admin-tabs">
-        <button class="admin-tab active" onclick="switchAdminTab('codes', this)">🔑 Codes Manager</button>
-        <button class="admin-tab" onclick="switchAdminTab('branding', this)">🎨 Branding, QR & Security</button>
-        <button class="admin-tab" onclick="switchAdminTab('pricing', this)">💰 Pricing & Validity</button>
-        <button class="admin-tab" onclick="switchAdminTab('mocks', this)">📝 Mocks & Q-Bank</button>
-        <button class="admin-tab" onclick="switchAdminTab('results', this)">📊 Student Results</button>
+        <button class="admin-tab active" onclick="switchAdminTab('codes', this)">🔑 Codes</button>
+        <button class="admin-tab" onclick="switchAdminTab('referrals', this)">🎁 Referrals</button>
+        <button class="admin-tab" onclick="switchAdminTab('branding', this)">🎨 Branding &amp; Security</button>
+        <button class="admin-tab" onclick="switchAdminTab('pricing', this)">💰 Pricing &amp; Days</button>
+        <button class="admin-tab" onclick="switchAdminTab('publish', this)">➕ Publish Mock/QB</button>
+        <button class="admin-tab" onclick="switchAdminTab('manage', this)">📋 Manage &amp; Results</button>
       </div>
 
       <!-- Tab: Codes -->
       <div id="tab-codes" class="admin-pane">
         <div class="grid-3" style="margin-bottom:12px;">
           <div class="field">
-            <label>Select Class</label>
-            <select id="genCodeClass" class="input"></select>
+            <label>Class</label>
+            <select id="genCodeClass" class="select">
+              <option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>JEE</option>
+            </select>
           </div>
           <div class="field">
-            <label>Select Section</label>
-            <select id="genCodeCategory" class="input">
-              <option value="test_series">Test Series / Mocks</option>
+            <label>Category</label>
+            <select id="genCodeCategory" class="select">
+              <option value="test_series">Test Series</option>
               <option value="q_bank">Question Bank</option>
             </select>
           </div>
           <div class="field">
-            <label>Select Plan</label>
-            <select id="genCodePlan" class="input">
-              <option value="starter">Starter Plan</option>
-              <option value="pro">Pro Plan</option>
-              <option value="complete">Complete Plan</option>
+            <label>Plan</label>
+            <select id="genCodePlan" class="select">
+              <option value="starter">Starter</option>
+              <option value="pro">Pro</option>
+              <option value="complete">Complete</option>
             </select>
           </div>
         </div>
-        <button class="btn btn-gold" onclick="generateAdminCode()">+ 1-Click Generate Unique Code</button>
-        <div id="latestCodeBox" style="margin:12px 0;font-weight:800;color:var(--primary);"></div>
-        <div class="table-wrap">
+        <button class="btn btn-primary" onclick="generateAdminCode()">Generate Unlock Code</button>
+        <div id="latestCodeBox" style="margin-top:10px;font-weight:700;font-size:0.88rem;"></div>
+        <div class="table-wrap" style="margin-top:14px;">
           <table>
-            <thead><tr><th>Code</th><th>Class / Section / Plan</th><th>Status</th><th>Used By</th><th>Action</th></tr></thead>
+            <thead><tr><th>Code</th><th>Scope</th><th>Status</th><th>Used By</th><th>Action</th></tr></thead>
             <tbody id="codesTableBody"></tbody>
           </table>
         </div>
       </div>
 
-      <!-- Tab: Branding, QR & Security -->
-      <div id="tab-branding" class="admin-pane hidden">
-        <div class="field"><label>Website Title</label><input id="setSiteTitle" class="input" /></div>
-        <div class="field"><label>Hero Banner Badge Text</label><input id="setBannerText" class="input" /></div>
-        <div class="field"><label>Logo Image URL</label><input id="setLogoUrl" class="input" /></div>
-        <div class="field"><label>UPI ID (Auto-Amount QR ke liye, e.g. raghav@okaxis)</label><input id="setUpiId" class="input" placeholder="raghav@okaxis" /></div>
-        <div class="field"><label>Fallback GPay QR Image URL (optional)</label><input id="setQrUrl" class="input" /></div>
-        <div class="field"><label>Instagram Handle (e.g. @mathsbyraghavgupta)</label><input id="setInsta" class="input" /></div>
-        <div class="field"><label>Change Admin Password (blank chhodoge to same rahega)</label><input id="setAdminPass" type="text" class="input" placeholder="New Admin Password" /></div>
-        <div style="display:flex;gap:18px;flex-wrap:wrap;margin:12px 0;">
-          <label style="display:flex;align-items:center;gap:6px;font-weight:700;font-size:0.86rem;cursor:pointer;">
-            <input type="checkbox" id="setRefEnabled" style="width:16px;height:16px;" /> Enable Referral System (10% OFF / 30% Pts)
-          </label>
-          <label style="display:flex;align-items:center;gap:6px;font-weight:700;font-size:0.86rem;cursor:pointer;">
-            <input type="checkbox" id="setMaintenance" style="width:16px;height:16px;" /> Maintenance Mode
-          </label>
+      <!-- Tab: Referrals (Verified Firebase Codes Only) -->
+      <div id="tab-referrals" class="admin-pane hidden">
+        <div class="grid-3" style="margin-bottom:12px;">
+          <div class="field">
+            <label>Owner Name</label>
+            <input id="refOwnerName" class="input" placeholder="e.g. Aman / Promo" />
+          </div>
+          <div class="field">
+            <label>Code (blank = auto)</label>
+            <input id="refCustomCode" class="input" placeholder="e.g. MRG-VIP10" style="text-transform:uppercase;" />
+          </div>
+          <div class="field">
+            <label>Discount %</label>
+            <input id="refDiscountPct" type="number" class="input" value="10" min="1" max="50" />
+          </div>
         </div>
-        <button class="btn btn-primary" onclick="saveBranding()">Save & Sync Live</button>
+        <button class="btn btn-gold" onclick="createManualReferralCode()">+ Generate Manual Referral Code</button>
+        <div class="table-wrap" style="margin-top:14px;">
+          <table>
+            <thead><tr><th>Code</th><th>Owner</th><th>Type</th><th>Disc %</th><th>Uses</th><th>Action</th></tr></thead>
+            <tbody id="refTableBody"></tbody>
+          </table>
+        </div>
       </div>
 
-      <!-- Tab: Pricing & Validity -->
-      <div id="tab-pricing" class="admin-pane hidden">
-        <div style="display:flex;gap:8px;margin-bottom:12px;align-items:center;flex-wrap:wrap;">
-          <button class="admin-tab active" id="priceTab-test_series" onclick="switchPriceSection('test_series')">📝 Test Series Prices</button>
-          <button class="admin-tab" id="priceTab-q_bank" onclick="switchPriceSection('q_bank')">📚 Question Bank Prices</button>
+      <!-- Tab: Branding & Security -->
+      <div id="tab-branding" class="admin-pane hidden">
+        <div class="grid-2">
+          <div class="field"><label>Site Title</label><input id="setSiteTitle" class="input" /></div>
+          <div class="field"><label>Instagram Handle</label><input id="setInsta" class="input" /></div>
+          <div class="field"><label>Logo URL</label><input id="setLogoUrl" class="input" /></div>
+          <div class="field"><label>UPI ID</label><input id="setUpiId" class="input" /></div>
+          <div class="field"><label>Custom QR Image URL (optional)</label><input id="setQrUrl" class="input" /></div>
+          <div class="field"><label>New Admin Password (leave blank to keep)</label><input id="setAdminPass" type="password" class="input" /></div>
         </div>
-        <div style="font-size:0.82rem;color:var(--muted);margin-bottom:10px;">
-          <strong>Validity Days Tip:</strong> Manual days daalo (jaise <code>30</code> = 30 days). Agar <strong>Lifetime / Full Time</strong> rakhna hai to <code>0</code> daal do.
+        <div class="field"><label>Hero Banner Text</label><textarea id="setBannerText" class="textarea" style="min-height:70px;"></textarea></div>
+        <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:14px;">
+          <label style="display:flex;align-items:center;gap:7px;font-weight:700;font-size:0.88rem;">
+            <input type="checkbox" id="setRefEnabled" /> Enable Referral System
+          </label>
+          <label style="display:flex;align-items:center;gap:7px;font-weight:700;font-size:0.88rem;">
+            <input type="checkbox" id="setMaintenance" /> Maintenance Mode
+          </label>
+        </div>
+        <button class="btn btn-success" onclick="saveBranding()">Save &amp; Sync Live</button>
+      </div>
+
+      <!-- Tab: Pricing & Days -->
+      <div id="tab-pricing" class="admin-pane hidden">
+        <div class="cat-switch" style="margin-bottom:14px;">
+          <button class="cat-btn active" id="priceTab-test_series" onclick="switchPriceSection('test_series')">Test Series Prices</button>
+          <button class="cat-btn" id="priceTab-q_bank" onclick="switchPriceSection('q_bank')">Question Bank Prices</button>
         </div>
         <div id="pricingEditor"></div>
-        <button class="btn btn-primary" style="margin-top:10px;" onclick="savePricing()">Save Prices & Validity Live</button>
+        <button class="btn btn-success" onclick="savePricing()">Save Prices &amp; Validity</button>
       </div>
 
-      <!-- Tab: Mocks & Q-Bank -->
-      <div id="tab-mocks" class="admin-pane hidden">
-        <div class="grid-2">
-          <div class="field"><label>Class</label><select id="mockClass" class="input"></select></div>
+      <!-- Tab: Publish Mock / Q-Bank -->
+      <div id="tab-publish" class="admin-pane hidden">
+        <div class="grid-3">
           <div class="field">
-            <label>Section</label>
-            <select id="mockCategory" class="input">
-              <option value="test_series">Test Series / Mock</option>
+            <label>Class</label>
+            <select id="mockClass" class="select">
+              <option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>JEE</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Category</label>
+            <select id="mockCategory" class="select">
+              <option value="test_series">Test Series</option>
               <option value="q_bank">Question Bank</option>
             </select>
           </div>
           <div class="field">
-            <label>Plan Tier</label>
-            <select id="mockPlan" class="input">
+            <label>Plan</label>
+            <select id="mockPlan" class="select">
               <option value="demo">Demo (Free)</option>
               <option value="starter">Starter</option>
               <option value="pro">Pro</option>
               <option value="complete">Complete</option>
             </select>
           </div>
-          <div class="field"><label>Duration (Minutes — only for Mocks)</label><input id="mockDuration" type="number" class="input" value="15" /></div>
         </div>
-        <div class="field"><label>Title</label><input id="mockTitle" class="input" placeholder="e.g. Real Numbers — 25Q Practice Bank" /></div>
+        <div class="grid-2">
+          <div class="field"><label>Title</label><input id="mockTitle" class="input" placeholder="e.g. Chapter 3 — Question Bank" /></div>
+          <div class="field"><label>Duration (Minutes, for CBT)</label><input id="mockDuration" type="number" class="input" value="20" /></div>
+        </div>
         <div class="field">
-          <label>Questions JSON (Q-Bank ke liye sirf "q" aur "sol" kaafi hai!)</label>
-          <textarea id="mockQuestionsJson" class="input" rows="5">[{"q":"Find the value of $(64)^{\\frac{1}{2}}$ and $(32)^{\\frac{1}{5}}$.","sol":"$(64)^{\\frac{1}{2}} = (8^2)^{\\frac{1}{2}} = 8$. And $(32)^{\\frac{1}{5}} = (2^5)^{\\frac{1}{5}} = 2$."}]</textarea>
+          <label>Questions JSON (Array or {"questions":[...]})</label>
+          <textarea id="mockQuestionsJson" class="textarea" style="min-height:160px;" placeholder='[{"q":"Solve $x+2=5$","opts":["1","2","3","4"],"ans":2,"sol":"$x=3$"}]'></textarea>
         </div>
-        <button class="btn btn-primary" onclick="addMock()">+ Publish Live</button>
-        <div class="table-wrap" style="margin-top:14px;">
+        <button class="btn btn-primary" onclick="addMock()">Publish Live</button>
+      </div>
+
+      <!-- Tab: Manage & Results -->
+      <div id="tab-manage" class="admin-pane hidden">
+        <h4 style="margin-bottom:8px;">Published Tests &amp; Question Banks</h4>
+        <div class="table-wrap" style="margin-bottom:18px;">
           <table>
-            <thead><tr><th>Title</th><th>Class / Section</th><th>Plan</th><th>Qs</th><th>Action</th></tr></thead>
+            <thead><tr><th>Title</th><th>Class / Cat</th><th>Plan</th><th>Qs</th><th>Action</th></tr></thead>
             <tbody id="mocksTableBody"></tbody>
           </table>
         </div>
-      </div>
-
-      <!-- Tab: Results -->
-      <div id="tab-results" class="admin-pane hidden">
+        <h4 style="margin-bottom:8px;">Student Results</h4>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Student</th><th>Test</th><th>Score</th><th>Date</th><th>Action</th></tr></thead>
+            <thead><tr><th>Student</th><th>Mock</th><th>Score</th><th>Date</th><th>Action</th></tr></thead>
             <tbody id="resultsTableBody"></tbody>
           </table>
         </div>
       </div>
     </div>
   </div>
-
-  <div class="toast" id="toast"></div>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getFirestore, doc, setDoc, onSnapshot,
-      collection, addDoc, updateDoc, deleteDoc
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+      getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, setDoc,
+      onSnapshot, query, orderBy
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase- GD-firestore.js".replace(" GD-", "");
 
     const firebaseConfig = {
-      apiKey: "AIzaSyDcJSE3wxp5WP5VeTrEROM_cF_e2y-A3d8",
-      authDomain: "maths-by-raghav-gupta.firebaseapp.com",
-      projectId: "maths-by-raghav-gupta",
-      storageBucket: "maths-by-raghav-gupta.firebasestorage.app",
-      messagingSenderId: "273203464543",
-      appId: "1:273203464543:web:f8c4a35451d4fb702b4eea"
+      apiKey: "YOUR_FIREBASE_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
     };
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
     const CLASSES = ["Class 9", "Class 10", "Class 11", "Class 12", "JEE"];
-    const PLANS = [
-      { id: "demo", name: "Demo / Free", badge: "FREE", desc: "Try free sample first" },
-      { id: "starter", name: "Starter Plan", badge: "STARTER", desc: "Essential practice pack" },
-      { id: "pro", name: "Pro Plan", badge: "POPULAR", desc: "Complete chapter-wise access" },
-      { id: "complete", name: "Complete Pack", badge: "BEST VALUE", desc: "All chapters & full access", best: true }
+    const PLAN_DEFS = [
+      { id: "demo", name: "Demo", tag: "Free Preview", best: false },
+      { id: "starter", name: "Starter", tag: "Core Practice", best: false },
+      { id: "pro", name: "Pro", tag: "Most Popular", best: true },
+      { id: "complete", name: "Complete", tag: "Full Access", best: false }
     ];
 
-    const DEFAULT_PRICES = { demo: 0, starter: 1, pro: 100, complete: 300 };
-    const DEFAULT_VALIDITY = { demo: 0, starter: 30, pro: 90, complete: 0 };
+    const DEFAULT_PRICING = {
+      test_series: {
+        "Class 9": { starter: { price: 199, days: 30 }, pro: { price: 349, days: 60 }, complete: { price: 499, days: 0 } },
+        "Class 10": { starter: { price: 199, days: 30 }, pro: { price: 349, days: 60 }, complete: { price: 499, days: 0 } },
+        "Class 11": { starter: { price: 249, days: 30 }, pro: { price: 399, days: 60 }, complete: { price: 599, days: 0 } },
+        "Class 12": { starter: { price: 249, days: 30 }, pro: { price: 399, days: 60 }, complete: { price: 599, days: 0 } },
+        "JEE": { starter: { price: 299, days: 30 }, pro: { price: 499, days: 60 }, complete: { price: 799, days: 0 } }
+      },
+      q_bank: {
+        "Class 9": { starter: { price: 149, days: 30 }, pro: { price: 249, days: 60 }, complete: { price: 399, days: 0 } },
+        "Class 10": { starter: { price: 149, days: 30 }, pro: { price: 249, days: 60 }, complete: { price: 399, days: 0 } },
+        "Class 11": { starter: { price: 199, days: 30 }, pro: { price: 299, days: 60 }, complete: { price: 449, days: 0 } },
+        "Class 12": { starter: { price: 199, days: 30 }, pro: { price: 299, days: 60 }, complete: { price: 449, days: 0 } },
+        "JEE": { starter: { price: 0, days: 0 }, pro: { price: 0, days: 0 }, complete: { price: 0, days: 0 } }
+      }
+    };
 
-    function makeDefaultMap(obj) {
-      const m = {};
-      CLASSES.forEach(c => { m[c] = { ...obj }; });
-      return m;
-    }
-
-    let state = {
-      activeClass: "Class 10",
-      activeCategory: "test_series",
-      activePlanFilter: "demo",
-      adminPriceCat: "test_series",
+    const state = {
+      selectedClass: "Class 9",
+      selectedCategory: "test_series",
+      selectedPlanFilter: "all",
+      adminUnlocked: false,
+      priceEditorCat: "test_series",
       settings: {
         siteTitle: "Maths by Raghav Gupta",
-        bannerText: "🔥 Live CBT Platform • Detailed Step-by-Step Solutions",
-        logoUrl: "https://placehold.co/80x80/1e3a8a/ffffff?text=MRG",
-        upiId: "",
-        qrUrl: "https://placehold.co/220x220/eef2ff/1e3a8a?text=GPay+QR",
         instaHandle: "@mathsbyraghavgupta",
+        logoUrl: "https://dummyimage.com/120x120/1e3a8a/ffffff&text=MRG",
+        upiId: "raghavgupta@okicici",
+        qrUrl: "",
+        bannerText: "Structured Test Series & Question Banks for Classes 9, 10, 11, 12 & JEE with instant solutions.",
         adminPass: "gunu2310",
         referralEnabled: true,
-        maintenanceMode: false,
-        pricesByCat: {
-          test_series: makeDefaultMap(DEFAULT_PRICES),
-          q_bank: makeDefaultMap(DEFAULT_PRICES)
-        },
-        validityByCat: {
-          test_series: makeDefaultMap(DEFAULT_VALIDITY),
-          q_bank: makeDefaultMap(DEFAULT_VALIDITY)
-        }
+        maintenance: false,
+        pricing: DEFAULT_PRICING
       },
       mocks: [],
       codes: [],
+      referrals: [],
       results: [],
-      unlocked: JSON.parse(localStorage.getItem("mrg_unlocked") || "{}"),
       pendingUnlock: null,
-      appliedRefCode: "",
-      pendingMockId: null,
+      appliedRef: null,
       activeTest: null,
-      qIndex: 0,
-      answers: {},
-      timerInt: null,
-      timeLeft: 0
+      testAnswers: [],
+      currentQIndex: 0,
+      timerInterval: null,
+      secondsLeft: 0
     };
 
     const $ = (id) => document.getElementById(id);
-    window.toast = (msg) => {
+
+    function toast(msg) {
       const el = $("toast");
       el.textContent = msg;
       el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 2600);
-    };
-    window.closeModal = (id) => $(id).classList.remove("open");
-    const openModal = (id) => $(id).classList.add("open");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove("show"), 2800);
+    }
 
-    onSnapshot(doc(db, "config", "settings"), (snap) => {
+    function typeset(el) {
+      if (window.MathJax?.typesetPromise) {
+        window.MathJax.typesetPromise(el ? [el] : undefined).catch(() => {});
+      }
+    }
+
+    function getStudentKey(name = "") {
+      let devId = localStorage.getItem("mrg_dev_id");
+      if (!devId) {
+        devId = "DEV-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+        localStorage.setItem("mrg_dev_id", devId);
+      }
+      return `${name.trim().toLowerCase()}|${devId}`;
+    }
+
+    function getQs(m) {
+      if (!m) return [];
+      if (Array.isArray(m.questions)) return m.questions.filter(Boolean);
+      if (typeof m.questions === "string") {
+        try {
+          const parsed = JSON.parse(m.questions);
+          if (Array.isArray(parsed)) return parsed.filter(Boolean);
+          if (Array.isArray(parsed?.questions)) return parsed.questions.filter(Boolean);
+        } catch { return []; }
+      }
+      if (Array.isArray(m.items)) return m.items.filter(Boolean);
+      return [];
+    }
+
+    function parseQuestionsInput(raw) {
+      const trimmed = (raw || "").trim();
+      if (!trimmed) throw new Error("Paste JSON questions first.");
+      let parsed;
+      try {
+        parsed = JSON.parse(trimmed);
+      } catch {
+        const sanitized = trimmed.replace(/\\(?![nrtbfu"\\/])/g, "\\\\");
+        parsed = JSON.parse(sanitized);
+      }
+      const arr = Array.isArray(parsed)
+        ? parsed
+        : (Array.isArray(parsed?.questions) ? parsed.questions : null);
+      if (!arr || !arr.length) throw new Error("JSON must be a non-empty array or { questions: [...] }.");
+
+      const cleaned = arr.map((item, idx) => {
+        const qText = String(item?.q ?? item?.question ?? item?.prompt ?? "").trim();
+        const rawOpts = Array.isArray(item?.opts) ? item.opts : (Array.isArray(item?.options) ? item.options : []);
+        const opts = rawOpts.map(o => String(o ?? "").trim());
+        const ansNum = Number(item?.ans ?? item?.answer ?? 0);
+        const sol = String(item?.sol ?? item?.solution ?? item?.explanation ?? "").trim();
+        return {
+          q: qText || `Question ${idx + 1}`,
+          opts,
+          ans: Number.isFinite(ansNum) ? ansNum : 0,
+          sol
+        };
+      }).filter(item => item.q.length > 0);
+
+      if (!cleaned.length) throw new Error("No valid questions found after parsing.");
+      return cleaned;
+    }
+
+    function getUnlockStorageKey(cls, cat, plan) {
+      return `mrg_unlock_${cls}_${cat}_${plan}`;
+    }
+
+    function hasActiveUnlock(cls, cat, plan) {
+      if (plan === "demo") return true;
+      const raw = localStorage.getItem(getUnlockStorageKey(cls, cat, plan));
+      if (!raw) return false;
+      try {
+        const data = JSON.parse(raw);
+        if (!data.expiresAt) return true;
+        return Date.now() < Number(data.expiresAt);
+      } catch { return false; }
+    }
+
+    function getDaysLeftText(cls, cat, plan) {
+      if (plan === "demo") return "Free";
+      const raw = localStorage.getItem(getUnlockStorageKey(cls, cat, plan));
+      if (!raw) return "Locked";
+      try {
+        const data = JSON.parse(raw);
+        if (!data.expiresAt) return "Lifetime";
+        const diff = Math.ceil((Number(data.expiresAt) - Date.now()) / 86400000);
+        return diff > 0 ? `${diff} days left` : "Expired";
+      } catch { return "Locked"; }
+    }
+
+    function getPlanConfig(cls, cat, planId) {
+      const pricing = state.settings.pricing || DEFAULT_PRICING;
+      const catMap = pricing[cat] || DEFAULT_PRICING[cat] || {};
+      const clsMap = catMap[cls] || {};
+      return clsMap[planId] || { price: 0, days: 0 };
+    }
+    // Live Firestore Sync
+    onSnapshot(doc(db, "settings", "main"), (snap) => {
       if (snap.exists()) {
-        const data = snap.data();
+        const d = snap.data();
         state.settings = {
           ...state.settings,
-          ...data,
-          pricesByCat: data.pricesByCat || {
-            test_series: data.prices || makeDefaultMap(DEFAULT_PRICES),
-            q_bank: makeDefaultMap(DEFAULT_PRICES)
-          },
-          validityByCat: data.validityByCat || {
-            test_series: data.validityDays || makeDefaultMap(DEFAULT_VALIDITY),
-            q_bank: makeDefaultMap(DEFAULT_VALIDITY)
-          }
+          ...d,
+          pricing: d.pricing || DEFAULT_PRICING
         };
       }
       applyBranding();
-      renderPlans();
-      renderMocks();
+      renderAll();
     });
 
-    onSnapshot(collection(db, "mocks"), (snap) => {
+    onSnapshot(query(collection(db, "mocks"), orderBy("title")), (snap) => {
       state.mocks = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       renderMocks();
       renderAdminMocks();
+    }, () => {
+      onSnapshot(collection(db, "mocks"), (snap) => {
+        state.mocks = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderMocks();
+        renderAdminMocks();
+      });
     });
 
     onSnapshot(collection(db, "codes"), (snap) => {
@@ -734,616 +811,757 @@
       renderAdminCodes();
     });
 
+    onSnapshot(collection(db, "referrals"), (snap) => {
+      state.referrals = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderAdminReferrals();
+      renderReferModalStatus();
+    });
+
     onSnapshot(collection(db, "results"), (snap) => {
       state.results = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       renderAdminResults();
     });
+
     function applyBranding() {
       const s = state.settings;
-      $("navLogo").src = s.logoUrl || "https://placehold.co/80x80/1e3a8a/ffffff?text=MRG";
-      $("navTitle").textContent = s.siteTitle || "Maths by Raghav Gupta";
-      $("heroBannerText").textContent = s.bannerText || "🔥 Live CBT Platform • Detailed Step-by-Step Solutions";
-      $("footerBrand").textContent = s.siteTitle || "Maths by Raghav Gupta";
-      $("footerYear").textContent = new Date().getFullYear();
-      $("modalQrImg").src = s.qrUrl || "https://placehold.co/220x220/eef2ff/1e3a8a?text=GPay+QR";
+      document.title = `${s.siteTitle} — CBT & Question Bank`;
+      $("navTitle").textContent = s.siteTitle;
+      $("heroTitle").textContent = s.siteTitle;
+      $("footerBrand").textContent = s.siteTitle;
+      $("heroBanner").textContent = s.bannerText;
+      $("navLogo").src = s.logoUrl || "https://dummyimage.com/120x120/1e3a8a/ffffff&text=MRG";
       const handle = (s.instaHandle || "@mathsbyraghavgupta").replace(/^@/, "");
-      $("modalInstaHandle").textContent = "@" + handle;
-      $("navInstaBtn").href = "https://instagram.com/" + handle;
-      $("maintOverlay").classList.toggle("show", !!s.maintenanceMode);
+      $("instaLink").href = `https://instagram.com/${handle}`;
+      $("unlockInstaText").textContent = `@${handle}`;
+      $("referralSection").classList.toggle("hidden", s.referralEnabled === false);
+      $("maintOverlay").classList.toggle("show", Boolean(s.maintenance) && !state.adminUnlocked);
+    }
+
+    function renderAll() {
+      renderClassTabs();
+      renderCategorySwitch();
+      renderPlans();
+      renderPlanFilterBar();
+      renderMocks();
     }
 
     function renderClassTabs() {
-      $("classTabs").innerHTML = CLASSES.map(c => `
-        <button class="class-tab ${state.activeClass === c ? 'active' : ''}" onclick="selectClass('${c}')">${c}</button>
+      $("classTabs").innerHTML = CLASSES.map(cls => `
+        <button class="class-tab ${state.selectedClass === cls ? "active" : ""}" onclick="selectClass('${cls}')">${cls}</button>
       `).join("");
-      $("genCodeClass").innerHTML = CLASSES.map(c => `<option value="${c}">${c}</option>`).join("");
-      $("mockClass").innerHTML = CLASSES.map(c => `<option value="${c}">${c}</option>`).join("");
-
-      if (state.activeClass === "JEE") {
-        $("catSwitchWrap").classList.add("hidden");
-        state.activeCategory = "test_series";
-      } else {
-        $("catSwitchWrap").classList.remove("hidden");
-      }
-      $("catBtn-test_series").classList.toggle("active", state.activeCategory === "test_series");
-      $("catBtn-q_bank").classList.toggle("active", state.activeCategory === "q_bank");
     }
 
-    window.selectClass = (c) => {
-      state.activeClass = c;
-      if (c === "JEE") state.activeCategory = "test_series";
-      renderClassTabs();
-      renderPlans();
-      renderMocks();
-    };
-
-    window.selectCategory = (cat) => {
-      if (state.activeClass === "JEE") return;
-      state.activeCategory = cat;
-      renderClassTabs();
-      renderPlans();
-      renderMocks();
-    };
-
-    window.selectPlanFilter = (planId, shouldScroll = false) => {
-      state.activePlanFilter = planId;
-      ["demo", "starter", "pro", "complete"].forEach(p => {
-        $("pf-" + p).classList.toggle("active", p === planId);
-      });
-      renderPlans();
-      renderMocks();
-      if (shouldScroll) {
-        $("mocksHeading").scrollIntoView({ behavior: "smooth" });
-      }
-    };
-
-    window.openRefModal = () => {
-      $("refStatusNote").textContent = state.settings.referralEnabled !== false
-        ? "✅ Referral program is currently ACTIVE."
-        : "⚠️ Referral program is currently paused by Admin.";
-      openModal("refModal");
-    };
-
-    function getCatLabel(cat) {
-      return cat === "q_bank" ? "Question Bank" : "Test Series / Mocks";
-    }
-
-    function getPlanPrice(cls, cat, planId) {
-      if (planId === "demo") return 0;
-      const map = state.settings.pricesByCat?.[cat]?.[cls];
-      if (!map || map[planId] === undefined) return DEFAULT_PRICES[planId] ?? 0;
-      return Number(map[planId]) || 0;
-    }
-
-    function getPlanValidityDays(cls, cat, planId) {
-      if (planId === "demo") return 0;
-      const map = state.settings.validityByCat?.[cat]?.[cls];
-      if (!map || map[planId] === undefined) return DEFAULT_VALIDITY[planId] ?? 0;
-      return Math.max(0, Number(map[planId]) || 0);
-    }
-
-    function getUnlockKey(cls, cat, planId) {
-      return `${cls}_${cat}_${planId}`;
-    }
-
-    function getUnlockStatus(cls, cat, planId) {
-      if (planId === "demo") return { unlocked: true, label: "Free Forever" };
-      const key = getUnlockKey(cls, cat, planId);
-      const record = state.unlocked[key];
-      if (!record) return { unlocked: false, label: "" };
-      if (!record.expiresAt) return { unlocked: true, label: "Lifetime Access" };
-      const msLeft = record.expiresAt - Date.now();
-      if (msLeft <= 0) {
-        delete state.unlocked[key];
-        localStorage.setItem("mrg_unlocked", JSON.stringify(state.unlocked));
-        return { unlocked: false, expired: true, label: "Expired" };
-      }
-      const daysLeft = Math.ceil(msLeft / (1000 * 60 * 60 * 24));
-      return { unlocked: true, daysLeft, label: `${daysLeft} day${daysLeft === 1 ? '' : 's'} left` };
+    function renderCategorySwitch() {
+      const isJee = state.selectedClass === "JEE";
+      $("categoryWrap").classList.toggle("hidden", isJee);
+      if (isJee) state.selectedCategory = "test_series";
+      $("catBtn-test_series").classList.toggle("active", state.selectedCategory === "test_series");
+      $("catBtn-q_bank").classList.toggle("active", state.selectedCategory === "q_bank");
     }
 
     function renderPlans() {
-      const cls = state.activeClass;
-      const cat = state.activeCategory;
-      $("plansHeading").textContent = `${cls} — ${getCatLabel(cat)} Plans`;
+      const cls = state.selectedClass;
+      const cat = state.selectedCategory;
+      $("plansHeading").textContent = `${cls} — ${cat === "q_bank" ? "Question Bank" : "Test Series"} Plans`;
 
-      $("plansGrid").innerHTML = PLANS.map(p => {
-        const price = getPlanPrice(cls, cat, p.id);
-        const days = getPlanValidityDays(cls, cat, p.id);
-        const validityBadge = p.id === "demo"
-          ? "Free Access"
-          : (days > 0 ? `Validity: ${days} Days` : "Validity: Lifetime");
-        const status = getUnlockStatus(cls, cat, p.id);
-        const isSelected = state.activePlanFilter === p.id;
-
+      $("plansGrid").innerHTML = PLAN_DEFS.map(p => {
+        const cfg = p.id === "demo" ? { price: 0, days: 0 } : getPlanConfig(cls, cat, p.id);
+        const unlocked = hasActiveUnlock(cls, cat, p.id);
+        const validityText = p.id === "demo" ? "Free Preview" : (cfg.days > 0 ? `Validity: ${cfg.days} Days` : "Full Access");
+        const selectedCls = state.selectedPlanFilter === p.id ? "selected-plan" : "";
         return `
-          <div class="card plan-card ${p.best ? 'best' : ''} ${isSelected ? 'selected-plan' : ''}" onclick="selectPlanFilter('${p.id}', false)">
-            ${p.best ? '<div class="best-ribbon">★ BEST VALUE</div>' : ''}
-            <span class="badge ${p.id === 'demo' ? 'badge-free' : 'badge-paid'}">${p.badge}</span>
-            <h3 style="margin-top:8px;color:var(--primary-dark);">${p.name}</h3>
-            <div class="plan-price">${price == 0 ? 'Free' : '₹' + price}</div>
-            <div><span class="badge badge-validity">⏳ ${validityBadge}</span></div>
-            <div class="plan-meta">${p.desc}</div>
-            ${status.unlocked
-              ? `<button class="btn btn-success btn-sm" style="width:100%;" onclick="event.stopPropagation();selectPlanFilter('${p.id}', true)">✓ Active (${status.label})</button>`
-              : `<button class="btn ${p.best ? 'btn-gold' : 'btn-primary'} btn-sm" style="width:100%;" onclick="event.stopPropagation();selectPlanFilter('${p.id}', false);openUnlockModal('${cls}','${cat}','${p.id}','${p.name}',${price})">${status.expired ? 'Renew Plan' : 'Unlock Now'}</button>`
+          <div class="card plan-card ${p.best ? "best" : ""} ${selectedCls}" onclick="selectPlanFilter('${p.id}')">
+            ${p.best ? `<div class="best-ribbon">Most Popular</div>` : ""}
+            <div>
+              <span class="badge ${p.id === "demo" ? "badge-free" : "badge-paid"}">${p.name}</span>
+              <div class="plan-price">${p.id === "demo" ? "FREE" : `₹${cfg.price}`}</div>
+              <span class="badge badge-validity">${validityText}</span>
+              <div class="plan-meta" style="margin-top:8px;">${p.tag} • ${unlocked ? "✅ Unlocked" : "Locked"}</div>
+            </div>
+            ${p.id === "demo"
+              ? `<button class="btn btn-outline btn-sm" type="button" onclick="event.stopPropagation();selectPlanFilter('demo')">View Demos</button>`
+              : (unlocked
+                ? `<button class="btn btn-success btn-sm" type="button">Active (${getDaysLeftText(cls, cat, p.id)})</button>`
+                : `<button class="btn btn-gold btn-sm" type="button" onclick="event.stopPropagation();openUnlockModal('${cls}','${cat}','${p.id}')">Unlock Now</button>`)
             }
           </div>
         `;
       }).join("");
+    }
+
+    function renderPlanFilterBar() {
+      const filters = [
+        { id: "all", label: "All" },
+        { id: "demo", label: "Demo (Free)" },
+        { id: "starter", label: "Starter" },
+        { id: "pro", label: "Pro" },
+        { id: "complete", label: "Complete" }
+      ];
+      $("planFilterBar").innerHTML = filters.map(f => `
+        <button class="pf-btn ${state.selectedPlanFilter === f.id ? "active" : ""}" onclick="selectPlanFilter('${f.id}')">${f.label}</button>
+      `).join("");
     }
 
     function renderMocks() {
-      const cls = state.activeClass;
-      const cat = state.activeCategory;
-      const planFilter = state.activePlanFilter;
-      const planLabel = planFilter.toUpperCase();
+      const cls = state.selectedClass;
+      const cat = state.selectedCategory;
+      const pf = state.selectedPlanFilter;
+      $("contentHeading").textContent = `${cls} — ${cat === "q_bank" ? "Question Bank" : "Available Tests"}`;
 
-      $("mocksHeading").textContent = `${cls} — ${getCatLabel(cat)} (${planLabel} Pack Only)`;
-      const list = state.mocks.filter(
-        m => m.class === cls &&
-             (m.category || "test_series") === cat &&
-             m.plan === planFilter
-      );
+      const list = state.mocks.filter(m => {
+        const mCat = m.category || "test_series";
+        const matchCls = (m.class || "Class 9") === cls;
+        const matchCat = cls === "JEE" ? true : mCat === cat;
+        const matchPlan = pf === "all" ? true : (m.plan || "demo") === pf;
+        return matchCls && matchCat && matchPlan;
+      });
 
       if (!list.length) {
-        $("mocksContainer").innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">No <strong>${planLabel}</strong> ${getCatLabel(cat)} published for ${cls} yet.</div>`;
+        $("mocksList").innerHTML = `<div class="card" style="color:var(--muted);">No items published in this filter yet.</div>`;
         return;
       }
 
-      $("mocksContainer").innerHTML = list.map(m => {
-        const status = getUnlockStatus(cls, cat, m.plan);
-        const price = getPlanPrice(cls, cat, m.plan);
-        const isQBank = cat === "q_bank";
-        const metaText = isQBank
-          ? `${m.plan.toUpperCase()} Plan • ${(m.questions || []).length} Questions • With Solutions`
-          : `${m.plan.toUpperCase()} Plan • ${m.duration || 15} mins • ${(m.questions || []).length} Questions`;
+      $("mocksList").innerHTML = list.map(m => {
+        const qs = getQs(m);
+        const plan = m.plan || "demo";
+        const catVal = m.category || "test_series";
+        const unlocked = hasActiveUnlock(cls, catVal, plan);
+        const isQBank = catVal === "q_bank";
         return `
           <div class="mock-item">
             <div class="mock-info">
-              <h4>${m.title}</h4>
-              <p>${metaText}${status.unlocked && m.plan !== 'demo' ? ` • <strong style="color:var(--success);">${status.label}</strong>` : ''}</p>
+              <h4>${m.title || "Untitled"}</h4>
+              <p>${plan.toUpperCase()} • ${qs.length} Questions • ${isQBank ? "Solutions Included" : `${m.duration || 15} mins`}</p>
             </div>
-            ${status.unlocked
-              ? `<button class="btn btn-primary btn-sm" onclick="openRulesModal('${m.id}')">${isQBank ? 'Open →' : 'Start →'}</button>`
-              : `<button class="btn btn-outline btn-sm" onclick="openUnlockModal('${cls}','${cat}','${m.plan}','${m.plan.toUpperCase()} Plan',${price})">🔒 Locked</button>`
-            }
+            <div>
+              ${unlocked
+                ? `<button class="btn btn-primary btn-sm" onclick="openRulesModal('${m.id}')">${isQBank ? "Open" : "Start Test"}</button>`
+                : `<button class="btn btn-gold btn-sm" onclick="openUnlockModal('${cls}','${catVal}','${plan}')">Unlock Plan</button>`
+              }
+            </div>
           </div>
         `;
       }).join("");
+    }
+
+    window.selectClass = (cls) => {
+      state.selectedClass = cls;
+      state.selectedPlanFilter = "all";
+      renderAll();
+    };
+    window.switchCategory = (cat) => {
+      state.selectedCategory = cat;
+      state.selectedPlanFilter = "all";
+      renderAll();
+    };
+    window.selectPlanFilter = (pf) => {
+      state.selectedPlanFilter = pf;
+      renderPlans();
+      renderPlanFilterBar();
+      renderMocks();
+    };
+    // Modals & Strict Referral Verification
+    window.closeModal = (id) => {
+      $(id).classList.remove("open");
+      if (id === "testModal") stopTimer();
+    };
+
+    window.openReferModal = () => {
+      renderReferModalStatus();
+      $("referModal").classList.add("open");
+    };
+
+    function renderReferModalStatus() {
+      const myCode = localStorage.getItem("mrg_my_ref_code");
+      const box = $("myRefStatusBox");
+      if (!box) return;
+      box.innerHTML = myCode
+        ? `Your saved code: <strong>${myCode}</strong>`
+        : "Your saved referral status will appear here after unlocking a batch.";
     }
 
     function updateModalQR(cls, cat, planName, price) {
-      const catShort = cat === "q_bank" ? "Q-Bank" : "Test Series";
-      const upiId = (state.settings.upiId || "").trim();
-      const noteText = `${cls} ${catShort} - ${planName}` + (state.appliedRefCode ? ` (Ref:${state.appliedRefCode})` : "");
-      if (upiId) {
-        const note = encodeURIComponent(noteText);
-        const upiLink = `upi://pay?pa=${upiId}&pn=MathsByRaghavGupta&am=${price}&cu=INR&tn=${note}`;
-        $("modalQrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiLink)}`;
-        $("upiBatchNote").textContent = `✓ Auto-filled: ₹${price} • Note: ${noteText}`;
-      } else {
-        $("modalQrImg").src = state.settings.qrUrl || "https://placehold.co/220x220/eef2ff/1e3a8a?text=GPay+QR";
-        $("upiBatchNote").textContent = "";
-      }
+      const s = state.settings;
+      const refTag = state.appliedRef ? ` (Ref: ${state.appliedRef.code})` : "";
+      const note = encodeURIComponent(`${s.siteTitle} ${cls} ${planName}${refTag}`);
+      const upiUrl = `upi://pay?pa=${encodeURIComponent(s.upiId || "")}&pn=${encodeURIComponent(s.siteTitle)}&am=${price}&cu=INR&tn=${note}`;
+      $("unlockQrImg").src = s.qrUrl
+        ? s.qrUrl
+        : `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUrl)}`;
+      $("unlockUpiText").textContent = `UPI: ${s.upiId || "-"}`;
     }
 
-    window.openUnlockModal = (cls, cat, planId, planName, price) => {
-      state.pendingUnlock = { cls, cat, planId, planName, basePrice: price };
-      state.appliedRefCode = "";
-      const days = getPlanValidityDays(cls, cat, planId);
-      const catShort = cat === "q_bank" ? "Q-Bank" : "Test Series";
-      $("unlockModalTitle").textContent = `Unlock ${cls} (${catShort}) — ${planName}`;
-      $("unlockPriceText").textContent = `₹${price}`;
-      $("unlockValidityText").textContent = days > 0 ? `⏳ Plan Validity: ${days} Days` : `⏳ Plan Validity: Lifetime / Full Time`;
-      $("unlockCodeInput").value = "";
+    window.openUnlockModal = (cls, cat, planId) => {
+      const planDef = PLAN_DEFS.find(p => p.id === planId) || { name: planId };
+      const cfg = getPlanConfig(cls, cat, planId);
+      state.appliedRef = null;
+      state.pendingUnlock = {
+        cls,
+        cat,
+        planId,
+        planName: planDef.name,
+        basePrice: Number(cfg.price) || 0,
+        days: Number(cfg.days) || 0
+      };
+      $("unlockTitle").textContent = `Unlock ${cls} — ${planDef.name}`;
+      $("unlockPriceText").textContent = `₹${state.pendingUnlock.basePrice}`;
+      $("unlockValidityText").textContent = state.pendingUnlock.days > 0
+        ? `Validity: ${state.pendingUnlock.days} Days`
+        : "Validity: Full Access";
       $("refCodeInput").value = "";
       $("refAppliedMsg").textContent = "";
-      $("referralApplyWrap").classList.toggle("hidden", state.settings.referralEnabled === false);
-      updateModalQR(cls, cat, planName, price);
-      openModal("unlockModal");
+      $("unlockCodeInput").value = "";
+      updateModalQR(cls, cat, planDef.name, state.pendingUnlock.basePrice);
+      $("unlockModal").classList.add("open");
     };
 
     window.applyReferralInModal = () => {
-      if (state.settings.referralEnabled === false) return toast("Referral codes are currently disabled.");
+      if (state.settings.referralEnabled === false) {
+        return toast("Referral system is currently disabled.");
+      }
       const code = $("refCodeInput").value.trim().toUpperCase();
-      if (!code) return toast("Enter a referral code first.");
-      if (!state.pendingUnlock) return;
+      if (!code) {
+        state.appliedRef = null;
+        $("refAppliedMsg").textContent = "";
+        if (state.pendingUnlock) {
+          $("unlockPriceText").textContent = `₹${state.pendingUnlock.basePrice}`;
+          updateModalQR(state.pendingUnlock.cls, state.pendingUnlock.cat, state.pendingUnlock.planName, state.pendingUnlock.basePrice);
+        }
+        return toast("Enter a referral code first.");
+      }
+
+      // Strict check: must exist in Firestore 'referrals' collection
+      const match = (state.referrals || []).find(r => String(r.code || "").toUpperCase() === code);
+      if (!match) {
+        state.appliedRef = null;
+        $("refAppliedMsg").textContent = "";
+        if (state.pendingUnlock) {
+          $("unlockPriceText").textContent = `₹${state.pendingUnlock.basePrice}`;
+          updateModalQR(state.pendingUnlock.cls, state.pendingUnlock.cat, state.pendingUnlock.planName, state.pendingUnlock.basePrice);
+        }
+        return toast("❌ Invalid referral code! No discount applied.");
+      }
+
+      const buyerName = $("studentNameInput").value.trim();
+      const buyerKey = getStudentKey(buyerName || "guest");
+      if (Array.isArray(match.usedBy) && match.usedBy.includes(buyerKey)) {
+        return toast("⚠️ This referral code has already been used by you.");
+      }
+
+      const pct = Math.min(50, Math.max(1, Number(match.discount) || 10));
       const { cls, cat, planName, basePrice } = state.pendingUnlock;
-      const discount = Math.round(basePrice * 0.10);
-      const finalPrice = Math.max(1, basePrice - discount);
-      state.appliedRefCode = code;
-      $("unlockPriceText").textContent = `₹${finalPrice} (10% OFF)`;
-      $("refAppliedMsg").textContent = `✓ Applied ${code} — Saved ₹${discount}`;
+      const discountAmt = Math.round(basePrice * (pct / 100));
+      const finalPrice = Math.max(1, basePrice - discountAmt);
+
+      state.appliedRef = { id: match.id, code: match.code, pct, basePrice };
+      $("unlockPriceText").textContent = `₹${finalPrice} (${pct}% OFF)`;
+      $("refAppliedMsg").textContent = `✓ Verified ${match.code} — Saved ₹${discountAmt}`;
       updateModalQR(cls, cat, planName, finalPrice);
+      toast(`Verified ${match.code}!`);
     };
 
     window.verifyAndUnlock = async () => {
+      const p = state.pendingUnlock;
+      if (!p) return;
       const name = $("studentNameInput").value.trim();
-      const code = $("unlockCodeInput").value.trim().toUpperCase();
-      if (!name) return toast("Please enter your name");
-      if (!code) return toast("Please enter unlock code");
-      if (!state.pendingUnlock) return;
+      const enteredCode = $("unlockCodeInput").value.trim().toUpperCase();
+      if (!name) return toast("Enter student name.");
+      if (!enteredCode) return toast("Enter unlock code.");
 
-      const { cls, cat, planId } = state.pendingUnlock;
-      const match = state.codes.find(c => c.code === code);
-      if (!match) return toast("❌ Invalid unlock code!");
-      if (match.used) return toast("⚠️ Code already used!");
-      const matchCat = match.category || "test_series";
-      if (match.class !== cls || matchCat !== cat || match.plan !== planId) {
-        return toast(`⚠️ Code is for ${match.class} / ${matchCat === "q_bank" ? "Q-Bank" : "Test Series"} (${match.plan.toUpperCase()})`);
+      const codeDoc = state.codes.find(c => String(c.code || "").toUpperCase() === enteredCode);
+      if (!codeDoc) return toast("❌ Invalid unlock code.");
+      if (codeDoc.used) return toast("❌ This unlock code has already been used.");
+      if (codeDoc.class && codeDoc.class !== p.cls) return toast(`Code is for ${codeDoc.class}.`);
+      if (codeDoc.plan && codeDoc.plan !== p.planId) return toast(`Code is for ${codeDoc.plan} plan.`);
+
+      const expiresAt = p.days > 0 ? Date.now() + p.days * 86400000 : null;
+      localStorage.setItem(getUnlockStorageKey(p.cls, p.cat, p.planId), JSON.stringify({
+        studentName: name,
+        code: enteredCode,
+        unlockedAt: Date.now(),
+        expiresAt
+      }));
+
+      await updateDoc(doc(db, "codes", codeDoc.id), {
+        used: true,
+        usedBy: name,
+        usedAt: new Date().toISOString(),
+        referredBy: state.appliedRef?.code || ""
+      });
+
+      if (state.appliedRef?.id) {
+        const refDoc = state.referrals.find(r => r.id === state.appliedRef.id);
+        const buyerKey = getStudentKey(name);
+        const usedBy = Array.isArray(refDoc?.usedBy) ? [...refDoc.usedBy] : [];
+        if (refDoc && !usedBy.includes(buyerKey)) {
+          usedBy.push(buyerKey);
+          await updateDoc(doc(db, "referrals", refDoc.id), {
+            uses: (refDoc.uses || 0) + 1,
+            usedBy
+          });
+        }
       }
 
-      const days = getPlanValidityDays(cls, cat, planId);
-      const expiresAt = days > 0 ? Date.now() + days * 24 * 60 * 60 * 1000 : null;
-
-      try {
-        await updateDoc(doc(db, "codes", match.id), {
-          used: true,
-          usedBy: name,
-          referredBy: state.appliedRefCode || null,
-          usedAt: new Date().toISOString()
-        });
-        state.unlocked[getUnlockKey(cls, cat, planId)] = {
-          unlockedAt: Date.now(),
-          expiresAt,
-          days
-        };
-        localStorage.setItem("mrg_unlocked", JSON.stringify(state.unlocked));
-        localStorage.setItem("mrg_student", name);
-        closeModal("unlockModal");
-        renderPlans();
-        renderMocks();
-        toast(days > 0 ? `🎉 Unlocked for ${days} Days!` : "🎉 Unlocked for Lifetime!");
-      } catch (e) {
-        toast("Error verifying code: " + e.message);
-      }
+      state.appliedRef = null;
+      closeModal("unlockModal");
+      renderPlans();
+      renderMocks();
+      toast(`🎉 Unlocked ${p.cls} ${p.planName}!`);
     };
 
-    function typesetMath(el) {
-      if (window.MathJax && window.MathJax.typesetPromise) {
-        MathJax.typesetPromise(el ? [el] : undefined).catch(() => {});
-      }
-    }
-
+    // Rules, Q-Bank Viewer & CBT Test Runner
     window.openRulesModal = (id) => {
       const m = state.mocks.find(x => x.id === id);
-      if (!m || !m.questions?.length) return toast("No questions found.");
+      if (!m) return toast("Item not found.");
+      const qs = getQs(m);
       const isQBank = (m.category || "test_series") === "q_bank";
-      if (isQBank) { openQBankViewer(m); return; }
-
-      state.pendingMockId = id;
-      $("rulesTitle").textContent = `${m.title} — Instructions`;
-      $("rulesMeta").textContent = `${m.class} • Test Series • ${m.duration || 15} mins • ${m.questions.length} Questions`;
-      const rules = [
-        `Total Duration: <strong>${m.duration || 15} minutes</strong>. The timer starts as soon as you click Start Now.`,
-        `Marking Scheme: <strong>+4</strong> for each correct answer, <strong>-1</strong> for each wrong answer, <strong>0</strong> for skipped.`,
-        `You can switch between questions anytime using the Question Palette or Next / Previous buttons.`,
-        `The test will <strong>auto-submit</strong> automatically when the timer reaches 00:00.`,
-        `After submission, you will get <strong>Your Answer vs Correct Answer</strong> and <strong>detailed step-by-step solutions</strong>.`
-      ];
-      $("rulesList").innerHTML = rules.map(r => `<li>${r}</li>`).join("");
-      $("rulesAgreeChk").checked = false;
-      $("startTestAfterRulesBtn").disabled = true;
-      openModal("rulesModal");
+      if (isQBank) {
+        openQBankViewer({ ...m, questions: qs });
+        return;
+      }
+      if (!qs.length) return toast("No questions found in this mock.");
+      state.activeTest = { ...m, questions: qs };
+      $("rulesTitle").textContent = m.title || "Test Instructions";
+      $("rulesMeta").textContent = `${m.class || ""} • ${qs.length} Questions • ${m.duration || 15} Minutes`;
+      $("rulesAgreeCheck").checked = false;
+      $("rulesModal").classList.add("open");
     };
 
-    window.openQBankViewer = (m) => {
-      const qs = m.questions || [];
-      $("resModalHeading").textContent = "Question Bank";
-      $("resScore").textContent = m.title;
-      $("resBreakdown").textContent = `${m.class} • Question Bank • ${qs.length} Questions`;
-      $("resSolutions").innerHTML = qs.map((q, i) => `
-        <div style="padding:14px;margin-bottom:10px;border-radius:12px;border:1px solid var(--border);background:#fff;font-size:0.9rem;">
-          <div style="font-weight:700;color:var(--primary-dark);margin-bottom:8px;">Q${i + 1}. ${q.q}</div>
-          <button class="btn btn-outline btn-sm" id="qbBtn_${i}" onclick="toggleQBSol(${i})">See Solution ↓</button>
-          <div id="qbSol_${i}" class="hidden" style="margin-top:8px;padding:10px 12px;background:#f8fafc;border-left:3px solid var(--primary-light);border-radius:8px;color:#334155;">
-            <strong>Solution:</strong> ${q.sol || q.ansText || "Solution coming soon."}
-          </div>
-        </div>
-      `).join("");
-      openModal("resultModal");
-      typesetMath($("resSolutions"));
-    };
+    window.confirmStartTest = () => {
+      if (!$("rulesAgreeCheck").checked) return toast("Please check the agreement box first.");
+      const m = state.activeTest;
+      if (!m || !m.questions?.length) return toast("No questions found.");
+      closeModal("rulesModal");
 
-    window.toggleQBSol = (i) => {
-      const solEl = $("qbSol_" + i);
-      const btn = $("qbBtn_" + i);
-      const isHidden = solEl.classList.contains("hidden");
-      solEl.classList.toggle("hidden", !isHidden);
-      btn.textContent = isHidden ? "Hide Solution ↑" : "See Solution ↓";
-      if (isHidden) typesetMath(solEl);
-    };
+      state.testAnswers = new Array(m.questions.length).fill(null);
+      state.currentQIndex = 0;
+      state.secondsLeft = Math.max(1, Number(m.duration) || 15) * 60;
 
-    window.toggleRulesBtn = () => { $("startTestAfterRulesBtn").disabled = !$("rulesAgreeChk").checked; };
-    window.launchActiveMock = () => { if (!state.pendingMockId) return; closeModal("rulesModal"); startMock(state.pendingMockId); };
-
-    window.startMock = (id) => {
-      const m = state.mocks.find(x => x.id === id);
-      if (!m || !m.questions?.length) return toast("No questions in this mock.");
-      state.activeTest = m; state.qIndex = 0; state.answers = {};
-      state.timeLeft = (m.duration || 15) * 60;
-      $("testTitle").textContent = m.title;
-      $("testMeta").textContent = `${m.class} • Test Series • +4 / -1 Marking`;
+      $("testTitle").textContent = m.title || "CBT Test";
+      $("testModal").classList.add("open");
       renderQuestion();
-      openModal("testModal");
-      clearInterval(state.timerInt);
-      state.timerInt = setInterval(() => {
-        state.timeLeft--;
-        const mm = String(Math.floor(state.timeLeft / 60)).padStart(2, "0");
-        const ss = String(state.timeLeft % 60).padStart(2, "0");
-        $("timerBadge").textContent = `${mm}:${ss}`;
-        if (state.timeLeft <= 0) submitTest();
-      }, 1000);
+      startTimer();
     };
+
+    function startTimer() {
+      stopTimer();
+      updateTimerUI();
+      state.timerInterval = setInterval(() => {
+        state.secondsLeft -= 1;
+        updateTimerUI();
+        if (state.secondsLeft <= 0) {
+          stopTimer();
+          submitTest(true);
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function updateTimerUI() {
+      const s = Math.max(0, state.secondsLeft);
+      const mm = String(Math.floor(s / 60)).padStart(2, "0");
+      const ss = String(s % 60).padStart(2, "0");
+      $("testTimer").textContent = `${mm}:${ss}`;
+    }
 
     function renderQuestion() {
-      const qs = state.activeTest.questions;
-      const q = qs[state.qIndex];
-      $("qCounter").textContent = `Question ${state.qIndex + 1} of ${qs.length}`;
-      $("qText").textContent = q.q;
-      $("qOptions").innerHTML = (q.opts || []).map((opt, idx) => `
-        <button class="option-btn ${state.answers[state.qIndex] === idx ? 'selected' : ''}" onclick="pickOpt(${idx})">
-          <strong>${String.fromCharCode(65 + idx)}.</strong> ${opt}
-        </button>
-      `).join("");
-      $("qPalette").innerHTML = qs.map((_, i) => `
-        <button class="pal-btn ${state.answers[i] !== undefined ? 'answered' : ''} ${i === state.qIndex ? 'current' : ''}" onclick="jumpQ(${i})">${i + 1}</button>
-      `).join("");
-      typesetMath($("testModal"));
-    }
-    window.pickOpt = (idx) => { state.answers[state.qIndex] = idx; renderQuestion(); };
-    window.clearQ = () => { delete state.answers[state.qIndex]; renderQuestion(); };
-    window.prevQ = () => { if (state.qIndex > 0) { state.qIndex--; renderQuestion(); } };
-    window.nextQ = () => { if (state.qIndex < state.activeTest.questions.length - 1) { state.qIndex++; renderQuestion(); } };
-    window.jumpQ = (i) => { state.qIndex = i; renderQuestion(); };
+      const m = state.activeTest;
+      if (!m) return;
+      const qs = m.questions || [];
+      const idx = state.currentQIndex;
+      const q = qs[idx];
+      $("testProgress").textContent = `Question ${idx + 1} of ${qs.length}`;
 
-    window.submitTest = async () => {
-      clearInterval(state.timerInt);
-      const qs = state.activeTest.questions;
-      let correct = 0, wrong = 0, unattempted = 0;
-      qs.forEach((q, i) => {
-        if (state.answers[i] === undefined) unattempted++;
-        else if (state.answers[i] === q.ans) correct++;
-        else wrong++;
-      });
-      const score = correct * 4 - wrong;
-      const maxScore = qs.length * 4;
-      $("resModalHeading").textContent = "Detailed Result & Solutions";
-      $("resScore").textContent = `${score} / ${maxScore}`;
-      $("resBreakdown").textContent = `✅ ${correct} Correct • ❌ ${wrong} Wrong • ⚪ ${unattempted} Skipped`;
-      $("resSolutions").innerHTML = qs.map((q, i) => {
-        const userIdx = state.answers[i];
-        const isSkipped = userIdx === undefined;
-        const isCorrect = userIdx === q.ans;
-        const statusColor = isSkipped ? "#64748b" : (isCorrect ? "#065f46" : "#991b1b");
-        const statusBg = isSkipped ? "#f1f5f9" : (isCorrect ? "#d1fae5" : "#fee2e2");
-        const statusText = isSkipped ? "⚪ Skipped (0)" : (isCorrect ? "✅ Correct (+4)" : "❌ Wrong (-1)");
+      const optsHtml = (q.opts || []).map((opt, i) => {
+        const sel = state.testAnswers[idx] === i ? "selected" : "";
+        return `<button class="option-btn ${sel}" type="button" onclick="selectOption(${i})">${String.fromCharCode(65 + i)}. ${opt}</button>`;
+      }).join("");
+
+      $("testQuestionArea").innerHTML = `
+        <div style="font-size:1.02rem;font-weight:700;margin-bottom:12px;">Q${idx + 1}. ${q.q}</div>
+        ${optsHtml || `<div style="color:var(--muted);font-size:0.88rem;">Subjective / Solution question — review solution after submit.</div>`}
+      `;
+
+      $("prevQBtn").disabled = idx === 0;
+      $("nextQBtn").textContent = idx === qs.length - 1 ? "Review & Submit" : "Next →";
+
+      $("qPalette").innerHTML = qs.map((_, i) => {
+        const cls = [
+          "pal-btn",
+          state.testAnswers[i] !== null ? "answered" : "",
+          i === idx ? "current" : ""
+        ].filter(Boolean).join(" ");
+        return `<button class="${cls}" type="button" onclick="jumpQuestion(${i})">${i + 1}</button>`;
+      }).join("");
+
+      typeset($("testQuestionArea"));
+    }
+
+    window.selectOption = (optIdx) => {
+      state.testAnswers[state.currentQIndex] = optIdx;
+      renderQuestion();
+    };
+    window.moveQuestion = (delta) => {
+      const qs = state.activeTest?.questions || [];
+      const next = state.currentQIndex + delta;
+      if (next >= 0 && next < qs.length) {
+        state.currentQIndex = next;
+        renderQuestion();
+      } else if (next >= qs.length) {
+        submitTest();
+      }
+    };
+    window.jumpQuestion = (idx) => {
+      state.currentQIndex = idx;
+      renderQuestion();
+    };
+
+    window.submitTest = async (auto = false) => {
+      const m = state.activeTest;
+      if (!m) return;
+      stopTimer();
+      closeModal("testModal");
+
+      const qs = m.questions || [];
+      let score = 0;
+      let correct = 0;
+      let wrong = 0;
+
+      const solHtml = qs.map((q, i) => {
+        const picked = state.testAnswers[i];
+        const hasOpts = Array.isArray(q.opts) && q.opts.length > 0;
+        let status = "Skipped";
+        if (hasOpts && picked !== null) {
+          if (picked === q.ans) {
+            score += 4;
+            correct += 1;
+            status = "Correct (+4)";
+          } else {
+            score -= 1;
+            wrong += 1;
+            status = "Wrong (-1)";
+          }
+        }
         return `
-          <div style="padding:12px;margin-bottom:10px;border-radius:12px;border:1px solid var(--border);background:#fff;font-size:0.86rem;">
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;gap:8px;">
-              <strong>Q${i + 1}: ${q.q}</strong>
-              <span style="background:${statusBg};color:${statusColor};padding:2px 9px;border-radius:999px;font-size:0.72rem;font-weight:700;white-space:nowrap;">${statusText}</span>
+          <div class="card" style="margin-bottom:10px;padding:14px;">
+            <div style="font-weight:800;margin-bottom:4px;">Q${i + 1}. ${q.q}</div>
+            <div style="font-size:0.84rem;color:var(--muted);margin-bottom:6px;">
+              Status: <strong>${status}</strong>${hasOpts ? ` • Correct: ${String.fromCharCode(65 + (q.ans || 0))}` : ""}
             </div>
-            ${!isSkipped ? `<div style="color:${isCorrect ? 'var(--success)' : 'var(--danger)'};font-weight:600;margin-bottom:2px;">Your Answer: ${q.opts[userIdx]}</div>` : ''}
-            <div style="color:var(--success);font-weight:700;">Correct Answer: ${q.opts[q.ans]}</div>
-            ${q.sol ? `<div style="margin-top:6px;padding:8px 10px;background:#f8fafc;border-left:3px solid var(--primary-light);border-radius:6px;color:#334155;"><strong>Detailed Solution:</strong> ${q.sol}</div>` : ''}
+            ${q.sol ? `<div style="font-size:0.88rem;background:#f8fafc;padding:10px;border-radius:10px;"><strong>Solution:</strong> ${q.sol}</div>` : ""}
           </div>
         `;
       }).join("");
-      closeModal("testModal");
-      openModal("resultModal");
-      typesetMath($("resSolutions"));
 
+      $("resSummary").textContent = `${auto ? "Time Up! " : ""}Score: ${score} | Correct: ${correct} | Wrong: ${wrong} | Total Qs: ${qs.length}`;
+      $("resSolutions").innerHTML = solHtml;
+      $("resultModal").classList.add("open");
+      typeset($("resultModal"));
+
+      const studentName = localStorage.getItem("mrg_last_student") || "Student";
       try {
         await addDoc(collection(db, "results"), {
-          student: localStorage.getItem("mrg_student") || "Guest Student",
-          mockTitle: state.activeTest.title,
-          score: `${score} / ${maxScore}`,
-          date: new Date().toLocaleDateString()
+          student: studentName,
+          mockTitle: m.title || "Test",
+          score,
+          totalQs: qs.length,
+          createdAt: new Date().toLocaleString()
         });
-      } catch {}
-    };
-
-    window.openAdminLogin = () => { $("adminPassInput").value = ""; openModal("adminLoginModal"); };
-    window.checkAdminPass = () => {
-      const currentPass = state.settings.adminPass || "gunu2310";
-      if ($("adminPassInput").value === currentPass) {
-        closeModal("adminLoginModal");
-        loadAdminInputs();
-        openModal("adminModal");
-      } else {
-        toast("❌ Wrong Admin Password");
+      } catch (err) {
+        console.warn("Result save skipped:", err.message);
       }
     };
-    window.switchAdminTab = (tab, btn) => {
-      document.querySelectorAll(".admin-pane").forEach(el => el.classList.add("hidden"));
-      document.querySelectorAll(".admin-tab").forEach(el => el.classList.remove("active"));
-      $("tab-" + tab).classList.remove("hidden");
-      btn.classList.add("active");
+
+    function openQBankViewer(m) {
+      const qs = getQs(m);
+      $("qbTitle").textContent = m.title || "Question Bank";
+      if (!qs.length) {
+        $("qbBody").innerHTML = `<div class="card" style="color:var(--muted);">No questions found in this Question Bank yet. Please re-publish valid JSON from Admin Panel.</div>`;
+      } else {
+        $("qbBody").innerHTML = qs.map((q, i) => `
+          <div class="card" style="margin-bottom:12px;padding:14px;">
+            <div style="font-weight:800;margin-bottom:6px;">Q${i + 1}. ${q.q}</div>
+            ${Array.isArray(q.opts) && q.opts.length
+              ? `<div style="font-size:0.85rem;color:#334155;margin-bottom:8px;">${q.opts.map((o, idx) => `${String.fromCharCode(65 + idx)}. ${o}`).join(" &nbsp;|&nbsp; ")}</div>`
+              : ""}
+            <div style="font-size:0.88rem;background:#f8fafc;padding:10px;border-radius:10px;">
+              <strong>Solution:</strong> ${q.sol || "Solution not provided."}
+            </div>
+          </div>
+        `).join("");
+      }
+      $("qbankModal").classList.add("open");
+      typeset($("qbBody"));
+    }
+    // Admin Login & Tabs
+    window.openAdminLogin = () => {
+      if (state.adminUnlocked) {
+        openAdminPanel();
+        return;
+      }
+      $("adminPassInput").value = "";
+      $("adminLoginModal").classList.add("open");
     };
+
+    window.checkAdminPass = () => {
+      const entered = $("adminPassInput").value;
+      const expected = state.settings.adminPass || "gunu2310";
+      if (entered !== expected) return toast("❌ Wrong admin password.");
+      state.adminUnlocked = true;
+      closeModal("adminLoginModal");
+      applyBranding();
+      openAdminPanel();
+    };
+
+    function openAdminPanel() {
+      renderAdminCodes();
+      renderAdminReferrals();
+      loadBrandingInputs();
+      renderPricingEditor();
+      renderAdminMocks();
+      renderAdminResults();
+      $("adminModal").classList.add("open");
+    }
+
+    window.switchAdminTab = (tabName, btnEl) => {
+      document.querySelectorAll(".admin-tab").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      document.querySelectorAll(".admin-pane").forEach(p => p.classList.add("hidden"));
+      $(`tab-${tabName}`).classList.remove("hidden");
+    };
+
+    // Admin: Unlock Codes
+    window.generateAdminCode = async () => {
+      const cls = $("genCodeClass").value;
+      const cat = $("genCodeCategory").value;
+      const plan = $("genCodePlan").value;
+      const code = "MRG-" + Math.random().toString(36).slice(2, 7).toUpperCase();
+      await addDoc(collection(db, "codes"), {
+        code,
+        class: cls,
+        category: cat,
+        plan,
+        used: false,
+        usedBy: "",
+        referredBy: "",
+        createdAt: new Date().toISOString()
+      });
+      $("latestCodeBox").textContent = `Generated Code: ${code} (${cls} • ${cat} • ${plan})`;
+      toast(`Code ${code} created!`);
+    };
+
+    function renderAdminCodes() {
+      const tbody = $("codesTableBody");
+      if (!tbody) return;
+      tbody.innerHTML = state.codes.map(c => `
+        <tr>
+          <td><strong>${c.code}</strong></td>
+          <td>${c.class || ""} / ${c.plan || ""}</td>
+          <td><span class="badge ${c.used ? "badge-used" : "badge-unused"}">${c.used ? "Used" : "Unused"}</span></td>
+          <td>${c.usedBy || "-"}${c.referredBy ? ` (Ref: ${c.referredBy})` : ""}</td>
+          <td><button class="btn btn-danger btn-sm" onclick="deleteDocItem('codes','${c.id}')">Delete</button></td>
+        </tr>
+      `).join("");
+    }
+
+    // Admin: Referrals (Verified Firebase Codes)
+    window.createManualReferralCode = async () => {
+      const ownerName = $("refOwnerName").value.trim() || "Admin Promo";
+      let code = $("refCustomCode").value.trim().toUpperCase();
+      if (!code) code = "REF-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+      const discount = Math.min(50, Math.max(1, Number($("refDiscountPct").value) || 10));
+
+      const exists = state.referrals.some(r => String(r.code || "").toUpperCase() === code);
+      if (exists) return toast("Referral code already exists.");
+
+      await addDoc(collection(db, "referrals"), {
+        code,
+        ownerName,
+        type: "manual",
+        discount,
+        uses: 0,
+        usedBy: [],
+        createdAt: new Date().toISOString()
+      });
+      $("refCustomCode").value = "";
+      toast(`Referral ${code} added!`);
+    };
+
+    function renderAdminReferrals() {
+      const tbody = $("refTableBody");
+      if (!tbody) return;
+      tbody.innerHTML = state.referrals.map(r => `
+        <tr>
+          <td><strong>${r.code}</strong></td>
+          <td>${r.ownerName || "-"}</td>
+          <td>${r.type || "manual"}</td>
+          <td>${r.discount || 10}%</td>
+          <td>${r.uses || 0}</td>
+          <td><button class="btn btn-danger btn-sm" onclick="deleteDocItem('referrals','${r.id}')">Delete</button></td>
+        </tr>
+      `).join("");
+    }
+
+    // Admin: Branding & Security
+    function loadBrandingInputs() {
+      const s = state.settings;
+      $("setSiteTitle").value = s.siteTitle || "";
+      $("setInsta").value = s.instaHandle || "";
+      $("setLogoUrl").value = s.logoUrl || "";
+      $("setUpiId").value = s.upiId || "";
+      $("setQrUrl").value = s.qrUrl || "";
+      $("setAdminPass").value = "";
+      $("setBannerText").value = s.bannerText || "";
+      $("setRefEnabled").checked = s.referralEnabled !== false;
+      $("setMaintenance").checked = Boolean(s.maintenance);
+    }
+
+    window.saveBranding = async () => {
+      const nextPass = $("setAdminPass").value.trim();
+      const payload = {
+        siteTitle: $("setSiteTitle").value.trim() || "Maths by Raghav Gupta",
+        instaHandle: $("setInsta").value.trim() || "@mathsbyraghavgupta",
+        logoUrl: $("setLogoUrl").value.trim(),
+        upiId: $("setUpiId").value.trim(),
+        qrUrl: $("setQrUrl").value.trim(),
+        bannerText: $("setBannerText").value.trim(),
+        referralEnabled: $("setRefEnabled").checked,
+        maintenance: $("setMaintenance").checked,
+        pricing: state.settings.pricing || DEFAULT_PRICING
+      };
+      if (nextPass) payload.adminPass = nextPass;
+
+      await setDoc(doc(db, "settings", "main"), payload, { merge: true });
+      toast("Branding & security synced live!");
+    };
+
+    // Admin: Pricing & Validity (Days / 0 = Full Access)
     window.switchPriceSection = (cat) => {
-      state.adminPriceCat = cat;
+      state.priceEditorCat = cat;
       $("priceTab-test_series").classList.toggle("active", cat === "test_series");
       $("priceTab-q_bank").classList.toggle("active", cat === "q_bank");
       renderPricingEditor();
     };
 
     function renderPricingEditor() {
-      const cat = state.adminPriceCat;
-      const listClasses = cat === "q_bank" ? CLASSES.filter(c => c !== "JEE") : CLASSES;
-      $("pricingEditor").innerHTML = listClasses.map(c => {
-        const p = state.settings.pricesByCat?.[cat]?.[c] || DEFAULT_PRICES;
-        const v = state.settings.validityByCat?.[cat]?.[c] || DEFAULT_VALIDITY;
+      const cat = state.priceEditorCat;
+      const pricing = state.settings.pricing || DEFAULT_PRICING;
+      const catMap = pricing[cat] || {};
+
+      $("pricingEditor").innerHTML = CLASSES.map(cls => {
+        const clsMap = catMap[cls] || {};
         return `
-          <div style="margin-bottom:12px;padding:12px;background:#f8fafc;border-radius:12px;border:1px solid var(--border);">
-            <strong style="color:var(--primary-dark);font-size:0.95rem;">${c} (${cat === "q_bank" ? "Q-Bank" : "Test Series"})</strong>
-            <div class="grid-3" style="margin-top:8px;">
-              <div>
-                <label style="font-size:0.75rem;font-weight:700;">Starter ₹</label>
-                <input class="input" type="number" id="pr_${c}_starter" value="${p.starter}" />
-                <label style="font-size:0.72rem;color:var(--muted);">Days (0 = Lifetime)</label>
-                <input class="input" type="number" id="vd_${c}_starter" value="${v.starter ?? 30}" />
-              </div>
-              <div>
-                <label style="font-size:0.75rem;font-weight:700;">Pro ₹</label>
-                <input class="input" type="number" id="pr_${c}_pro" value="${p.pro}" />
-                <label style="font-size:0.72rem;color:var(--muted);">Days (0 = Lifetime)</label>
-                <input class="input" type="number" id="vd_${c}_pro" value="${v.pro ?? 90}" />
-              </div>
-              <div>
-                <label style="font-size:0.75rem;font-weight:700;">Complete ₹</label>
-                <input class="input" type="number" id="pr_${c}_complete" value="${p.complete}" />
-                <label style="font-size:0.72rem;color:var(--muted);">Days (0 = Lifetime)</label>
-                <input class="input" type="number" id="vd_${c}_complete" value="${v.complete ?? 0}" />
-              </div>
+          <div class="card" style="margin-bottom:10px;padding:12px;">
+            <strong style="display:block;margin-bottom:8px;">${cls}</strong>
+            <div class="grid-3">
+              ${["starter", "pro", "complete"].map(plan => {
+                const cfg = clsMap[plan] || { price: 0, days: 0 };
+                return `
+                  <div style="border:1px solid var(--border);border-radius:10px;padding:8px;">
+                    <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;margin-bottom:4px;">${plan}</div>
+                    <input class="input" style="margin-bottom:6px;" type="number" placeholder="Price ₹"
+                      data-p-cat="${cat}" data-p-cls="${cls}" data-p-plan="${plan}" data-p-field="price" value="${cfg.price ?? 0}" />
+                    <input class="input" type="number" placeholder="Days (0=Full)"
+                      data-p-cat="${cat}" data-p-cls="${cls}" data-p-plan="${plan}" data-p-field="days" value="${cfg.days ?? 0}" />
+                  </div>
+                `;
+              }).join("")}
             </div>
           </div>
         `;
       }).join("");
     }
 
-    function loadAdminInputs() {
-      const s = state.settings;
-      $("setSiteTitle").value = s.siteTitle || "";
-      $("setBannerText").value = s.bannerText || "";
-      $("setLogoUrl").value = s.logoUrl || "";
-      $("setUpiId").value = s.upiId || "";
-      $("setQrUrl").value = s.qrUrl || "";
-      $("setInsta").value = s.instaHandle || "";
-      $("setAdminPass").value = "";
-      $("setRefEnabled").checked = s.referralEnabled !== false;
-      $("setMaintenance").checked = !!s.maintenanceMode;
-      renderPricingEditor();
-    }
+    window.savePricing = async () => {
+      const nextPricing = JSON.parse(JSON.stringify(state.settings.pricing || DEFAULT_PRICING));
+      document.querySelectorAll("[data-p-cat]").forEach(inp => {
+        const cat = inp.dataset.pCat;
+        const cls = inp.dataset.pCls;
+        const plan = inp.dataset.pPlan;
+        const field = inp.dataset.pField;
+        nextPricing[cat] = nextPricing[cat] || {};
+        nextPricing[cat][cls] = nextPricing[cat][cls] || {};
+        nextPricing[cat][cls][plan] = nextPricing[cat][cls][plan] || { price: 0, days: 0 };
+        nextPricing[cat][cls][plan][field] = Math.max(0, Number(inp.value) || 0);
+      });
 
-    window.generateAdminCode = async () => {
-      const cls = $("genCodeClass").value;
-      const cat = cls === "JEE" ? "test_series" : $("genCodeCategory").value;
-      const plan = $("genCodePlan").value;
-      const rand = Math.random().toString(36).substring(2, 6).toUpperCase();
-      const code = `RG-${rand}`;
+      await setDoc(doc(db, "settings", "main"), { pricing: nextPricing }, { merge: true });
+      toast("Prices & validity saved!");
+    };
+
+    // Admin: Publish Mock / Question Bank (Fixed JSON Parser)
+    window.addMock = async () => {
+      let questions;
       try {
-        await addDoc(collection(db, "codes"), {
-          code, class: cls, category: cat, plan, used: false, usedBy: "-", createdAt: new Date().toISOString()
+        questions = parseQuestionsInput($("mockQuestionsJson").value);
+      } catch (err) {
+        return toast("JSON Error: " + err.message);
+      }
+
+      const cls = $("mockClass").value;
+      const cat = cls === "JEE" ? "test_series" : $("mockCategory").value;
+      const plan = $("mockPlan").value;
+      const title = $("mockTitle").value.trim() || "Untitled";
+      const duration = Math.max(1, Number($("mockDuration").value) || 15);
+
+      try {
+        await addDoc(collection(db, "mocks"), {
+          class: cls,
+          category: cat,
+          plan,
+          title,
+          duration,
+          questions,
+          createdAt: new Date().toISOString()
         });
-        $("latestCodeBox").innerHTML = `New Code Generated: <span style="background:#dbeafe;padding:4px 10px;border-radius:8px;">${code}</span> <button class="btn btn-outline btn-sm" onclick="navigator.clipboard.writeText('${code}');toast('Copied!')">Copy</button>`;
-        toast("Code generated & saved live!");
-      } catch (e) {
-        toast("Error: " + e.message);
+        $("mockTitle").value = "";
+        $("mockQuestionsJson").value = "";
+        toast(`Published ${title} (${questions.length} Qs)!`);
+      } catch (err) {
+        toast("Publish Failed: " + err.message);
       }
     };
 
-    function renderAdminCodes() {
-      $("codesTableBody").innerHTML = state.codes.map(c => {
-        const catShort = (c.category || "test_series") === "q_bank" ? "Q-Bank" : "Test Series";
-        return `
-          <tr>
-            <td><strong>${c.code}</strong></td>
-            <td>${c.class} / ${catShort} / ${c.plan}</td>
-            <td><span class="badge ${c.used ? 'badge-used' : 'badge-unused'}">${c.used ? 'USED' : 'UNUSED'}</span></td>
-            <td>${c.usedBy || '-'}</td>
-            <td><button class="btn btn-danger btn-sm" onclick="delDoc('codes','${c.id}')">Del</button></td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    window.saveBranding = async () => {
-      const payload = {
-        siteTitle: $("setSiteTitle").value.trim(),
-        bannerText: $("setBannerText").value.trim(),
-        logoUrl: $("setLogoUrl").value.trim(),
-        upiId: $("setUpiId").value.trim(),
-        qrUrl: $("setQrUrl").value.trim(),
-        instaHandle: $("setInsta").value.trim(),
-        referralEnabled: $("setRefEnabled").checked,
-        maintenanceMode: $("setMaintenance").checked
-      };
-      const newPass = $("setAdminPass").value.trim();
-      if (newPass) payload.adminPass = newPass;
-
-      await setDoc(doc(db, "config", "settings"), payload, { merge: true });
-      $("setAdminPass").value = "";
-      toast("Branding, Settings & Security synced live!");
-    };
-
-    window.savePricing = async () => {
-      const cat = state.adminPriceCat;
-      const listClasses = cat === "q_bank" ? CLASSES.filter(c => c !== "JEE") : CLASSES;
-      const pricesByCat = { ...state.settings.pricesByCat };
-      const validityByCat = { ...state.settings.validityByCat };
-      pricesByCat[cat] = { ...(pricesByCat[cat] || {}) };
-      validityByCat[cat] = { ...(validityByCat[cat] || {}) };
-
-      listClasses.forEach(c => {
-        pricesByCat[cat][c] = {
-          demo: 0,
-          starter: Number($(`pr_${c}_starter`).value) || 1,
-          pro: Number($(`pr_${c}_pro`).value) || 100,
-          complete: Number($(`pr_${c}_complete`).value) || 300
-        };
-        validityByCat[cat][c] = {
-          demo: 0,
-          starter: Math.max(0, Number($(`vd_${c}_starter`).value) || 0),
-          pro: Math.max(0, Number($(`vd_${c}_pro`).value) || 0),
-          complete: Math.max(0, Number($(`vd_${c}_complete`).value) || 0)
-        };
-      });
-      await setDoc(doc(db, "config", "settings"), { pricesByCat, validityByCat }, { merge: true });
-      toast(`${cat === "q_bank" ? "Q-Bank" : "Test Series"} prices & validity synced live!`);
-    };
-
-    window.addMock = async () => {
-      let questions = [];
-      try { questions = JSON.parse($("mockQuestionsJson").value); }
-      catch { return toast("Invalid Questions JSON format!"); }
-      const cls = $("mockClass").value;
-      const cat = cls === "JEE" ? "test_series" : $("mockCategory").value;
-      await addDoc(collection(db, "mocks"), {
-        class: cls, category: cat, plan: $("mockPlan").value,
-        title: $("mockTitle").value.trim() || "Untitled Test",
-        duration: Number($("mockDuration").value) || 15, questions
-      });
-      toast("Published live!");
-    };
-
     function renderAdminMocks() {
-      $("mocksTableBody").innerHTML = state.mocks.map(m => {
-        const catShort = (m.category || "test_series") === "q_bank" ? "Q-Bank" : "Test Series";
-        return `
-          <tr>
-            <td>${m.title}</td>
-            <td>${m.class} / ${catShort}</td>
-            <td>${m.plan}</td>
-            <td>${(m.questions || []).length}</td>
-            <td><button class="btn btn-danger btn-sm" onclick="delDoc('mocks','${m.id}')">Del</button></td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    function renderAdminResults() {
-      $("resultsTableBody").innerHTML = state.results.map(r => `
+      const tbody = $("mocksTableBody");
+      if (!tbody) return;
+      tbody.innerHTML = state.mocks.map(m => `
         <tr>
-          <td>${r.student}</td>
-          <td>${r.mockTitle}</td>
-          <td><strong>${r.score}</strong></td>
-          <td>${r.date}</td>
-          <td><button class="btn btn-danger btn-sm" onclick="delDoc('results','${r.id}')">Del</button></td>
+          <td><strong>${m.title || "Untitled"}</strong></td>
+          <td>${m.class || ""} / ${m.category || "test_series"}</td>
+          <td>${m.plan || "demo"}</td>
+          <td>${getQs(m).length}</td>
+          <td><button class="btn btn-danger btn-sm" onclick="deleteDocItem('mocks','${m.id}')">Delete</button></td>
         </tr>
       `).join("");
     }
 
-    window.delDoc = async (col, id) => {
-      await deleteDoc(doc(db, col, id));
+    function renderAdminResults() {
+      const tbody = $("resultsTableBody");
+      if (!tbody) return;
+      tbody.innerHTML = state.results.map(r => `
+        <tr>
+          <td>${r.student || "Student"}</td>
+          <td>${r.mockTitle || "-"}</td>
+          <td>${r.score ?? 0} / ${(r.totalQs || 0) * 4}</td>
+          <td>${r.createdAt || "-"}</td>
+          <td><button class="btn btn-danger btn-sm" onclick="deleteDocItem('results','${r.id}')">Delete</button></td>
+        </tr>
+      `).join("");
+    }
+
+    window.deleteDocItem = async (colName, id) => {
+      await deleteDoc(doc(db, colName, id));
       toast("Deleted!");
     };
 
-    renderClassTabs();
-    applyBranding();
-    renderPlans();
-    renderMocks();
+    $("yr").textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
