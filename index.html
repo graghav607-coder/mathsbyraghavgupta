@@ -13,7 +13,9 @@
         inlineMath: [['$', '$'], ['\\(', '\\)']],
         displayMath: [['$$', '$$'], ['\\[', '\\]']]
       },
-      svg: { fontCache: 'global' }
+      svg: {
+        fontCache: 'global'
+      }
     };
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
@@ -30,11 +32,28 @@
       --muted: #64748b;
       --border: #e2e8f0;
       --success: #10b981;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
       --danger: #ef4444;
+      --danger-bg: #fee2e2;
+      --danger-text: #991b1b;
+      --warning-bg: #fef3c7;
+      --warning-text: #92400e;
       --radius: 16px;
       --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background: var(--bg);
@@ -42,218 +61,785 @@
       line-height: 1.5;
       min-height: 100vh;
     }
+
+    /* ==================== NAVBAR ==================== */
     .navbar {
-      position: sticky; top: 0; z-index: 100;
+      position: sticky;
+      top: 0;
+      z-index: 100;
       background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 10px 16px;
     }
+
     .nav-inner {
-      max-width: 1180px; margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       flex-wrap: wrap;
     }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); min-width: 0; }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      min-width: 0;
+    }
+
     .brand img {
-      width: 42px; height: 42px; border-radius: 12px; object-fit: cover;
-      border: 2px solid var(--primary); background: #eff6ff; flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid var(--primary);
+      background: #eff6ff;
+      flex-shrink: 0;
     }
-    .brand-title { font-weight: 800; font-size: 0.92rem; color: var(--primary-dark); white-space: nowrap; }
-    .brand-sub { font-size: 0.72rem; color: var(--muted); font-weight: 600; white-space: nowrap; }
-    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
+    .brand-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--primary-dark);
+      white-space: nowrap;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* ==================== BUTTONS ==================== */
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 9px 14px; border-radius: 11px; border: none; cursor: pointer;
-      font-weight: 700; font-size: 0.85rem; transition: all 0.18s ease; text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 11px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: all 0.18s ease;
+      text-decoration: none;
+      white-space: nowrap;
     }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); transform: translateY(-1px); }
-    .btn-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
-    .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--border); }
-    .btn-outline:hover:not(:disabled) { border-color: var(--primary); background: #eff6ff; }
-    .btn-success { background: var(--success); color: #fff; }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn-sm { padding: 6px 11px; font-size: 0.78rem; border-radius: 9px; }
 
-    .container { max-width: 1180px; margin: 0 auto; padding: 20px 16px 64px; }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #ffffff;
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      border-radius: 9px;
+    }
+
+    /* ==================== LAYOUT & HERO ==================== */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
     .hero {
       background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
-      color: #fff; border-radius: 24px; padding: 28px 22px;
-      box-shadow: var(--shadow); margin-bottom: 22px; position: relative; overflow: hidden;
+      color: #ffffff;
+      border-radius: 24px;
+      padding: 30px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
     }
+
     .hero-badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(255,255,255,0.16); padding: 5px 12px; border-radius: 999px;
-      font-size: 0.78rem; font-weight: 700; margin-bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 12px;
     }
-    .hero h1 { font-size: clamp(1.5rem, 4vw, 2.3rem); font-weight: 900; line-height: 1.15; margin-bottom: 8px; }
-    .hero p { color: #dbeafe; max-width: 680px; font-size: 0.94rem; }
 
-    .section-title { font-size: 1.12rem; font-weight: 800; color: var(--primary-dark); margin: 20px 0 12px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .class-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
-    .class-tab {
-      flex: 0 0 auto; padding: 10px 18px; border-radius: 999px;
-      background: #fff; border: 1.5px solid var(--border); color: var(--text);
-      font-weight: 700; font-size: 0.88rem; cursor: pointer; transition: 0.18s;
+    .hero h1 {
+      font-size: clamp(1.5rem, 4vw, 2.35rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 8px;
     }
-    .class-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 6px 16px rgba(30,58,138,0.25); }
 
-    .cat-switch { display: inline-flex; background: #e2e8f0; padding: 4px; border-radius: 14px; gap: 4px; margin-top: 10px; }
-    .cat-btn {
-      padding: 8px 16px; border-radius: 11px; border: none; background: transparent;
-      font-weight: 800; font-size: 0.85rem; color: var(--muted); cursor: pointer; transition: 0.18s;
+    .hero p {
+      color: #dbeafe;
+      max-width: 680px;
+      font-size: 0.95rem;
     }
-    .cat-btn.active { background: #fff; color: var(--primary-dark); box-shadow: 0 2px 8px rgba(15,23,42,0.08); }
 
-    .plan-filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-    .pf-btn {
-      padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--border);
-      background: #fff; color: var(--primary-dark); font-weight: 800; font-size: 0.8rem; cursor: pointer;
-    }
-    .pf-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
-
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 18px; box-shadow: var(--shadow); position: relative;
-    }
-    .plan-card { display: flex; flex-direction: column; justify-content: space-between; transition: 0.2s; cursor: pointer; }
-    .plan-card:hover { transform: translateY(-3px); border-color: var(--primary-light); }
-    .plan-card.selected-plan { border: 2px solid var(--primary); box-shadow: 0 0 0 3px rgba(59,130,246,0.16); }
-    .plan-card.best { border: 2px solid var(--accent); }
-    .best-ribbon {
-      position: absolute; top: -11px; right: 14px;
-      background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff;
-      font-size: 0.7rem; font-weight: 800; padding: 3px 10px; border-radius: 999px;
-    }
-    .plan-price { font-size: 1.7rem; font-weight: 900; color: var(--primary-dark); margin: 6px 0 4px; }
-    .plan-meta { font-size: 0.82rem; color: var(--muted); margin-bottom: 12px; }
-
-    .badge { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; }
-    .badge-free { background: #dcfce7; color: #166534; }
-    .badge-paid { background: #dbeafe; color: #1e40af; }
-    .badge-validity { background: #fef3c7; color: #92400e; margin-top: 4px; }
-    .badge-used { background: #fee2e2; color: #991b1b; }
-    .badge-unused { background: #d1fae5; color: #065f46; }
-
-    .mock-list { display: grid; gap: 12px; }
-    .mock-item {
-      background: #fff; border: 1px solid var(--border); border-radius: 14px;
-      padding: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    .section-title {
+      font-size: 1.14rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 22px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
       flex-wrap: wrap;
     }
-    .mock-info h4 { font-size: 1rem; font-weight: 800; color: var(--primary-dark); }
-    .mock-info p { font-size: 0.82rem; color: var(--muted); }
 
-    .modal {
-      position: fixed; inset: 0; z-index: 500;
-      background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(4px);
-      display: none; align-items: center; justify-content: center; padding: 14px;
+    /* ==================== TABS & SWITCHES ==================== */
+    .class-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
     }
-    .modal.open { display: flex; }
-    .modal-box {
-      background: #fff; border-radius: 20px; width: 100%; max-width: 560px;
-      max-height: 90vh; overflow-y: auto; padding: 22px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35);
+
+    .class-tab {
+      flex: 0 0 auto;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .class-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 6px 16px rgba(30, 58, 138, 0.25);
+    }
+    .cat-switch {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 14px;
+      gap: 4px;
+      margin-top: 10px;
+    }
+
+    .cat-btn {
+      padding: 8px 16px;
+      border-radius: 11px;
+      border: none;
+      background: transparent;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .cat-btn.active {
+      background: #ffffff;
+      color: var(--primary-dark);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    .plan-filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .pf-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .pf-btn.active {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    /* ==================== GRIDS & CARDS ==================== */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
       position: relative;
     }
-    .modal-lg { max-width: 860px; }
-    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 10px; }
-    .modal-head h3 { font-size: 1.15rem; font-weight: 800; color: var(--primary-dark); }
-    .close-x { background: #f1f5f9; border: none; width: 34px; height: 34px; border-radius: 10px; font-weight: 800; cursor: pointer; }
 
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 5px; color: var(--primary-dark); }
-    .input, .textarea, .select {
-      width: 100%; padding: 10px 12px; border-radius: 11px; border: 1.5px solid var(--border);
-      font-family: inherit; font-size: 0.9rem; background: #fff;
+    .plan-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: 0.2s;
+      cursor: pointer;
     }
-    .input:focus, .textarea:focus, .select:focus { outline: none; border-color: var(--primary); }
-    .textarea { min-height: 110px; resize: vertical; }
 
+    .plan-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary-light);
+    }
+
+    .plan-card.selected-plan {
+      border: 2px solid var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16);
+    }
+
+    .plan-card.best {
+      border: 2px solid var(--accent);
+    }
+
+    .best-ribbon {
+      position: absolute;
+      top: -11px;
+      right: 14px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .plan-price {
+      font-size: 1.72rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin: 6px 0 4px;
+    }
+
+    .plan-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    /* ==================== BADGES ==================== */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .badge-free {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .badge-paid {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .badge-validity {
+      background: var(--warning-bg);
+      color: var(--warning-text);
+      margin-top: 4px;
+    }
+
+    .badge-used {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    .badge-unused {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    /* ==================== MOCK LIST ==================== */
+    .mock-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .mock-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .mock-info h4 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .mock-info p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* ==================== MODALS ==================== */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .modal-lg {
+      max-width: 880px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .modal-head h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .close-x {
+      background: #f1f5f9;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* ==================== FORMS ==================== */
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--primary-dark);
+    }
+
+    .input,
+    .textarea,
+    .select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .input:focus,
+    .textarea:focus,
+    .select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+    /* ==================== QR & PAYMENT ==================== */
     .qr-box {
-      text-align: center; background: #f8fafc; border: 1.5px dashed #cbd5e1;
-      border-radius: 16px; padding: 16px; margin-bottom: 14px;
+      text-align: center;
+      background: #f8fafc;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
     }
-    .qr-box img { width: 200px; height: 200px; object-fit: contain; border-radius: 12px; background: #fff; padding: 6px; }
 
+    .qr-box img {
+      width: 205px;
+      height: 205px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 6px;
+    }
+
+    /* ==================== CBT TEST RUNNER ==================== */
     .test-top {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-      background: #f8fafc; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #f8fafc;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
     }
-    .timer-pill { background: #fee2e2; color: #991b1b; font-weight: 900; padding: 6px 14px; border-radius: 999px; font-size: 0.95rem; }
-    .option-btn {
-      width: 100%; text-align: left; padding: 12px 14px; border-radius: 12px;
-      border: 1.5px solid var(--border); background: #fff; font-weight: 600; cursor: pointer;
-      margin-bottom: 9px; transition: 0.15s;
-    }
-    .option-btn:hover { border-color: var(--primary-light); background: #eff6ff; }
-    .option-btn.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .q-palette { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-    .pal-btn {
-      width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--border);
-      background: #fff; font-weight: 700; font-size: 0.8rem; cursor: pointer;
-    }
-    .pal-btn.answered { background: var(--success); color: #fff; border-color: var(--success); }
-    .pal-btn.current { outline: 2.5px solid var(--primary); outline-offset: 1px; }
 
-    .admin-tabs { display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px; }
-    .admin-tab { padding: 7px 13px; border-radius: 10px; border: none; background: #f1f5f9; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
-    .admin-tab.active { background: var(--primary); color: #fff; }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
-    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { background: #f8fafc; font-weight: 800; color: var(--primary-dark); }
+    .timer-pill {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      font-weight: 900;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 9px;
+      transition: 0.15s;
+    }
+
+    .option-btn:hover {
+      border-color: var(--primary-light);
+      background: #eff6ff;
+    }
+
+    .option-btn.selected {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .q-palette {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .pal-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .pal-btn.answered {
+      background: var(--success);
+      color: #ffffff;
+      border-color: var(--success);
+    }
+
+    .pal-btn.current {
+      outline: 2.5px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    /* ==================== ADMIN PANEL ==================== */
+    .admin-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .admin-tab {
+      padding: 7px 13px;
+      border-radius: 10px;
+      border: none;
+      background: #f1f5f9;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .admin-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    th,
+    td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      background: #f8fafc;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
 
     .toast {
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(100px);
-      background: #0f172a; color: #fff; padding: 11px 18px; border-radius: 12px;
-      font-weight: 700; font-size: 0.88rem; z-index: 999; opacity: 0; transition: 0.25s;
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      z-index: 999;
+      opacity: 0;
+      transition: 0.25s;
     }
-    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-    .hidden { display: none !important; }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .hidden {
+      display: none !important;
+    }
 
     .maint-overlay {
-      position: fixed; inset: 0; z-index: 900; background: #0f172a; color: #fff;
-      display: none; align-items: center; justify-content: center; text-align: center; padding: 24px;
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: #0f172a;
+      color: #ffffff;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
     }
-    .maint-overlay.show { display: flex; }
 
-    .rules-list { padding-left: 18px; margin: 10px 0 14px; }
-    .rules-list li { margin-bottom: 7px; font-size: 0.9rem; color: #334155; }
+    .maint-overlay.show {
+      display: flex;
+    }
+
+    .rules-list {
+      padding-left: 18px;
+      margin: 10px 0 14px;
+    }
+
+    .rules-list li {
+      margin-bottom: 7px;
+      font-size: 0.9rem;
+      color: #334155;
+    }
+
     .check-row {
-      display: flex; align-items: flex-start; gap: 9px; background: #f8fafc;
-      border: 1px solid var(--border); padding: 11px 12px; border-radius: 12px; margin-bottom: 14px;
-      font-size: 0.86rem; font-weight: 600; color: var(--primary-dark);
-    }
-    .check-row input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; }
-    .ref-box {
-      background: #f8fafc; border: 1px solid var(--border); border-radius: 12px;
-      padding: 12px; margin-top: 10px; font-size: 0.84rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 11px 12px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--primary-dark);
     }
 
-    footer { text-align: center; padding: 26px 16px; color: var(--muted); font-size: 0.82rem; }
+    .check-row input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .ref-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 0.84rem;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .stat-card .lbl {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .stat-card .val {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+    }
+
+    footer {
+      text-align: center;
+      padding: 26px 16px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
   </style>
 </head>
 <body>
+  <!-- Maintenance Overlay -->
   <div id="maintOverlay" class="maint-overlay">
     <div>
-      <div style="font-size:3rem;margin-bottom:10px;">🛠️</div>
-      <h2 style="font-size:1.7rem;margin-bottom:8px;">Under Maintenance</h2>
-      <p style="color:#cbd5e1;max-width:420px;margin:0 auto 18px;">
+      <div style="font-size: 3rem; margin-bottom: 10px;">🛠️</div>
+      <h2 style="font-size: 1.7rem; margin-bottom: 8px;">Under Maintenance</h2>
+      <p style="color: #cbd5e1; max-width: 420px; margin: 0 auto 18px;">
         Maths by Raghav Gupta is currently being updated with fresh tests &amp; question banks. Please check back shortly.
       </p>
       <button class="btn btn-gold" onclick="openAdminLogin()">Admin Login</button>
     </div>
   </div>
 
+  <!-- Navbar -->
   <nav class="navbar">
     <div class="nav-inner">
-      <a class="brand" href="#top" onclick="event.preventDefault();window.scrollTo({top:0,behavior:'smooth'});">
+      <a class="brand" href="#top" onclick="event.preventDefault(); window.scrollTo({top: 0, behavior: 'smooth'});">
         <img id="navLogo" src="https://dummyimage.com/120x120/1e3a8a/ffffff&text=MRG" alt="Logo" />
         <div>
           <div class="brand-title" id="navTitle">Maths by Raghav Gupta</div>
@@ -268,6 +854,7 @@
     </div>
   </nav>
 
+  <!-- Main Content -->
   <main class="container" id="top">
     <section class="hero">
       <div class="hero-badge">⚡ Live Firestore Sync • NCERT &amp; JEE Pattern</div>
@@ -298,6 +885,7 @@
   </footer>
 
   <div class="toast" id="toast"></div>
+
   <!-- Unlock / Payment Modal -->
   <div class="modal" id="unlockModal">
     <div class="modal-box">
@@ -307,30 +895,32 @@
       </div>
       <div class="qr-box">
         <img id="unlockQrImg" src="" alt="Payment QR" />
-        <div style="font-weight:800;font-size:1.15rem;margin-top:8px;" id="unlockPriceText">₹0</div>
-        <div style="font-size:0.8rem;color:var(--muted);" id="unlockUpiText">UPI: -</div>
-        <div style="font-size:0.78rem;color:var(--primary);font-weight:700;margin-top:4px;" id="unlockValidityText"></div>
+        <div style="font-weight: 800; font-size: 1.15rem; margin-top: 8px;" id="unlockPriceText">₹0</div>
+        <div style="font-size: 0.8rem; color: var(--muted);" id="unlockUpiText">UPI: -</div>
+        <div style="font-size: 0.78rem; color: var(--primary); font-weight: 700; margin-top: 4px;" id="unlockValidityText"></div>
       </div>
 
       <div id="referralSection" class="field">
         <label>Referral Code (Optional — verified only)</label>
-        <div style="display:flex;gap:8px;">
-          <input id="refCodeInput" class="input" placeholder="Enter valid referral code" style="text-transform:uppercase;" />
+        <div style="display: flex; gap: 8px;">
+          <input id="refCodeInput" class="input" placeholder="Enter valid referral code" style="text-transform: uppercase;" />
           <button class="btn btn-outline btn-sm" type="button" onclick="applyReferralInModal()">Apply</button>
         </div>
-        <div id="refAppliedMsg" style="font-size:0.78rem;color:var(--success);font-weight:700;margin-top:4px;"></div>
+        <div id="refAppliedMsg" style="font-size: 0.78rem; color: var(--success); font-weight: 700; margin-top: 4px;"></div>
       </div>
 
       <div class="field">
         <label>Student Name</label>
         <input id="studentNameInput" class="input" placeholder="Enter your full name" />
       </div>
+
       <div class="field">
         <label>Unlock Code (from Admin after payment screenshot)</label>
-        <input id="unlockCodeInput" class="input" placeholder="e.g. RG-8K2P" style="text-transform:uppercase;" />
+        <input id="unlockCodeInput" class="input" placeholder="e.g. MRG-8K2P" style="text-transform: uppercase;" />
       </div>
-      <button class="btn btn-success" style="width:100%;" onclick="verifyAndUnlock()">Verify &amp; Unlock</button>
-      <div class="ref-box" style="margin-top:12px;">
+
+      <button class="btn btn-success" style="width: 100%;" onclick="verifyAndUnlock()">Verify &amp; Unlock</button>
+      <div class="ref-box" style="margin-top: 12px;">
         Pay via GPay/UPI QR, send screenshot on Instagram (<strong id="unlockInstaText">@mathsbyraghavgupta</strong>), and enter the unlock code given by Admin.
       </div>
     </div>
@@ -343,12 +933,12 @@
         <h3>🎁 Refer &amp; Earn</h3>
         <button class="close-x" onclick="closeModal('referModal')">✕</button>
       </div>
-      <p style="font-size:0.9rem;color:#334155;margin-bottom:10px;">
-        Share verified referral codes with friends. Random/unverified codes are strictly blocked.
+      <p style="font-size: 0.9rem; color: #334155; margin-bottom: 10px;">
+        Only verified referral codes from Firestore apply discount. Fake or random codes are strictly blocked.
       </p>
       <ul class="rules-list">
         <li>Manual referral codes are issued by Admin (one-time per student).</li>
-        <li>Student auto-referral codes &amp; 30% wallet ledger are being wired next without breaking existing unlocks.</li>
+        <li>Student auto-referral codes &amp; 30% wallet credit can be enabled as batches unlock.</li>
       </ul>
       <div class="ref-box" id="myRefStatusBox">
         Your saved referral status will appear here after unlocking a batch.
@@ -363,7 +953,7 @@
         <h3 id="rulesTitle">Test Instructions</h3>
         <button class="close-x" onclick="closeModal('rulesModal')">✕</button>
       </div>
-      <div id="rulesMeta" style="font-size:0.85rem;color:var(--muted);margin-bottom:8px;"></div>
+      <div id="rulesMeta" style="font-size: 0.85rem; color: var(--muted); margin-bottom: 8px;"></div>
       <ul class="rules-list">
         <li>Do not refresh or close the tab during a live CBT timer.</li>
         <li>Use the Question Palette to jump between questions.</li>
@@ -373,7 +963,7 @@
         <input type="checkbox" id="rulesAgreeCheck" />
         <span>I have read all instructions and am ready to begin.</span>
       </label>
-      <button class="btn btn-primary" style="width:100%;" id="startTestBtn" onclick="confirmStartTest()">Start Test</button>
+      <button class="btn btn-primary" style="width: 100%;" id="startTestBtn" onclick="confirmStartTest()">Start Test</button>
     </div>
   </div>
 
@@ -382,16 +972,16 @@
     <div class="modal-box modal-lg">
       <div class="test-top">
         <div>
-          <strong id="testTitle" style="font-size:1.05rem;color:var(--primary-dark);">Test</strong>
-          <div id="testProgress" style="font-size:0.8rem;color:var(--muted);">Question 1</div>
+          <strong id="testTitle" style="font-size: 1.05rem; color: var(--primary-dark);">Test</strong>
+          <div id="testProgress" style="font-size: 0.8rem; color: var(--muted);">Question 1</div>
         </div>
-        <div style="display:flex;align-items:center;gap:10px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
           <div class="timer-pill" id="testTimer">15:00</div>
           <button class="btn btn-danger btn-sm" onclick="submitTest()">Submit</button>
         </div>
       </div>
-      <div id="testQuestionArea" style="margin-bottom:14px;"></div>
-      <div style="display:flex;justify-content:space-between;gap:10px;">
+      <div id="testQuestionArea" style="margin-bottom: 14px;"></div>
+      <div style="display: flex; justify-content: space-between; gap: 10px;">
         <button class="btn btn-outline" id="prevQBtn" onclick="moveQuestion(-1)">← Previous</button>
         <button class="btn btn-primary" id="nextQBtn" onclick="moveQuestion(1)">Next →</button>
       </div>
@@ -417,14 +1007,14 @@
         <h3>Test Result &amp; Solutions</h3>
         <button class="close-x" onclick="closeModal('resultModal')">✕</button>
       </div>
-      <div id="resSummary" style="background:#eff6ff;padding:14px;border-radius:14px;margin-bottom:14px;font-weight:700;"></div>
+      <div id="resSummary" style="background: #eff6ff; padding: 14px; border-radius: 14px; margin-bottom: 14px; font-weight: 700;"></div>
       <div id="resSolutions"></div>
     </div>
   </div>
 
   <!-- Admin Login Modal -->
   <div class="modal" id="adminLoginModal">
-    <div class="modal-box" style="max-width:400px;">
+    <div class="modal-box" style="max-width: 400px;">
       <div class="modal-head">
         <h3>Admin Login</h3>
         <button class="close-x" onclick="closeModal('adminLoginModal')">✕</button>
@@ -433,9 +1023,10 @@
         <label>Admin Password</label>
         <input type="password" id="adminPassInput" class="input" placeholder="Enter password" onkeydown="if(event.key==='Enter')checkAdminPass()" />
       </div>
-      <button class="btn btn-primary" style="width:100%;" onclick="checkAdminPass()">Login</button>
+      <button class="btn btn-primary" style="width: 100%;" onclick="checkAdminPass()">Login</button>
     </div>
   </div>
+
   <!-- Admin Panel Modal -->
   <div class="modal" id="adminModal">
     <div class="modal-box modal-lg">
@@ -443,6 +1034,26 @@
         <h3>Admin Panel</h3>
         <button class="close-x" onclick="closeModal('adminModal')">✕</button>
       </div>
+
+      <div class="stat-row">
+        <div class="stat-card">
+          <div class="lbl">Published Items</div>
+          <div class="val" id="statMocks">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="lbl">Unlock Codes</div>
+          <div class="val" id="statCodes">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="lbl">Referral Codes</div>
+          <div class="val" id="statRefs">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="lbl">Total Results</div>
+          <div class="val" id="statResults">0</div>
+        </div>
+      </div>
+
       <div class="admin-tabs">
         <button class="admin-tab active" onclick="switchAdminTab('codes', this)">🔑 Codes</button>
         <button class="admin-tab" onclick="switchAdminTab('referrals', this)">🎁 Referrals</button>
@@ -454,11 +1065,15 @@
 
       <!-- Tab: Codes -->
       <div id="tab-codes" class="admin-pane">
-        <div class="grid-3" style="margin-bottom:12px;">
+        <div class="grid-3" style="margin-bottom: 12px;">
           <div class="field">
             <label>Class</label>
             <select id="genCodeClass" class="select">
-              <option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>JEE</option>
+              <option>Class 9</option>
+              <option>Class 10</option>
+              <option>Class 11</option>
+              <option>Class 12</option>
+              <option>JEE</option>
             </select>
           </div>
           <div class="field">
@@ -478,25 +1093,33 @@
           </div>
         </div>
         <button class="btn btn-primary" onclick="generateAdminCode()">Generate Unlock Code</button>
-        <div id="latestCodeBox" style="margin-top:10px;font-weight:700;font-size:0.88rem;"></div>
-        <div class="table-wrap" style="margin-top:14px;">
+        <div id="latestCodeBox" style="margin-top: 10px; font-weight: 700; font-size: 0.88rem;"></div>
+        <div class="table-wrap" style="margin-top: 14px;">
           <table>
-            <thead><tr><th>Code</th><th>Scope</th><th>Status</th><th>Used By</th><th>Action</th></tr></thead>
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Scope</th>
+                <th>Status</th>
+                <th>Used By</th>
+                <th>Action</th>
+              </tr>
+            </thead>
             <tbody id="codesTableBody"></tbody>
           </table>
         </div>
       </div>
 
-      <!-- Tab: Referrals (Verified Firebase Codes Only) -->
+      <!-- Tab: Referrals -->
       <div id="tab-referrals" class="admin-pane hidden">
-        <div class="grid-3" style="margin-bottom:12px;">
+        <div class="grid-3" style="margin-bottom: 12px;">
           <div class="field">
             <label>Owner Name</label>
             <input id="refOwnerName" class="input" placeholder="e.g. Aman / Promo" />
           </div>
           <div class="field">
             <label>Code (blank = auto)</label>
-            <input id="refCustomCode" class="input" placeholder="e.g. MRG-VIP10" style="text-transform:uppercase;" />
+            <input id="refCustomCode" class="input" placeholder="e.g. MRG-VIP10" style="text-transform: uppercase;" />
           </div>
           <div class="field">
             <label>Discount %</label>
@@ -504,9 +1127,18 @@
           </div>
         </div>
         <button class="btn btn-gold" onclick="createManualReferralCode()">+ Generate Manual Referral Code</button>
-        <div class="table-wrap" style="margin-top:14px;">
+        <div class="table-wrap" style="margin-top: 14px;">
           <table>
-            <thead><tr><th>Code</th><th>Owner</th><th>Type</th><th>Disc %</th><th>Uses</th><th>Action</th></tr></thead>
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Owner</th>
+                <th>Type</th>
+                <th>Disc %</th>
+                <th>Uses</th>
+                <th>Action</th>
+              </tr>
+            </thead>
             <tbody id="refTableBody"></tbody>
           </table>
         </div>
@@ -515,19 +1147,40 @@
       <!-- Tab: Branding & Security -->
       <div id="tab-branding" class="admin-pane hidden">
         <div class="grid-2">
-          <div class="field"><label>Site Title</label><input id="setSiteTitle" class="input" /></div>
-          <div class="field"><label>Instagram Handle</label><input id="setInsta" class="input" /></div>
-          <div class="field"><label>Logo URL</label><input id="setLogoUrl" class="input" /></div>
-          <div class="field"><label>UPI ID</label><input id="setUpiId" class="input" /></div>
-          <div class="field"><label>Custom QR Image URL (optional)</label><input id="setQrUrl" class="input" /></div>
-          <div class="field"><label>New Admin Password (leave blank to keep)</label><input id="setAdminPass" type="password" class="input" /></div>
+          <div class="field">
+            <label>Site Title</label>
+            <input id="setSiteTitle" class="input" />
+          </div>
+          <div class="field">
+            <label>Instagram Handle</label>
+            <input id="setInsta" class="input" />
+          </div>
+          <div class="field">
+            <label>Logo URL</label>
+            <input id="setLogoUrl" class="input" />
+          </div>
+          <div class="field">
+            <label>UPI ID</label>
+            <input id="setUpiId" class="input" />
+          </div>
+          <div class="field">
+            <label>Custom QR Image URL (optional)</label>
+            <input id="setQrUrl" class="input" />
+          </div>
+          <div class="field">
+            <label>New Admin Password (leave blank to keep)</label>
+            <input id="setAdminPass" type="password" class="input" />
+          </div>
         </div>
-        <div class="field"><label>Hero Banner Text</label><textarea id="setBannerText" class="textarea" style="min-height:70px;"></textarea></div>
-        <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:14px;">
-          <label style="display:flex;align-items:center;gap:7px;font-weight:700;font-size:0.88rem;">
+        <div class="field">
+          <label>Hero Banner Text</label>
+          <textarea id="setBannerText" class="textarea" style="min-height: 70px;"></textarea>
+        </div>
+        <div style="display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 14px;">
+          <label style="display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: 0.88rem;">
             <input type="checkbox" id="setRefEnabled" /> Enable Referral System
           </label>
-          <label style="display:flex;align-items:center;gap:7px;font-weight:700;font-size:0.88rem;">
+          <label style="display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: 0.88rem;">
             <input type="checkbox" id="setMaintenance" /> Maintenance Mode
           </label>
         </div>
@@ -536,7 +1189,7 @@
 
       <!-- Tab: Pricing & Days -->
       <div id="tab-pricing" class="admin-pane hidden">
-        <div class="cat-switch" style="margin-bottom:14px;">
+        <div class="cat-switch" style="margin-bottom: 14px;">
           <button class="cat-btn active" id="priceTab-test_series" onclick="switchPriceSection('test_series')">Test Series Prices</button>
           <button class="cat-btn" id="priceTab-q_bank" onclick="switchPriceSection('q_bank')">Question Bank Prices</button>
         </div>
@@ -550,7 +1203,11 @@
           <div class="field">
             <label>Class</label>
             <select id="mockClass" class="select">
-              <option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>JEE</option>
+              <option>Class 9</option>
+              <option>Class 10</option>
+              <option>Class 11</option>
+              <option>Class 12</option>
+              <option>JEE</option>
             </select>
           </div>
           <div class="field">
@@ -571,55 +1228,87 @@
           </div>
         </div>
         <div class="grid-2">
-          <div class="field"><label>Title</label><input id="mockTitle" class="input" placeholder="e.g. Chapter 3 — Question Bank" /></div>
-          <div class="field"><label>Duration (Minutes, for CBT)</label><input id="mockDuration" type="number" class="input" value="20" /></div>
+          <div class="field">
+            <label>Title</label>
+            <input id="mockTitle" class="input" placeholder="e.g. Chapter 3 — Question Bank" />
+          </div>
+          <div class="field">
+            <label>Duration (Minutes, for CBT)</label>
+            <input id="mockDuration" type="number" class="input" value="20" />
+          </div>
         </div>
         <div class="field">
           <label>Questions JSON (Array or {"questions":[...]})</label>
-          <textarea id="mockQuestionsJson" class="textarea" style="min-height:160px;" placeholder='[{"q":"Solve $x+2=5$","opts":["1","2","3","4"],"ans":2,"sol":"$x=3$"}]'></textarea>
+          <textarea id="mockQuestionsJson" class="textarea" style="min-height: 180px;" placeholder='[{"q":"Solve $x+2=5$","opts":["1","2","3","4"],"ans":2,"sol":"$x=3$"}]'></textarea>
         </div>
         <button class="btn btn-primary" onclick="addMock()">Publish Live</button>
       </div>
 
       <!-- Tab: Manage & Results -->
       <div id="tab-manage" class="admin-pane hidden">
-        <h4 style="margin-bottom:8px;">Published Tests &amp; Question Banks</h4>
-        <div class="table-wrap" style="margin-bottom:18px;">
+        <h4 style="margin-bottom: 8px;">Published Tests &amp; Question Banks</h4>
+        <div class="table-wrap" style="margin-bottom: 18px;">
           <table>
-            <thead><tr><th>Title</th><th>Class / Cat</th><th>Plan</th><th>Qs</th><th>Action</th></tr></thead>
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Class / Cat</th>
+                <th>Plan</th>
+                <th>Qs</th>
+                <th>Action</th>
+              </tr>
+            </thead>
             <tbody id="mocksTableBody"></tbody>
           </table>
         </div>
-        <h4 style="margin-bottom:8px;">Student Results</h4>
+        <h4 style="margin-bottom: 8px;">Student Results</h4>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Student</th><th>Mock</th><th>Score</th><th>Date</th><th>Action</th></tr></thead>
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Mock</th>
+                <th>Score</th>
+                <th>Date</th>
+                <th>Action</th>
+              </tr>
+            </thead>
             <tbody id="resultsTableBody"></tbody>
           </table>
         </div>
       </div>
     </div>
   </div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, setDoc,
-      onSnapshot, query, orderBy
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase- GD-firestore.js".replace(" GD-", "");
+      getFirestore,
+      collection,
+      doc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      setDoc,
+      onSnapshot,
+      query,
+      orderBy
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
-      apiKey: "YOUR_FIREBASE_API_KEY",
-      authDomain: "YOUR_PROJECT.firebaseapp.com",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_PROJECT.appspot.com",
-      messagingSenderId: "YOUR_SENDER_ID",
-      appId: "YOUR_APP_ID"
+      apiKey: "AIzaSyDcJSE3wxp5WP5VeTrEROM_cF_e2y-A3d8",
+      authDomain: "maths-by-raghav-gupta.firebaseapp.com",
+      projectId: "maths-by-raghav-gupta",
+      storageBucket: "maths-by-raghav-gupta.firebasestorage.app",
+      messagingSenderId: "273203464543",
+      appId: "1:273203464543:web:f8c4a35451d4fb702b4eea"
     };
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
     const CLASSES = ["Class 9", "Class 10", "Class 11", "Class 12", "JEE"];
+
     const PLAN_DEFS = [
       { id: "demo", name: "Demo", tag: "Free Preview", best: false },
       { id: "starter", name: "Starter", tag: "Core Practice", best: false },
@@ -682,11 +1371,13 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(toast._t);
-      toast._t = setTimeout(() => el.classList.remove("show"), 2800);
+      toast._t = setTimeout(() => {
+        el.classList.remove("show");
+      }, 2800);
     }
 
     function typeset(el) {
-      if (window.MathJax?.typesetPromise) {
+      if (window.MathJax && window.MathJax.typesetPromise) {
         window.MathJax.typesetPromise(el ? [el] : undefined).catch(() => {});
       }
     }
@@ -707,8 +1398,10 @@
         try {
           const parsed = JSON.parse(m.questions);
           if (Array.isArray(parsed)) return parsed.filter(Boolean);
-          if (Array.isArray(parsed?.questions)) return parsed.questions.filter(Boolean);
-        } catch { return []; }
+          if (parsed && Array.isArray(parsed.questions)) return parsed.questions.filter(Boolean);
+        } catch (err) {
+          return [];
+        }
       }
       if (Array.isArray(m.items)) return m.items.filter(Boolean);
       return [];
@@ -716,34 +1409,43 @@
 
     function parseQuestionsInput(raw) {
       const trimmed = (raw || "").trim();
-      if (!trimmed) throw new Error("Paste JSON questions first.");
+      if (!trimmed) {
+        throw new Error("Paste JSON questions first.");
+      }
       let parsed;
       try {
         parsed = JSON.parse(trimmed);
-      } catch {
-        const sanitized = trimmed.replace(/\\(?![nrtbfu"\\/])/g, "\\\\");
+      } catch (err) {
+        const sanitized = trimmed.replace(/\(?![nrtbfu"\/])/g, "\\");
         parsed = JSON.parse(sanitized);
       }
       const arr = Array.isArray(parsed)
         ? parsed
-        : (Array.isArray(parsed?.questions) ? parsed.questions : null);
-      if (!arr || !arr.length) throw new Error("JSON must be a non-empty array or { questions: [...] }.");
+        : (parsed && Array.isArray(parsed.questions) ? parsed.questions : null);
+
+      if (!arr || !arr.length) {
+        throw new Error("JSON must be a non-empty array or { questions: [...] }.");
+      }
 
       const cleaned = arr.map((item, idx) => {
-        const qText = String(item?.q ?? item?.question ?? item?.prompt ?? "").trim();
-        const rawOpts = Array.isArray(item?.opts) ? item.opts : (Array.isArray(item?.options) ? item.options : []);
-        const opts = rawOpts.map(o => String(o ?? "").trim());
+        const qText = String(item?.q ?? item?.question ?? item?.prompt ?? `Question ${idx + 1}`).trim();
+        const rawOpts = Array.isArray(item?.opts)
+          ? item.opts
+          : (Array.isArray(item?.options) ? item.options : []);
+        const opts = rawOpts.map((o) => String(o ?? "").trim());
         const ansNum = Number(item?.ans ?? item?.answer ?? 0);
         const sol = String(item?.sol ?? item?.solution ?? item?.explanation ?? "").trim();
         return {
-          q: qText || `Question ${idx + 1}`,
+          q: qText,
           opts,
           ans: Number.isFinite(ansNum) ? ansNum : 0,
           sol
         };
-      }).filter(item => item.q.length > 0);
+      }).filter((x) => x.q.length > 0);
 
-      if (!cleaned.length) throw new Error("No valid questions found after parsing.");
+      if (!cleaned.length) {
+        throw new Error("No valid questions found after parsing.");
+      }
       return cleaned;
     }
 
@@ -753,25 +1455,29 @@
 
     function hasActiveUnlock(cls, cat, plan) {
       if (plan === "demo") return true;
-      const raw = localStorage.getItem(getUnlockStorageKey(cls, cat, plan));
-      if (!raw) return false;
       try {
+        const raw = localStorage.getItem(getUnlockStorageKey(cls, cat, plan));
+        if (!raw) return false;
         const data = JSON.parse(raw);
         if (!data.expiresAt) return true;
         return Date.now() < Number(data.expiresAt);
-      } catch { return false; }
+      } catch (err) {
+        return false;
+      }
     }
 
     function getDaysLeftText(cls, cat, plan) {
       if (plan === "demo") return "Free";
-      const raw = localStorage.getItem(getUnlockStorageKey(cls, cat, plan));
-      if (!raw) return "Locked";
       try {
+        const raw = localStorage.getItem(getUnlockStorageKey(cls, cat, plan));
+        if (!raw) return "Locked";
         const data = JSON.parse(raw);
         if (!data.expiresAt) return "Lifetime";
         const diff = Math.ceil((Number(data.expiresAt) - Date.now()) / 86400000);
         return diff > 0 ? `${diff} days left` : "Expired";
-      } catch { return "Locked"; }
+      } catch (err) {
+        return "Locked";
+      }
     }
 
     function getPlanConfig(cls, cat, planId) {
@@ -780,47 +1486,6 @@
       const clsMap = catMap[cls] || {};
       return clsMap[planId] || { price: 0, days: 0 };
     }
-    // Live Firestore Sync
-    onSnapshot(doc(db, "settings", "main"), (snap) => {
-      if (snap.exists()) {
-        const d = snap.data();
-        state.settings = {
-          ...state.settings,
-          ...d,
-          pricing: d.pricing || DEFAULT_PRICING
-        };
-      }
-      applyBranding();
-      renderAll();
-    });
-
-    onSnapshot(query(collection(db, "mocks"), orderBy("title")), (snap) => {
-      state.mocks = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      renderMocks();
-      renderAdminMocks();
-    }, () => {
-      onSnapshot(collection(db, "mocks"), (snap) => {
-        state.mocks = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        renderMocks();
-        renderAdminMocks();
-      });
-    });
-
-    onSnapshot(collection(db, "codes"), (snap) => {
-      state.codes = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      renderAdminCodes();
-    });
-
-    onSnapshot(collection(db, "referrals"), (snap) => {
-      state.referrals = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      renderAdminReferrals();
-      renderReferModalStatus();
-    });
-
-    onSnapshot(collection(db, "results"), (snap) => {
-      state.results = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      renderAdminResults();
-    });
 
     function applyBranding() {
       const s = state.settings;
@@ -843,12 +1508,14 @@
       renderPlans();
       renderPlanFilterBar();
       renderMocks();
+      updateAdminStats();
     }
 
     function renderClassTabs() {
-      $("classTabs").innerHTML = CLASSES.map(cls => `
-        <button class="class-tab ${state.selectedClass === cls ? "active" : ""}" onclick="selectClass('${cls}')">${cls}</button>
-      `).join("");
+      $("classTabs").innerHTML = CLASSES.map((cls) => {
+        const activeClass = state.selectedClass === cls ? "active" : "";
+        return `<button class="class-tab ${activeClass}" onclick="selectClass('${cls}')">${cls}</button>`;
+      }).join("");
     }
 
     function renderCategorySwitch() {
@@ -864,10 +1531,12 @@
       const cat = state.selectedCategory;
       $("plansHeading").textContent = `${cls} — ${cat === "q_bank" ? "Question Bank" : "Test Series"} Plans`;
 
-      $("plansGrid").innerHTML = PLAN_DEFS.map(p => {
+      $("plansGrid").innerHTML = PLAN_DEFS.map((p) => {
         const cfg = p.id === "demo" ? { price: 0, days: 0 } : getPlanConfig(cls, cat, p.id);
         const unlocked = hasActiveUnlock(cls, cat, p.id);
-        const validityText = p.id === "demo" ? "Free Preview" : (cfg.days > 0 ? `Validity: ${cfg.days} Days` : "Full Access");
+        const validityText = p.id === "demo"
+          ? "Free Preview"
+          : (cfg.days > 0 ? `Validity: ${cfg.days} Days` : "Full Access");
         const selectedCls = state.selectedPlanFilter === p.id ? "selected-plan" : "";
         return `
           <div class="card plan-card ${p.best ? "best" : ""} ${selectedCls}" onclick="selectPlanFilter('${p.id}')">
@@ -876,13 +1545,13 @@
               <span class="badge ${p.id === "demo" ? "badge-free" : "badge-paid"}">${p.name}</span>
               <div class="plan-price">${p.id === "demo" ? "FREE" : `₹${cfg.price}`}</div>
               <span class="badge badge-validity">${validityText}</span>
-              <div class="plan-meta" style="margin-top:8px;">${p.tag} • ${unlocked ? "✅ Unlocked" : "Locked"}</div>
+              <div class="plan-meta" style="margin-top: 8px;">${p.tag} • ${unlocked ? "✅ Unlocked" : "Locked"}</div>
             </div>
             ${p.id === "demo"
-              ? `<button class="btn btn-outline btn-sm" type="button" onclick="event.stopPropagation();selectPlanFilter('demo')">View Demos</button>`
+              ? `<button class="btn btn-outline btn-sm" type="button" onclick="event.stopPropagation(); selectPlanFilter('demo')">View Demos</button>`
               : (unlocked
                 ? `<button class="btn btn-success btn-sm" type="button">Active (${getDaysLeftText(cls, cat, p.id)})</button>`
-                : `<button class="btn btn-gold btn-sm" type="button" onclick="event.stopPropagation();openUnlockModal('${cls}','${cat}','${p.id}')">Unlock Now</button>`)
+                : `<button class="btn btn-gold btn-sm" type="button" onclick="event.stopPropagation(); openUnlockModal('${cls}', '${cat}', '${p.id}')">Unlock Now</button>`)
             }
           </div>
         `;
@@ -897,9 +1566,10 @@
         { id: "pro", label: "Pro" },
         { id: "complete", label: "Complete" }
       ];
-      $("planFilterBar").innerHTML = filters.map(f => `
-        <button class="pf-btn ${state.selectedPlanFilter === f.id ? "active" : ""}" onclick="selectPlanFilter('${f.id}')">${f.label}</button>
-      `).join("");
+      $("planFilterBar").innerHTML = filters.map((f) => {
+        const activeClass = state.selectedPlanFilter === f.id ? "active" : "";
+        return `<button class="pf-btn ${activeClass}" onclick="selectPlanFilter('${f.id}')">${f.label}</button>`;
+      }).join("");
     }
 
     function renderMocks() {
@@ -908,7 +1578,7 @@
       const pf = state.selectedPlanFilter;
       $("contentHeading").textContent = `${cls} — ${cat === "q_bank" ? "Question Bank" : "Available Tests"}`;
 
-      const list = state.mocks.filter(m => {
+      const list = state.mocks.filter((m) => {
         const mCat = m.category || "test_series";
         const matchCls = (m.class || "Class 9") === cls;
         const matchCat = cls === "JEE" ? true : mCat === cat;
@@ -917,11 +1587,11 @@
       });
 
       if (!list.length) {
-        $("mocksList").innerHTML = `<div class="card" style="color:var(--muted);">No items published in this filter yet.</div>`;
+        $("mocksList").innerHTML = `<div class="card" style="color: var(--muted);">No items published in this filter yet.</div>`;
         return;
       }
 
-      $("mocksList").innerHTML = list.map(m => {
+      $("mocksList").innerHTML = list.map((m) => {
         const qs = getQs(m);
         const plan = m.plan || "demo";
         const catVal = m.category || "test_series";
@@ -936,7 +1606,7 @@
             <div>
               ${unlocked
                 ? `<button class="btn btn-primary btn-sm" onclick="openRulesModal('${m.id}')">${isQBank ? "Open" : "Start Test"}</button>`
-                : `<button class="btn btn-gold btn-sm" onclick="openUnlockModal('${cls}','${catVal}','${plan}')">Unlock Plan</button>`
+                : `<button class="btn btn-gold btn-sm" onclick="openUnlockModal('${cls}', '${catVal}', '${plan}')">Unlock Plan</button>`
               }
             </div>
           </div>
@@ -944,41 +1614,44 @@
       }).join("");
     }
 
+    function updateAdminStats() {
+      if ($("statMocks")) $("statMocks").textContent = state.mocks.length;
+      if ($("statCodes")) $("statCodes").textContent = state.codes.length;
+      if ($("statRefs")) $("statRefs").textContent = state.referrals.length;
+      if ($("statResults")) $("statResults").textContent = state.results.length;
+    }
+
     window.selectClass = (cls) => {
       state.selectedClass = cls;
       state.selectedPlanFilter = "all";
       renderAll();
     };
+
     window.switchCategory = (cat) => {
       state.selectedCategory = cat;
       state.selectedPlanFilter = "all";
       renderAll();
     };
+
     window.selectPlanFilter = (pf) => {
       state.selectedPlanFilter = pf;
       renderPlans();
       renderPlanFilterBar();
       renderMocks();
     };
-    // Modals & Strict Referral Verification
+
     window.closeModal = (id) => {
       $(id).classList.remove("open");
       if (id === "testModal") stopTimer();
     };
 
     window.openReferModal = () => {
-      renderReferModalStatus();
+      const c = localStorage.getItem("mrg_my_ref_code");
+      $("myRefStatusBox").innerHTML = c
+        ? `Your saved code: <strong>${c}</strong>`
+        : "Your saved referral status will appear here after unlocking a batch.";
       $("referModal").classList.add("open");
     };
-
-    function renderReferModalStatus() {
-      const myCode = localStorage.getItem("mrg_my_ref_code");
-      const box = $("myRefStatusBox");
-      if (!box) return;
-      box.innerHTML = myCode
-        ? `Your saved code: <strong>${myCode}</strong>`
-        : "Your saved referral status will appear here after unlocking a batch.";
-    }
 
     function updateModalQR(cls, cat, planName, price) {
       const s = state.settings;
@@ -992,7 +1665,7 @@
     }
 
     window.openUnlockModal = (cls, cat, planId) => {
-      const planDef = PLAN_DEFS.find(p => p.id === planId) || { name: planId };
+      const planDef = PLAN_DEFS.find((p) => p.id === planId) || { name: planId };
       const cfg = getPlanConfig(cls, cat, planId);
       state.appliedRef = null;
       state.pendingUnlock = {
@@ -1030,8 +1703,7 @@
         return toast("Enter a referral code first.");
       }
 
-      // Strict check: must exist in Firestore 'referrals' collection
-      const match = (state.referrals || []).find(r => String(r.code || "").toUpperCase() === code);
+      const match = (state.referrals || []).find((r) => String(r.code || "").toUpperCase() === code);
       if (!match) {
         state.appliedRef = null;
         $("refAppliedMsg").textContent = "";
@@ -1042,8 +1714,7 @@
         return toast("❌ Invalid referral code! No discount applied.");
       }
 
-      const buyerName = $("studentNameInput").value.trim();
-      const buyerKey = getStudentKey(buyerName || "guest");
+      const buyerKey = getStudentKey($("studentNameInput").value || "guest");
       if (Array.isArray(match.usedBy) && match.usedBy.includes(buyerKey)) {
         return toast("⚠️ This referral code has already been used by you.");
       }
@@ -1053,7 +1724,7 @@
       const discountAmt = Math.round(basePrice * (pct / 100));
       const finalPrice = Math.max(1, basePrice - discountAmt);
 
-      state.appliedRef = { id: match.id, code: match.code, pct, basePrice };
+      state.appliedRef = { id: match.id, code: match.code, pct };
       $("unlockPriceText").textContent = `₹${finalPrice} (${pct}% OFF)`;
       $("refAppliedMsg").textContent = `✓ Verified ${match.code} — Saved ₹${discountAmt}`;
       updateModalQR(cls, cat, planName, finalPrice);
@@ -1065,10 +1736,9 @@
       if (!p) return;
       const name = $("studentNameInput").value.trim();
       const enteredCode = $("unlockCodeInput").value.trim().toUpperCase();
-      if (!name) return toast("Enter student name.");
-      if (!enteredCode) return toast("Enter unlock code.");
+      if (!name || !enteredCode) return toast("Enter student name and unlock code.");
 
-      const codeDoc = state.codes.find(c => String(c.code || "").toUpperCase() === enteredCode);
+      const codeDoc = state.codes.find((c) => String(c.code || "").toUpperCase() === enteredCode);
       if (!codeDoc) return toast("❌ Invalid unlock code.");
       if (codeDoc.used) return toast("❌ This unlock code has already been used.");
       if (codeDoc.class && codeDoc.class !== p.cls) return toast(`Code is for ${codeDoc.class}.`);
@@ -1081,16 +1751,17 @@
         unlockedAt: Date.now(),
         expiresAt
       }));
+      localStorage.setItem("mrg_last_student", name);
 
       await updateDoc(doc(db, "codes", codeDoc.id), {
         used: true,
         usedBy: name,
         usedAt: new Date().toISOString(),
-        referredBy: state.appliedRef?.code || ""
+        referredBy: state.appliedRef ? state.appliedRef.code : ""
       });
 
-      if (state.appliedRef?.id) {
-        const refDoc = state.referrals.find(r => r.id === state.appliedRef.id);
+      if (state.appliedRef && state.appliedRef.id) {
+        const refDoc = state.referrals.find((r) => r.id === state.appliedRef.id);
         const buyerKey = getStudentKey(name);
         const usedBy = Array.isArray(refDoc?.usedBy) ? [...refDoc.usedBy] : [];
         if (refDoc && !usedBy.includes(buyerKey)) {
@@ -1104,14 +1775,12 @@
 
       state.appliedRef = null;
       closeModal("unlockModal");
-      renderPlans();
-      renderMocks();
+      renderAll();
       toast(`🎉 Unlocked ${p.cls} ${p.planName}!`);
     };
 
-    // Rules, Q-Bank Viewer & CBT Test Runner
     window.openRulesModal = (id) => {
-      const m = state.mocks.find(x => x.id === id);
+      const m = state.mocks.find((x) => x.id === id);
       if (!m) return toast("Item not found.");
       const qs = getQs(m);
       const isQBank = (m.category || "test_series") === "q_bank";
@@ -1127,10 +1796,17 @@
       $("rulesModal").classList.add("open");
     };
 
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
     window.confirmStartTest = () => {
       if (!$("rulesAgreeCheck").checked) return toast("Please check the agreement box first.");
       const m = state.activeTest;
-      if (!m || !m.questions?.length) return toast("No questions found.");
+      if (!m || !m.questions || !m.questions.length) return toast("No questions found.");
       closeModal("rulesModal");
 
       state.testAnswers = new Array(m.questions.length).fill(null);
@@ -1156,13 +1832,6 @@
       }, 1000);
     }
 
-    function stopTimer() {
-      if (state.timerInterval) {
-        clearInterval(state.timerInterval);
-        state.timerInterval = null;
-      }
-    }
-
     function updateTimerUI() {
       const s = Math.max(0, state.secondsLeft);
       const mm = String(Math.floor(s / 60)).padStart(2, "0");
@@ -1184,29 +1853,35 @@
       }).join("");
 
       $("testQuestionArea").innerHTML = `
-        <div style="font-size:1.02rem;font-weight:700;margin-bottom:12px;">Q${idx + 1}. ${q.q}</div>
-        ${optsHtml || `<div style="color:var(--muted);font-size:0.88rem;">Subjective / Solution question — review solution after submit.</div>`}
+        <div style="font-size: 1.02rem; font-weight: 700; margin-bottom: 12px;">Q${idx + 1}. ${q.q}</div>
+        ${optsHtml || `<div style="color: var(--muted); font-size: 0.88rem;">Subjective question — review solution after submit.</div>`}
       `;
 
       $("prevQBtn").disabled = idx === 0;
       $("nextQBtn").textContent = idx === qs.length - 1 ? "Review & Submit" : "Next →";
 
       $("qPalette").innerHTML = qs.map((_, i) => {
-        const cls = [
+        const classes = [
           "pal-btn",
           state.testAnswers[i] !== null ? "answered" : "",
           i === idx ? "current" : ""
         ].filter(Boolean).join(" ");
-        return `<button class="${cls}" type="button" onclick="jumpQuestion(${i})">${i + 1}</button>`;
+        return `<button class="${classes}" type="button" onclick="jumpQuestion(${i})">${i + 1}</button>`;
       }).join("");
 
       typeset($("testQuestionArea"));
     }
 
-    window.selectOption = (optIdx) => {
-      state.testAnswers[state.currentQIndex] = optIdx;
+    window.selectOption = (i) => {
+      state.testAnswers[state.currentQIndex] = i;
       renderQuestion();
     };
+
+    window.jumpQuestion = (i) => {
+      state.currentQIndex = i;
+      renderQuestion();
+    };
+
     window.moveQuestion = (delta) => {
       const qs = state.activeTest?.questions || [];
       const next = state.currentQIndex + delta;
@@ -1216,10 +1891,6 @@
       } else if (next >= qs.length) {
         submitTest();
       }
-    };
-    window.jumpQuestion = (idx) => {
-      state.currentQIndex = idx;
-      renderQuestion();
     };
 
     window.submitTest = async (auto = false) => {
@@ -1249,12 +1920,12 @@
           }
         }
         return `
-          <div class="card" style="margin-bottom:10px;padding:14px;">
-            <div style="font-weight:800;margin-bottom:4px;">Q${i + 1}. ${q.q}</div>
-            <div style="font-size:0.84rem;color:var(--muted);margin-bottom:6px;">
+          <div class="card" style="margin-bottom: 10px; padding: 14px;">
+            <div style="font-weight: 800; margin-bottom: 4px;">Q${i + 1}. ${q.q}</div>
+            <div style="font-size: 0.84rem; color: var(--muted); margin-bottom: 6px;">
               Status: <strong>${status}</strong>${hasOpts ? ` • Correct: ${String.fromCharCode(65 + (q.ans || 0))}` : ""}
             </div>
-            ${q.sol ? `<div style="font-size:0.88rem;background:#f8fafc;padding:10px;border-radius:10px;"><strong>Solution:</strong> ${q.sol}</div>` : ""}
+            ${q.sol ? `<div style="font-size: 0.88rem; background: #f8fafc; padding: 10px; border-radius: 10px;"><strong>Solution:</strong> ${q.sol}</div>` : ""}
           </div>
         `;
       }).join("");
@@ -1282,15 +1953,15 @@
       const qs = getQs(m);
       $("qbTitle").textContent = m.title || "Question Bank";
       if (!qs.length) {
-        $("qbBody").innerHTML = `<div class="card" style="color:var(--muted);">No questions found in this Question Bank yet. Please re-publish valid JSON from Admin Panel.</div>`;
+        $("qbBody").innerHTML = `<div class="card" style="color: var(--muted);">No questions found in this Question Bank yet.</div>`;
       } else {
         $("qbBody").innerHTML = qs.map((q, i) => `
-          <div class="card" style="margin-bottom:12px;padding:14px;">
-            <div style="font-weight:800;margin-bottom:6px;">Q${i + 1}. ${q.q}</div>
+          <div class="card" style="margin-bottom: 12px; padding: 14px;">
+            <div style="font-weight: 800; margin-bottom: 6px;">Q${i + 1}. ${q.q}</div>
             ${Array.isArray(q.opts) && q.opts.length
-              ? `<div style="font-size:0.85rem;color:#334155;margin-bottom:8px;">${q.opts.map((o, idx) => `${String.fromCharCode(65 + idx)}. ${o}`).join(" &nbsp;|&nbsp; ")}</div>`
+              ? `<div style="font-size: 0.85rem; color: #334155; margin-bottom: 8px;">${q.opts.map((o, idx) => `${String.fromCharCode(65 + idx)}. ${o}`).join(" &nbsp;|&nbsp; ")}</div>`
               : ""}
-            <div style="font-size:0.88rem;background:#f8fafc;padding:10px;border-radius:10px;">
+            <div style="font-size: 0.88rem; background: #f8fafc; padding: 10px; border-radius: 10px;">
               <strong>Solution:</strong> ${q.sol || "Solution not provided."}
             </div>
           </div>
@@ -1299,7 +1970,7 @@
       $("qbankModal").classList.add("open");
       typeset($("qbBody"));
     }
-    // Admin Login & Tabs
+
     window.openAdminLogin = () => {
       if (state.adminUnlocked) {
         openAdminPanel();
@@ -1320,23 +1991,20 @@
     };
 
     function openAdminPanel() {
-      renderAdminCodes();
-      renderAdminReferrals();
       loadBrandingInputs();
       renderPricingEditor();
-      renderAdminMocks();
-      renderAdminResults();
+      renderAdminTables();
+      updateAdminStats();
       $("adminModal").classList.add("open");
     }
 
     window.switchAdminTab = (tabName, btnEl) => {
-      document.querySelectorAll(".admin-tab").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".admin-tab").forEach((b) => b.classList.remove("active"));
       if (btnEl) btnEl.classList.add("active");
-      document.querySelectorAll(".admin-pane").forEach(p => p.classList.add("hidden"));
+      document.querySelectorAll(".admin-pane").forEach((p) => p.classList.add("hidden"));
       $(`tab-${tabName}`).classList.remove("hidden");
     };
 
-    // Admin: Unlock Codes
     window.generateAdminCode = async () => {
       const cls = $("genCodeClass").value;
       const cat = $("genCodeCategory").value;
@@ -1356,28 +2024,13 @@
       toast(`Code ${code} created!`);
     };
 
-    function renderAdminCodes() {
-      const tbody = $("codesTableBody");
-      if (!tbody) return;
-      tbody.innerHTML = state.codes.map(c => `
-        <tr>
-          <td><strong>${c.code}</strong></td>
-          <td>${c.class || ""} / ${c.plan || ""}</td>
-          <td><span class="badge ${c.used ? "badge-used" : "badge-unused"}">${c.used ? "Used" : "Unused"}</span></td>
-          <td>${c.usedBy || "-"}${c.referredBy ? ` (Ref: ${c.referredBy})` : ""}</td>
-          <td><button class="btn btn-danger btn-sm" onclick="deleteDocItem('codes','${c.id}')">Delete</button></td>
-        </tr>
-      `).join("");
-    }
-
-    // Admin: Referrals (Verified Firebase Codes)
     window.createManualReferralCode = async () => {
       const ownerName = $("refOwnerName").value.trim() || "Admin Promo";
       let code = $("refCustomCode").value.trim().toUpperCase();
       if (!code) code = "REF-" + Math.random().toString(36).slice(2, 6).toUpperCase();
       const discount = Math.min(50, Math.max(1, Number($("refDiscountPct").value) || 10));
 
-      const exists = state.referrals.some(r => String(r.code || "").toUpperCase() === code);
+      const exists = state.referrals.some((r) => String(r.code || "").toUpperCase() === code);
       if (exists) return toast("Referral code already exists.");
 
       await addDoc(collection(db, "referrals"), {
@@ -1393,22 +2046,6 @@
       toast(`Referral ${code} added!`);
     };
 
-    function renderAdminReferrals() {
-      const tbody = $("refTableBody");
-      if (!tbody) return;
-      tbody.innerHTML = state.referrals.map(r => `
-        <tr>
-          <td><strong>${r.code}</strong></td>
-          <td>${r.ownerName || "-"}</td>
-          <td>${r.type || "manual"}</td>
-          <td>${r.discount || 10}%</td>
-          <td>${r.uses || 0}</td>
-          <td><button class="btn btn-danger btn-sm" onclick="deleteDocItem('referrals','${r.id}')">Delete</button></td>
-        </tr>
-      `).join("");
-    }
-
-    // Admin: Branding & Security
     function loadBrandingInputs() {
       const s = state.settings;
       $("setSiteTitle").value = s.siteTitle || "";
@@ -1436,12 +2073,10 @@
         pricing: state.settings.pricing || DEFAULT_PRICING
       };
       if (nextPass) payload.adminPass = nextPass;
-
       await setDoc(doc(db, "settings", "main"), payload, { merge: true });
       toast("Branding & security synced live!");
     };
 
-    // Admin: Pricing & Validity (Days / 0 = Full Access)
     window.switchPriceSection = (cat) => {
       state.priceEditorCat = cat;
       $("priceTab-test_series").classList.toggle("active", cat === "test_series");
@@ -1452,20 +2087,18 @@
     function renderPricingEditor() {
       const cat = state.priceEditorCat;
       const pricing = state.settings.pricing || DEFAULT_PRICING;
-      const catMap = pricing[cat] || {};
-
-      $("pricingEditor").innerHTML = CLASSES.map(cls => {
-        const clsMap = catMap[cls] || {};
+      $("pricingEditor").innerHTML = CLASSES.map((cls) => {
+        const clsMap = (pricing[cat] && pricing[cat][cls]) || {};
         return `
-          <div class="card" style="margin-bottom:10px;padding:12px;">
-            <strong style="display:block;margin-bottom:8px;">${cls}</strong>
+          <div class="card" style="margin-bottom: 10px; padding: 12px;">
+            <strong style="display: block; margin-bottom: 8px;">${cls}</strong>
             <div class="grid-3">
-              ${["starter", "pro", "complete"].map(plan => {
+              ${["starter", "pro", "complete"].map((plan) => {
                 const cfg = clsMap[plan] || { price: 0, days: 0 };
                 return `
-                  <div style="border:1px solid var(--border);border-radius:10px;padding:8px;">
-                    <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;margin-bottom:4px;">${plan}</div>
-                    <input class="input" style="margin-bottom:6px;" type="number" placeholder="Price ₹"
+                  <div style="border: 1px solid var(--border); border-radius: 10px; padding: 8px;">
+                    <div style="font-size: 0.78rem; font-weight: 800; text-transform: uppercase; margin-bottom: 4px;">${plan}</div>
+                    <input class="input" style="margin-bottom: 6px;" type="number" placeholder="Price ₹"
                       data-p-cat="${cat}" data-p-cls="${cls}" data-p-plan="${plan}" data-p-field="price" value="${cfg.price ?? 0}" />
                     <input class="input" type="number" placeholder="Days (0=Full)"
                       data-p-cat="${cat}" data-p-cls="${cls}" data-p-plan="${plan}" data-p-field="days" value="${cfg.days ?? 0}" />
@@ -1480,7 +2113,7 @@
 
     window.savePricing = async () => {
       const nextPricing = JSON.parse(JSON.stringify(state.settings.pricing || DEFAULT_PRICING));
-      document.querySelectorAll("[data-p-cat]").forEach(inp => {
+      document.querySelectorAll("[data-p-cat]").forEach((inp) => {
         const cat = inp.dataset.pCat;
         const cls = inp.dataset.pCls;
         const plan = inp.dataset.pPlan;
@@ -1490,12 +2123,10 @@
         nextPricing[cat][cls][plan] = nextPricing[cat][cls][plan] || { price: 0, days: 0 };
         nextPricing[cat][cls][plan][field] = Math.max(0, Number(inp.value) || 0);
       });
-
       await setDoc(doc(db, "settings", "main"), { pricing: nextPricing }, { merge: true });
       toast("Prices & validity saved!");
     };
 
-    // Admin: Publish Mock / Question Bank (Fixed JSON Parser)
     window.addMock = async () => {
       let questions;
       try {
@@ -1528,38 +2159,111 @@
       }
     };
 
-    function renderAdminMocks() {
-      const tbody = $("mocksTableBody");
-      if (!tbody) return;
-      tbody.innerHTML = state.mocks.map(m => `
-        <tr>
-          <td><strong>${m.title || "Untitled"}</strong></td>
-          <td>${m.class || ""} / ${m.category || "test_series"}</td>
-          <td>${m.plan || "demo"}</td>
-          <td>${getQs(m).length}</td>
-          <td><button class="btn btn-danger btn-sm" onclick="deleteDocItem('mocks','${m.id}')">Delete</button></td>
-        </tr>
-      `).join("");
-    }
-
-    function renderAdminResults() {
-      const tbody = $("resultsTableBody");
-      if (!tbody) return;
-      tbody.innerHTML = state.results.map(r => `
-        <tr>
-          <td>${r.student || "Student"}</td>
-          <td>${r.mockTitle || "-"}</td>
-          <td>${r.score ?? 0} / ${(r.totalQs || 0) * 4}</td>
-          <td>${r.createdAt || "-"}</td>
-          <td><button class="btn btn-danger btn-sm" onclick="deleteDocItem('results','${r.id}')">Delete</button></td>
-        </tr>
-      `).join("");
-    }
-
     window.deleteDocItem = async (colName, id) => {
       await deleteDoc(doc(db, colName, id));
       toast("Deleted!");
     };
+
+    function renderAdminTables() {
+      const codesBody = $("codesTableBody");
+      if (codesBody) {
+        codesBody.innerHTML = state.codes.map((c) => `
+          <tr>
+            <td><strong>${c.code}</strong></td>
+            <td>${c.class || ""} / ${c.plan || ""}</td>
+            <td><span class="badge ${c.used ? "badge-used" : "badge-unused"}">${c.used ? "Used" : "Unused"}</span></td>
+            <td>${c.usedBy || "-"}${c.referredBy ? ` (Ref: ${c.referredBy})` : ""}</td>
+            <td><button class="btn btn-danger btn-sm" onclick="deleteDocItem('codes', '${c.id}')">Delete</button></td>
+          </tr>
+        `).join("");
+      }
+
+      const refBody = $("refTableBody");
+      if (refBody) {
+        refBody.innerHTML = state.referrals.map((r) => `
+          <tr>
+            <td><strong>${r.code}</strong></td>
+            <td>${r.ownerName || "-"}</td>
+            <td>${r.type || "manual"}</td>
+            <td>${r.discount || 10}%</td>
+            <td>${r.uses || 0}</td>
+            <td><button class="btn btn-danger btn-sm" onclick="deleteDocItem('referrals', '${r.id}')">Delete</button></td>
+          </tr>
+        `).join("");
+      }
+
+      const mocksBody = $("mocksTableBody");
+      if (mocksBody) {
+        mocksBody.innerHTML = state.mocks.map((m) => `
+          <tr>
+            <td><strong>${m.title || "Untitled"}</strong></td>
+            <td>${m.class || ""} / ${m.category || "test_series"}</td>
+            <td>${m.plan || "demo"}</td>
+            <td>${getQs(m).length}</td>
+            <td><button class="btn btn-danger btn-sm" onclick="deleteDocItem('mocks', '${m.id}')">Delete</button></td>
+          </tr>
+        `).join("");
+      }
+
+      const resBody = $("resultsTableBody");
+      if (resBody) {
+        resBody.innerHTML = state.results.map((r) => `
+          <tr>
+            <td>${r.student || "Student"}</td>
+            <td>${r.mockTitle || "-"}</td>
+            <td>${r.score ?? 0} / ${(r.totalQs || 0) * 4}</td>
+            <td>${r.createdAt || "-"}</td>
+            <td><button class="btn btn-danger btn-sm" onclick="deleteDocItem('results', '${r.id}')">Delete</button></td>
+          </tr>
+        `).join("");
+      }
+    }
+
+    // Live Firestore Listeners
+    onSnapshot(doc(db, "settings", "main"), (snap) => {
+      if (snap.exists()) {
+        const d = snap.data();
+        state.settings = {
+          ...state.settings,
+          ...d,
+          pricing: d.pricing || DEFAULT_PRICING
+        };
+      }
+      applyBranding();
+      renderAll();
+    });
+
+    onSnapshot(query(collection(db, "mocks"), orderBy("title")), (snap) => {
+      state.mocks = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      renderMocks();
+      if (state.adminUnlocked) renderAdminTables();
+      updateAdminStats();
+    }, () => {
+      onSnapshot(collection(db, "mocks"), (snap) => {
+        state.mocks = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderMocks();
+        if (state.adminUnlocked) renderAdminTables();
+        updateAdminStats();
+      });
+    });
+
+    onSnapshot(collection(db, "codes"), (snap) => {
+      state.codes = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      if (state.adminUnlocked) renderAdminTables();
+      updateAdminStats();
+    });
+
+    onSnapshot(collection(db, "referrals"), (snap) => {
+      state.referrals = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      if (state.adminUnlocked) renderAdminTables();
+      updateAdminStats();
+    });
+
+    onSnapshot(collection(db, "results"), (snap) => {
+      state.results = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      if (state.adminUnlocked) renderAdminTables();
+      updateAdminStats();
+    });
 
     $("yr").textContent = new Date().getFullYear();
   </script>
