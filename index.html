@@ -46,6 +46,14 @@
     button, input, select, textarea { font-family: inherit; }
     .container { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
 
+    /* Maintenance Overlay */
+    .maint-overlay {
+      position: fixed; inset: 0; background: #0f172a; color: #fff;
+      display: none; align-items: center; justify-content: center;
+      text-align: center; padding: 24px; z-index: 9999;
+    }
+    .maint-overlay.show { display: flex; }
+
     /* Navbar */
     .navbar {
       position: sticky; top: 0; z-index: 50;
@@ -128,10 +136,11 @@
       box-shadow: 0 6px 14px -4px rgba(30, 58, 138, 0.4);
     }
 
-    /* Category Switch (Test Series vs Question Bank) */
+    /* Category Switch */
     .cat-tabs {
       display: inline-flex; gap: 6px; background: #fff; padding: 6px;
       border-radius: 14px; border: 1.5px solid var(--border); margin-bottom: 18px;
+      flex-wrap: wrap;
     }
     .cat-tab {
       padding: 9px 18px; border-radius: 10px; border: none; background: transparent;
@@ -140,6 +149,18 @@
     .cat-tab.active {
       background: linear-gradient(135deg, var(--primary-light), var(--primary));
       color: #fff; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    }
+
+    /* Strict Plan Filter Tabs (Below Plans) */
+    .plan-filter-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px;
+    }
+    .plan-filter-btn {
+      padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--border);
+      background: #fff; color: var(--muted); font-weight: 700; font-size: 0.85rem; cursor: pointer;
+    }
+    .plan-filter-btn.active {
+      background: var(--primary-dark); color: #fff; border-color: var(--primary-dark);
     }
 
     /* Grids & Cards */
@@ -151,6 +172,9 @@
       border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
       position: relative;
     }
+    .plan-card { cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease; }
+    .plan-card:hover { transform: translateY(-2px); }
+    .plan-card.selected-plan { border: 2px solid var(--primary-light); background: #f8fbff; }
     .plan-card.best {
       border: 2px solid var(--accent);
       box-shadow: 0 14px 32px -10px rgba(245, 158, 11, 0.3);
@@ -258,6 +282,15 @@
   </style>
 </head>
 <body>
+  <!-- Maintenance Overlay -->
+  <div class="maint-overlay" id="maintOverlay">
+    <div>
+      <h1 style="font-size:2rem;margin-bottom:10px;">🛠️ Maintenance Mode</h1>
+      <p style="color:#cbd5e1;margin-bottom:18px;">Platform is being updated. Please check back shortly.</p>
+      <button class="btn btn-gold btn-sm" onclick="openAdminLogin()">Admin Login</button>
+    </div>
+  </div>
+
   <!-- Navbar -->
   <header class="navbar">
     <div class="container nav-inner">
@@ -268,6 +301,7 @@
         </div>
       </div>
       <div class="nav-actions">
+        <button class="btn btn-outline btn-sm" onclick="openRefModal()">🎁 Refer</button>
         <a id="navInstaBtn" href="https://instagram.com" target="_blank" class="btn btn-outline btn-sm">📸 Instagram</a>
         <button class="btn btn-primary btn-sm" onclick="openAdminLogin()">Admin</button>
       </div>
@@ -277,7 +311,7 @@
   <main class="container">
     <!-- Hero -->
     <section class="hero">
-      <div class="hero-badge">🔥 Live CBT Platform • Detailed Step-by-Step Solutions</div>
+      <div class="hero-badge" id="heroBannerText">🔥 Live CBT Platform • Detailed Step-by-Step Solutions</div>
       <h1>Master Mathematics with Real Mocks & Question Banks</h1>
       <p>JEE Main Test Series and Class 9–12 Chapter-wise Question Banks & Mocks with instant scoring and detailed solutions.</p>
       <div class="hero-stats">
@@ -303,14 +337,39 @@
     <h2 class="section-title" id="plansHeading">Available Plans</h2>
     <div class="grid-4" id="plansGrid"></div>
 
-    <!-- Mocks / Q-Bank List -->
+    <!-- Strict Plan-Specific Filter Tabs -->
     <h2 class="section-title" id="mocksHeading">Tests</h2>
+    <div class="plan-filter-bar" id="planFilterBar">
+      <button class="plan-filter-btn active" id="pf-demo" onclick="selectPlanFilter('demo')">🎯 Demo (Free)</button>
+      <button class="plan-filter-btn" id="pf-starter" onclick="selectPlanFilter('starter')">🚀 Starter</button>
+      <button class="plan-filter-btn" id="pf-pro" onclick="selectPlanFilter('pro')">🔥 Pro</button>
+      <button class="plan-filter-btn" id="pf-complete" onclick="selectPlanFilter('complete')">👑 Complete</button>
+    </div>
     <div id="mocksContainer"></div>
   </main>
 
   <footer>
     © <span id="footerYear"></span> <strong id="footerBrand">Maths by Raghav Gupta</strong> • All rights reserved.
   </footer>
+
+  <!-- Referral Info Modal -->
+  <div class="modal-backdrop" id="refModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>🎁 Refer & Earn</h3>
+        <button class="close-btn" onclick="closeModal('refModal')">×</button>
+      </div>
+      <p style="font-size:0.9rem;color:#334155;margin-bottom:10px;">
+        Share your referral code with friends:
+      </p>
+      <ul class="rules-list">
+        <li>Your friend gets <strong>10% instant discount</strong> on any paid plan.</li>
+        <li>You earn <strong>30% of the batch price as points</strong> (1 Point = ₹1).</li>
+      </ul>
+      <div id="refStatusNote" style="font-size:0.84rem;font-weight:700;color:var(--primary);margin-top:10px;"></div>
+      <button class="btn btn-primary" style="width:100%;margin-top:14px;" onclick="closeModal('refModal')">Got It</button>
+    </div>
+  </div>
 
   <!-- Unlock / Payment Modal -->
   <div class="modal-backdrop" id="unlockModal">
@@ -329,6 +388,14 @@
           Step 2: Send payment screenshot on Instagram for unlock code<br/>
           <strong style="color:var(--primary);" id="modalInstaHandle">@mathsbyraghavgupta</strong>
         </div>
+      </div>
+      <div class="field" id="referralApplyWrap">
+        <label>Referral Code (Optional — 10% OFF)</label>
+        <div style="display:flex;gap:8px;">
+          <input id="refCodeInput" class="input" placeholder="e.g. RAGHAV10" style="text-transform:uppercase;" />
+          <button class="btn btn-outline btn-sm" type="button" onclick="applyReferralInModal()">Apply</button>
+        </div>
+        <div id="refAppliedMsg" style="font-size:0.78rem;color:var(--success);font-weight:700;margin-top:4px;"></div>
       </div>
       <div class="field">
         <label>Your Full Name</label>
@@ -421,7 +488,6 @@
       <button class="btn btn-primary" style="width:100%;" onclick="checkAdminPass()">Login</button>
     </div>
   </div>
-
   <!-- Admin Dashboard Modal -->
   <div class="modal-backdrop" id="adminModal">
     <div class="modal wide">
@@ -431,7 +497,7 @@
       </div>
       <div class="admin-tabs">
         <button class="admin-tab active" onclick="switchAdminTab('codes', this)">🔑 Codes Manager</button>
-        <button class="admin-tab" onclick="switchAdminTab('branding', this)">🎨 Branding & QR</button>
+        <button class="admin-tab" onclick="switchAdminTab('branding', this)">🎨 Branding, QR & Security</button>
         <button class="admin-tab" onclick="switchAdminTab('pricing', this)">💰 Pricing & Validity</button>
         <button class="admin-tab" onclick="switchAdminTab('mocks', this)">📝 Mocks & Q-Bank</button>
         <button class="admin-tab" onclick="switchAdminTab('results', this)">📊 Student Results</button>
@@ -470,13 +536,23 @@
         </div>
       </div>
 
-      <!-- Tab: Branding -->
+      <!-- Tab: Branding, QR & Security -->
       <div id="tab-branding" class="admin-pane hidden">
         <div class="field"><label>Website Title</label><input id="setSiteTitle" class="input" /></div>
+        <div class="field"><label>Hero Banner Badge Text</label><input id="setBannerText" class="input" /></div>
         <div class="field"><label>Logo Image URL</label><input id="setLogoUrl" class="input" /></div>
         <div class="field"><label>UPI ID (Auto-Amount QR ke liye, e.g. raghav@okaxis)</label><input id="setUpiId" class="input" placeholder="raghav@okaxis" /></div>
         <div class="field"><label>Fallback GPay QR Image URL (optional)</label><input id="setQrUrl" class="input" /></div>
         <div class="field"><label>Instagram Handle (e.g. @mathsbyraghavgupta)</label><input id="setInsta" class="input" /></div>
+        <div class="field"><label>Change Admin Password (blank chhodoge to same rahega)</label><input id="setAdminPass" type="text" class="input" placeholder="New Admin Password" /></div>
+        <div style="display:flex;gap:18px;flex-wrap:wrap;margin:12px 0;">
+          <label style="display:flex;align-items:center;gap:6px;font-weight:700;font-size:0.86rem;cursor:pointer;">
+            <input type="checkbox" id="setRefEnabled" style="width:16px;height:16px;" /> Enable Referral System (10% OFF / 30% Pts)
+          </label>
+          <label style="display:flex;align-items:center;gap:6px;font-weight:700;font-size:0.86rem;cursor:pointer;">
+            <input type="checkbox" id="setMaintenance" style="width:16px;height:16px;" /> Maintenance Mode
+          </label>
+        </div>
         <button class="btn btn-primary" onclick="saveBranding()">Save & Sync Live</button>
       </div>
 
@@ -533,7 +609,7 @@
       <div id="tab-results" class="admin-pane hidden">
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Student</th><th>Test</th><th>Score</th><th>Date</th></tr></thead>
+            <thead><tr><th>Student</th><th>Test</th><th>Score</th><th>Date</th><th>Action</th></tr></thead>
             <tbody id="resultsTableBody"></tbody>
           </table>
         </div>
@@ -580,14 +656,19 @@
 
     let state = {
       activeClass: "Class 10",
-      activeCategory: "test_series", // 'test_series' | 'q_bank'
+      activeCategory: "test_series",
+      activePlanFilter: "demo",
       adminPriceCat: "test_series",
       settings: {
         siteTitle: "Maths by Raghav Gupta",
+        bannerText: "🔥 Live CBT Platform • Detailed Step-by-Step Solutions",
         logoUrl: "https://placehold.co/80x80/1e3a8a/ffffff?text=MRG",
         upiId: "",
         qrUrl: "https://placehold.co/220x220/eef2ff/1e3a8a?text=GPay+QR",
         instaHandle: "@mathsbyraghavgupta",
+        adminPass: "gunu2310",
+        referralEnabled: true,
+        maintenanceMode: false,
         pricesByCat: {
           test_series: makeDefaultMap(DEFAULT_PRICES),
           q_bank: makeDefaultMap(DEFAULT_PRICES)
@@ -602,6 +683,7 @@
       results: [],
       unlocked: JSON.parse(localStorage.getItem("mrg_unlocked") || "{}"),
       pendingUnlock: null,
+      appliedRefCode: "",
       pendingMockId: null,
       activeTest: null,
       qIndex: 0,
@@ -620,7 +702,6 @@
     window.closeModal = (id) => $(id).classList.remove("open");
     const openModal = (id) => $(id).classList.add("open");
 
-    // Live Firebase Sync: Settings
     onSnapshot(doc(db, "config", "settings"), (snap) => {
       if (snap.exists()) {
         const data = snap.data();
@@ -642,35 +723,33 @@
       renderMocks();
     });
 
-    // Live Firebase Sync: Mocks & Q-Bank
     onSnapshot(collection(db, "mocks"), (snap) => {
       state.mocks = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       renderMocks();
       renderAdminMocks();
     });
 
-    // Live Firebase Sync: Codes
     onSnapshot(collection(db, "codes"), (snap) => {
       state.codes = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       renderAdminCodes();
     });
 
-    // Live Firebase Sync: Results
     onSnapshot(collection(db, "results"), (snap) => {
       state.results = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       renderAdminResults();
     });
-
     function applyBranding() {
       const s = state.settings;
       $("navLogo").src = s.logoUrl || "https://placehold.co/80x80/1e3a8a/ffffff?text=MRG";
       $("navTitle").textContent = s.siteTitle || "Maths by Raghav Gupta";
+      $("heroBannerText").textContent = s.bannerText || "🔥 Live CBT Platform • Detailed Step-by-Step Solutions";
       $("footerBrand").textContent = s.siteTitle || "Maths by Raghav Gupta";
       $("footerYear").textContent = new Date().getFullYear();
       $("modalQrImg").src = s.qrUrl || "https://placehold.co/220x220/eef2ff/1e3a8a?text=GPay+QR";
       const handle = (s.instaHandle || "@mathsbyraghavgupta").replace(/^@/, "");
       $("modalInstaHandle").textContent = "@" + handle;
       $("navInstaBtn").href = "https://instagram.com/" + handle;
+      $("maintOverlay").classList.toggle("show", !!s.maintenanceMode);
     }
 
     function renderClassTabs() {
@@ -680,7 +759,6 @@
       $("genCodeClass").innerHTML = CLASSES.map(c => `<option value="${c}">${c}</option>`).join("");
       $("mockClass").innerHTML = CLASSES.map(c => `<option value="${c}">${c}</option>`).join("");
 
-      // Hide Question Bank toggle for JEE (Test Series only)
       if (state.activeClass === "JEE") {
         $("catSwitchWrap").classList.add("hidden");
         state.activeCategory = "test_series";
@@ -705,6 +783,25 @@
       renderClassTabs();
       renderPlans();
       renderMocks();
+    };
+
+    window.selectPlanFilter = (planId, shouldScroll = false) => {
+      state.activePlanFilter = planId;
+      ["demo", "starter", "pro", "complete"].forEach(p => {
+        $("pf-" + p).classList.toggle("active", p === planId);
+      });
+      renderPlans();
+      renderMocks();
+      if (shouldScroll) {
+        $("mocksHeading").scrollIntoView({ behavior: "smooth" });
+      }
+    };
+
+    window.openRefModal = () => {
+      $("refStatusNote").textContent = state.settings.referralEnabled !== false
+        ? "✅ Referral program is currently ACTIVE."
+        : "⚠️ Referral program is currently paused by Admin.";
+      openModal("refModal");
     };
 
     function getCatLabel(cat) {
@@ -757,9 +854,10 @@
           ? "Free Access"
           : (days > 0 ? `Validity: ${days} Days` : "Validity: Lifetime");
         const status = getUnlockStatus(cls, cat, p.id);
+        const isSelected = state.activePlanFilter === p.id;
 
         return `
-          <div class="card plan-card ${p.best ? 'best' : ''}">
+          <div class="card plan-card ${p.best ? 'best' : ''} ${isSelected ? 'selected-plan' : ''}" onclick="selectPlanFilter('${p.id}', false)">
             ${p.best ? '<div class="best-ribbon">★ BEST VALUE</div>' : ''}
             <span class="badge ${p.id === 'demo' ? 'badge-free' : 'badge-paid'}">${p.badge}</span>
             <h3 style="margin-top:8px;color:var(--primary-dark);">${p.name}</h3>
@@ -767,8 +865,8 @@
             <div><span class="badge badge-validity">⏳ ${validityBadge}</span></div>
             <div class="plan-meta">${p.desc}</div>
             ${status.unlocked
-              ? `<button class="btn btn-success btn-sm" style="width:100%;" onclick="document.getElementById('mocksHeading').scrollIntoView({behavior:'smooth'})">✓ Active (${status.label})</button>`
-              : `<button class="btn ${p.best ? 'btn-gold' : 'btn-primary'} btn-sm" style="width:100%;" onclick="openUnlockModal('${cls}','${cat}','${p.id}','${p.name}',${price})">${status.expired ? 'Renew Plan' : 'Unlock Now'}</button>`
+              ? `<button class="btn btn-success btn-sm" style="width:100%;" onclick="event.stopPropagation();selectPlanFilter('${p.id}', true)">✓ Active (${status.label})</button>`
+              : `<button class="btn ${p.best ? 'btn-gold' : 'btn-primary'} btn-sm" style="width:100%;" onclick="event.stopPropagation();selectPlanFilter('${p.id}', false);openUnlockModal('${cls}','${cat}','${p.id}','${p.name}',${price})">${status.expired ? 'Renew Plan' : 'Unlock Now'}</button>`
             }
           </div>
         `;
@@ -778,12 +876,21 @@
     function renderMocks() {
       const cls = state.activeClass;
       const cat = state.activeCategory;
-      $("mocksHeading").textContent = `${cls} — ${getCatLabel(cat)}`;
-      const list = state.mocks.filter(m => m.class === cls && (m.category || "test_series") === cat);
+      const planFilter = state.activePlanFilter;
+      const planLabel = planFilter.toUpperCase();
+
+      $("mocksHeading").textContent = `${cls} — ${getCatLabel(cat)} (${planLabel} Pack Only)`;
+      const list = state.mocks.filter(
+        m => m.class === cls &&
+             (m.category || "test_series") === cat &&
+             m.plan === planFilter
+      );
+
       if (!list.length) {
-        $("mocksContainer").innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">No ${getCatLabel(cat)} published for ${cls} yet. Admin will add soon!</div>`;
+        $("mocksContainer").innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">No <strong>${planLabel}</strong> ${getCatLabel(cat)} published for ${cls} yet.</div>`;
         return;
       }
+
       $("mocksContainer").innerHTML = list.map(m => {
         const status = getUnlockStatus(cls, cat, m.plan);
         const price = getPlanPrice(cls, cat, m.plan);
@@ -806,16 +913,10 @@
       }).join("");
     }
 
-    window.openUnlockModal = (cls, cat, planId, planName, price) => {
-      state.pendingUnlock = { cls, cat, planId, planName };
-      const days = getPlanValidityDays(cls, cat, planId);
+    function updateModalQR(cls, cat, planName, price) {
       const catShort = cat === "q_bank" ? "Q-Bank" : "Test Series";
-      $("unlockModalTitle").textContent = `Unlock ${cls} (${catShort}) — ${planName}`;
-      $("unlockPriceText").textContent = `₹${price}`;
-      $("unlockValidityText").textContent = days > 0 ? `⏳ Plan Validity: ${days} Days` : `⏳ Plan Validity: Lifetime / Full Time`;
-      $("unlockCodeInput").value = "";
       const upiId = (state.settings.upiId || "").trim();
-      const noteText = `${cls} ${catShort} - ${planName}`;
+      const noteText = `${cls} ${catShort} - ${planName}` + (state.appliedRefCode ? ` (Ref:${state.appliedRefCode})` : "");
       if (upiId) {
         const note = encodeURIComponent(noteText);
         const upiLink = `upi://pay?pa=${upiId}&pn=MathsByRaghavGupta&am=${price}&cu=INR&tn=${note}`;
@@ -825,7 +926,36 @@
         $("modalQrImg").src = state.settings.qrUrl || "https://placehold.co/220x220/eef2ff/1e3a8a?text=GPay+QR";
         $("upiBatchNote").textContent = "";
       }
+    }
+
+    window.openUnlockModal = (cls, cat, planId, planName, price) => {
+      state.pendingUnlock = { cls, cat, planId, planName, basePrice: price };
+      state.appliedRefCode = "";
+      const days = getPlanValidityDays(cls, cat, planId);
+      const catShort = cat === "q_bank" ? "Q-Bank" : "Test Series";
+      $("unlockModalTitle").textContent = `Unlock ${cls} (${catShort}) — ${planName}`;
+      $("unlockPriceText").textContent = `₹${price}`;
+      $("unlockValidityText").textContent = days > 0 ? `⏳ Plan Validity: ${days} Days` : `⏳ Plan Validity: Lifetime / Full Time`;
+      $("unlockCodeInput").value = "";
+      $("refCodeInput").value = "";
+      $("refAppliedMsg").textContent = "";
+      $("referralApplyWrap").classList.toggle("hidden", state.settings.referralEnabled === false);
+      updateModalQR(cls, cat, planName, price);
       openModal("unlockModal");
+    };
+
+    window.applyReferralInModal = () => {
+      if (state.settings.referralEnabled === false) return toast("Referral codes are currently disabled.");
+      const code = $("refCodeInput").value.trim().toUpperCase();
+      if (!code) return toast("Enter a referral code first.");
+      if (!state.pendingUnlock) return;
+      const { cls, cat, planName, basePrice } = state.pendingUnlock;
+      const discount = Math.round(basePrice * 0.10);
+      const finalPrice = Math.max(1, basePrice - discount);
+      state.appliedRefCode = code;
+      $("unlockPriceText").textContent = `₹${finalPrice} (10% OFF)`;
+      $("refAppliedMsg").textContent = `✓ Applied ${code} — Saved ₹${discount}`;
+      updateModalQR(cls, cat, planName, finalPrice);
     };
 
     window.verifyAndUnlock = async () => {
@@ -851,6 +981,7 @@
         await updateDoc(doc(db, "codes", match.id), {
           used: true,
           usedBy: name,
+          referredBy: state.appliedRefCode || null,
           usedAt: new Date().toISOString()
         });
         state.unlocked[getUnlockKey(cls, cat, planId)] = {
@@ -868,36 +999,25 @@
         toast("Error verifying code: " + e.message);
       }
     };
-    // Helper to trigger MathJax rendering cleanly
+
     function typesetMath(el) {
       if (window.MathJax && window.MathJax.typesetPromise) {
         MathJax.typesetPromise(el ? [el] : undefined).catch(() => {});
       }
     }
 
-    // Question Bank Viewer vs Mock Test Rules
     window.openRulesModal = (id) => {
       const m = state.mocks.find(x => x.id === id);
       if (!m || !m.questions?.length) return toast("No questions found.");
       const isQBank = (m.category || "test_series") === "q_bank";
+      if (isQBank) { openQBankViewer(m); return; }
 
-      // If Question Bank -> Open simple Q + "See Solution" view (No Timer, No Rules)
-      if (isQBank) {
-        openQBankViewer(m);
-        return;
-      }
-
-      // If Test Series / Mock -> Open Rules Modal
       state.pendingMockId = id;
-      const isJEE = m.class === "JEE";
       $("rulesTitle").textContent = `${m.title} — Instructions`;
       $("rulesMeta").textContent = `${m.class} • Test Series • ${m.duration || 15} mins • ${m.questions.length} Questions`;
-
       const rules = [
         `Total Duration: <strong>${m.duration || 15} minutes</strong>. The timer starts as soon as you click Start Now.`,
-        isJEE
-          ? `Marking Scheme (JEE): <strong>+4</strong> for each correct answer, <strong>-1</strong> for each wrong answer, <strong>0</strong> for skipped.`
-          : `Marking Scheme: <strong>+4</strong> for each correct answer, <strong>-1</strong> for each wrong answer, <strong>0</strong> for skipped.`,
+        `Marking Scheme: <strong>+4</strong> for each correct answer, <strong>-1</strong> for each wrong answer, <strong>0</strong> for skipped.`,
         `You can switch between questions anytime using the Question Palette or Next / Previous buttons.`,
         `The test will <strong>auto-submit</strong> automatically when the timer reaches 00:00.`,
         `After submission, you will get <strong>Your Answer vs Correct Answer</strong> and <strong>detailed step-by-step solutions</strong>.`
@@ -908,7 +1028,6 @@
       openModal("rulesModal");
     };
 
-    // Simple Question Bank Viewer (Q + See Solution toggle button)
     window.openQBankViewer = (m) => {
       const qs = m.questions || [];
       $("resModalHeading").textContent = "Question Bank";
@@ -936,23 +1055,13 @@
       if (isHidden) typesetMath(solEl);
     };
 
-    window.toggleRulesBtn = () => {
-      $("startTestAfterRulesBtn").disabled = !$("rulesAgreeChk").checked;
-    };
+    window.toggleRulesBtn = () => { $("startTestAfterRulesBtn").disabled = !$("rulesAgreeChk").checked; };
+    window.launchActiveMock = () => { if (!state.pendingMockId) return; closeModal("rulesModal"); startMock(state.pendingMockId); };
 
-    window.launchActiveMock = () => {
-      if (!state.pendingMockId) return;
-      closeModal("rulesModal");
-      startMock(state.pendingMockId);
-    };
-
-    // CBT Test Runner (For Test Series / Mocks)
     window.startMock = (id) => {
       const m = state.mocks.find(x => x.id === id);
       if (!m || !m.questions?.length) return toast("No questions in this mock.");
-      state.activeTest = m;
-      state.qIndex = 0;
-      state.answers = {};
+      state.activeTest = m; state.qIndex = 0; state.answers = {};
       state.timeLeft = (m.duration || 15) * 60;
       $("testTitle").textContent = m.title;
       $("testMeta").textContent = `${m.class} • Test Series • +4 / -1 Marking`;
@@ -989,7 +1098,6 @@
     window.nextQ = () => { if (state.qIndex < state.activeTest.questions.length - 1) { state.qIndex++; renderQuestion(); } };
     window.jumpQ = (i) => { state.qIndex = i; renderQuestion(); };
 
-    // Detailed Result & Step-by-Step Solutions Analysis
     window.submitTest = async () => {
       clearInterval(state.timerInt);
       const qs = state.activeTest.questions;
@@ -1037,10 +1145,10 @@
       } catch {}
     };
 
-    // Admin Panel
     window.openAdminLogin = () => { $("adminPassInput").value = ""; openModal("adminLoginModal"); };
     window.checkAdminPass = () => {
-      if ($("adminPassInput").value === "gunu2310") {
+      const currentPass = state.settings.adminPass || "gunu2310";
+      if ($("adminPassInput").value === currentPass) {
         closeModal("adminLoginModal");
         loadAdminInputs();
         openModal("adminModal");
@@ -1054,7 +1162,6 @@
       $("tab-" + tab).classList.remove("hidden");
       btn.classList.add("active");
     };
-
     window.switchPriceSection = (cat) => {
       state.adminPriceCat = cat;
       $("priceTab-test_series").classList.toggle("active", cat === "test_series");
@@ -1099,10 +1206,14 @@
     function loadAdminInputs() {
       const s = state.settings;
       $("setSiteTitle").value = s.siteTitle || "";
+      $("setBannerText").value = s.bannerText || "";
       $("setLogoUrl").value = s.logoUrl || "";
       $("setUpiId").value = s.upiId || "";
       $("setQrUrl").value = s.qrUrl || "";
       $("setInsta").value = s.instaHandle || "";
+      $("setAdminPass").value = "";
+      $("setRefEnabled").checked = s.referralEnabled !== false;
+      $("setMaintenance").checked = !!s.maintenanceMode;
       renderPricingEditor();
     }
 
@@ -1141,13 +1252,20 @@
     window.saveBranding = async () => {
       const payload = {
         siteTitle: $("setSiteTitle").value.trim(),
+        bannerText: $("setBannerText").value.trim(),
         logoUrl: $("setLogoUrl").value.trim(),
         upiId: $("setUpiId").value.trim(),
         qrUrl: $("setQrUrl").value.trim(),
-        instaHandle: $("setInsta").value.trim()
+        instaHandle: $("setInsta").value.trim(),
+        referralEnabled: $("setRefEnabled").checked,
+        maintenanceMode: $("setMaintenance").checked
       };
+      const newPass = $("setAdminPass").value.trim();
+      if (newPass) payload.adminPass = newPass;
+
       await setDoc(doc(db, "config", "settings"), payload, { merge: true });
-      toast("Branding & UPI ID synced live!");
+      $("setAdminPass").value = "";
+      toast("Branding, Settings & Security synced live!");
     };
 
     window.savePricing = async () => {
@@ -1178,20 +1296,14 @@
 
     window.addMock = async () => {
       let questions = [];
-      try {
-        questions = JSON.parse($("mockQuestionsJson").value);
-      } catch {
-        return toast("Invalid Questions JSON format!");
-      }
+      try { questions = JSON.parse($("mockQuestionsJson").value); }
+      catch { return toast("Invalid Questions JSON format!"); }
       const cls = $("mockClass").value;
       const cat = cls === "JEE" ? "test_series" : $("mockCategory").value;
       await addDoc(collection(db, "mocks"), {
-        class: cls,
-        category: cat,
-        plan: $("mockPlan").value,
+        class: cls, category: cat, plan: $("mockPlan").value,
         title: $("mockTitle").value.trim() || "Untitled Test",
-        duration: Number($("mockDuration").value) || 15,
-        questions
+        duration: Number($("mockDuration").value) || 15, questions
       });
       toast("Published live!");
     };
@@ -1213,7 +1325,13 @@
 
     function renderAdminResults() {
       $("resultsTableBody").innerHTML = state.results.map(r => `
-        <tr><td>${r.student}</td><td>${r.mockTitle}</td><td><strong>${r.score}</strong></td><td>${r.date}</td></tr>
+        <tr>
+          <td>${r.student}</td>
+          <td>${r.mockTitle}</td>
+          <td><strong>${r.score}</strong></td>
+          <td>${r.date}</td>
+          <td><button class="btn btn-danger btn-sm" onclick="delDoc('results','${r.id}')">Del</button></td>
+        </tr>
       `).join("");
     }
 
